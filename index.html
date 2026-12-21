@@ -303,7 +303,7 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
     <div class="set"><label for="sPer">Длительность месячных, дней</label><input type="number" id="sPer" min="1" max="12" inputmode="numeric"></div>
     <div class="set"><label for="sLut">От овуляции до месячных, дней <span class="small" style="display:block">14 — стандарт: при цикле 28 дней овуляция на 14-й день</span></label><input type="number" id="sLut" min="9" max="18" inputmode="numeric"></div>
     <div class="set"><label for="sGrow">Рост фолликула, мм в сутки <span class="small" style="display:block">для расчёта по УЗИ; обычно 1,5–2</span></label><input type="text" id="sGrow" inputmode="decimal" placeholder="1,5"></div>
-    <div class="set"><label for="sAge">Возраст</label><input type="number" id="sAge" min="14" max="60" inputmode="numeric"></div>
+    <div class="set"><label for="sBirth">Дата рождения<span class="small" id="ageNow" style="display:block">возраст посчитается сам</span></label><input type="date" id="sBirth"></div>
     <div class="set"><label for="sTry">Начали пытаться</label><input type="date" id="sTry"></div>
     <div class="set"><label for="pinBtn">Код-пароль<span class="small" style="display:block">спрашивается при открытии приложения</span></label><button class="btn" id="pinBtn" type="button">Установить</button></div>
     <label class="sw" id="bioRow" hidden><span>Вход по Face ID<span class="small" style="display:block">код остаётся запасным способом</span></span><input type="checkbox" id="bioSw"><i></i></label>
@@ -464,6 +464,8 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
 
 const $=i=>document.getElementById(i);
 const pad=n=>String(n).padStart(2,'0');
+/* возраст по дате рождения — пересчитывается каждый день; старое число из настроек — запасной вариант */
+function ageNow(){if(!S.birth)return +S.age||null;const b=P(S.birth),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a>0?a:null}
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const P=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const add=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return iso(d)};
@@ -1335,18 +1337,20 @@ function renderPlan(){renderExams();
   (late>=1?`<div class="hint">Задержка ${late} дн. — тест уже информативен. Утренняя моча даёт самый точный результат.</div>`:`<p class="small">Расчёт от ${c.dist.range?'самого позднего дня овуляции по УЗИ — '+fmt(ov):'овуляции '+fmt(ov)+' ('+c.dist.how+')'}. Раньше тест чаще бывает ложноотрицательным.</p>`)}
  else $('testCard').innerHTML='<p class="mute">Отметьте месячные, чтобы получить даты.</p>';
  // trying timer
- if(S.tryStart){const days=diff(S.tryStart,t);const mo=Math.floor(days/30.4);const Q=quality();const lim=+S.age>=35?6:12;
+ if(S.tryStart){const days=diff(S.tryStart,t);const mo=Math.floor(days/30.4);const Q=quality();const lim=+ageNow()>=35?6:12;
   $('tryCard').innerHTML=`<div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="tile"><b>${mo} мес.</b><span>по календарю, ${Q.done.length} цикл${Q.done.length===1?'':Q.done.length>1&&Q.done.length<5?'а':'ов'}</span></div><div class="tile"><b style="color:var(--fert)">${fmtN(Q.effN)}</b><span>засчитанных циклов</span></div></div>
   <p class="mute">Засчитанный цикл — тот, где была близость без защиты в пиковые дни перед овуляцией. Если близость была рядом, но мимо пика, цикл засчитывается частично. Если в окно её не было, он не считается.</p>
   <div class="plist">${[['засчитаны полностью',Q.full],['частично',Q.done.filter(x=>x.eff>=.3&&x.eff<.7).length],['не в зачёт',Q.done.filter(x=>x.eff<.3).length]].map(([a,b])=>`<div class="r"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
-  <div class="hint">${mo>=lim?`Прошло ${mo} мес. — по общим рекомендациям пора обследоваться у врача вместе с партнёром.`:`Обычно к врачу советуют идти, если беременность не наступила за ${lim} мес.${+S.age>=35?' (после 35 срок короче)':''}.`} Врачи считают календарные месяцы при регулярной близости. Если засчитанных циклов мало, это стоит упомянуть на приёме, но откладывать визит из-за этого не нужно — особенно при нерегулярном цикле или если не получается попасть в окно.${+S.age?'':' Укажите возраст в настройках.'}</div>`}
+  <div class="hint">${mo>=lim?`Прошло ${mo} мес. — по общим рекомендациям пора обследоваться у врача вместе с партнёром.`:`Обычно к врачу советуют идти, если беременность не наступила за ${lim} мес.${+ageNow()>=35?' (после 35 срок короче)':''}.`} Врачи считают календарные месяцы при регулярной близости. Если засчитанных циклов мало, это стоит упомянуть на приёме, но откладывать визит из-за этого не нужно — особенно при нерегулярном цикле или если не получается попасть в окно.${+ageNow()?'':' Укажите дату рождения в настройках.'}</div>`}
  else $('tryCard').innerHTML='<p class="mute">Укажите в <a href="#" data-goset style="color:var(--fert)">настройках</a> дату, когда начали пытаться, — здесь появится счётчик.</p>';
 
- for(const[id,k]of[['sLen','len'],['sPer','per'],['sLut','lut'],['sAge','age'],['sTry','tryStart']])if(document.activeElement!==$(id))$(id).value=S[k]??'';
+ for(const[id,k]of[['sLen','len'],['sPer','per'],['sLut','lut'],['sTry','tryStart']])if(document.activeElement!==$(id))$(id).value=S[k]??'';
+ if(document.activeElement!==$('sBirth'))$('sBirth').value=S.birth||'';$('sBirth').max=t;{const a=ageNow();$('ageNow').textContent=a?`сейчас ${a} ${plural(a,['год','года','лет'])} — обновляется сам`:'возраст посчитается сам'}
  if(document.activeElement!==$('sGrow'))$('sGrow').value=S.grow?String(S.grow).replace('.',','):'';
 }
+$('sBirth').onchange=()=>{const v=$('sBirth').value;if(v&&v>today())return toast('Дата рождения не может быть в будущем');S.birth=v;if(v)delete ageNow();saveSet();render()};
 $('sGrow').onchange=()=>{const v=parseFloat($('sGrow').value.replace(',','.'));S.grow=v>0.5&&v<4?v:'';saveSet();render()};
-for(const[id,k,num]of[['sLen','len',1],['sPer','per',1],['sLut','lut',1],['sAge','age',1],['sTry','tryStart',0]])$(id).onchange=()=>{const v=$(id).value;S[k]=num?(v===''?'':+v):v;saveSet();render()};
+for(const[id,k,num]of[['sLen','len',1],['sPer','per',1],['sLut','lut',1],['sTry','tryStart',0]])$(id).onchange=()=>{const v=$(id).value;S[k]=num?(v===''?'':+v):v;saveSet();render()};
 
 
 const EXAMS=[];
