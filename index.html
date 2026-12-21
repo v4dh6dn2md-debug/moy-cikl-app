@@ -303,7 +303,7 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
     <div class="set"><label for="sPer">Длительность месячных, дней</label><input type="number" id="sPer" min="1" max="12" inputmode="numeric"></div>
     <div class="set"><label for="sLut">От овуляции до месячных, дней <span class="small" style="display:block">14 — стандарт: при цикле 28 дней овуляция на 14-й день</span></label><input type="number" id="sLut" min="9" max="18" inputmode="numeric"></div>
     <div class="set"><label for="sGrow">Рост фолликула, мм в сутки <span class="small" style="display:block">для расчёта по УЗИ; обычно 1,5–2</span></label><input type="text" id="sGrow" inputmode="decimal" placeholder="1,5"></div>
-    <div class="set"><label for="sBirth">Дата рождения<span class="small" id="ageNow" style="display:block">возраст посчитается сам</span></label><input type="date" id="sBirth"></div>
+    <div class="set"><label for="sBirth">Дата рождения<span class="small" id="ageNow" style="display:block">не указана</span></label><input type="date" id="sBirth"></div>
     <div class="set"><label for="sTry">Начали пытаться</label><input type="date" id="sTry"></div>
     <div class="set"><label for="pinBtn">Код-пароль<span class="small" style="display:block">спрашивается при открытии приложения</span></label><button class="btn" id="pinBtn" type="button">Установить</button></div>
     <label class="sw" id="bioRow" hidden><span>Вход по Face ID<span class="small" style="display:block">код остаётся запасным способом</span></span><input type="checkbox" id="bioSw"><i></i></label>
@@ -464,8 +464,8 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
 
 const $=i=>document.getElementById(i);
 const pad=n=>String(n).padStart(2,'0');
-/* возраст по дате рождения — пересчитывается каждый день; старое число из настроек — запасной вариант */
-function ageNow(){if(!S.birth)return +S.age||null;const b=P(S.birth),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a>0?a:null}
+/* возраст считается только по введённой дате рождения */
+function ageNow(){if(!S.birth)return null;const b=P(S.birth),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return a>0?a:null}
 const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const P=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const add=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return iso(d)};
@@ -1345,7 +1345,7 @@ function renderPlan(){renderExams();
  else $('tryCard').innerHTML='<p class="mute">Укажите в <a href="#" data-goset style="color:var(--fert)">настройках</a> дату, когда начали пытаться, — здесь появится счётчик.</p>';
 
  for(const[id,k]of[['sLen','len'],['sPer','per'],['sLut','lut'],['sTry','tryStart']])if(document.activeElement!==$(id))$(id).value=S[k]??'';
- if(document.activeElement!==$('sBirth'))$('sBirth').value=S.birth||'';$('sBirth').max=t;{const a=ageNow();$('ageNow').textContent=a?`сейчас ${a} ${plural(a,['год','года','лет'])} — обновляется сам`:'возраст посчитается сам'}
+ if(document.activeElement!==$('sBirth'))$('sBirth').value=S.birth||'';$('sBirth').max=t;{const a=ageNow();$('ageNow').textContent=a?`${a} ${plural(a,['год','года','лет'])}`:'не указана'}
  if(document.activeElement!==$('sGrow'))$('sGrow').value=S.grow?String(S.grow).replace('.',','):'';
 }
 $('sBirth').onchange=()=>{const v=$('sBirth').value;if(v&&v>today())return toast('Дата рождения не может быть в будущем');S.birth=v;if(v)delete ageNow();saveSet();render()};
