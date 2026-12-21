@@ -770,10 +770,10 @@ function renderHero(){
  if(pregOn())return renderPregHero();
  const t=today(),c=M.cur,btn=$('hBtn'),D=P(t);
  let ph='none';
- if(c){const inf=dayInfo(t),ov=c.dist.est;ph=isFlow(t)?'period':diff(M.nextStart,t)>=1?'late':t===ov?'ov':t>=c.dist.main.from&&t<=c.dist.main.to?'fert':t<ov?'foll':'lut'}
+ if(c){const inf=dayInfo(t),ov=c.dist.est;ph=isFlow(t)?'period':diff(M.nextStart,t)>=1?'late':t===ov?'ov':(t>=c.dist.main.from&&t<=c.dist.main.to)||(S.showExt&&inf.ext)?'fert':t<ov?'foll':'lut'}
  const pal=PAL[ph];ORB.phase=ph;
  const rs=document.documentElement.style;pal.bg.forEach((x,i)=>rs.setProperty('--b'+(i+1),x));
- $('giant').textContent=pal.word;fitGiant();$('tagline').textContent=pal.tag;
+ $('giant').textContent=pal.word;fitGiant();$('tagline').textContent=ph==='fert'&&dayInfo(t).ext?'Возможна при смещении овуляции':pal.tag;
  $('hDate').textContent=`${D.getDate()} ${MONG[D.getMonth()]}`;
  if(!c){ORB.L=28;ORB.cd=0;ORB.days=[];$('orbN').textContent='';$('orbL').textContent='';
   $('hTitle').textContent='Добро пожаловать';$('hBig').textContent='Начнём';$('hSub').textContent='Отметьте первый день последних месячных — прогноз и фазы построятся сами.';$('hCh').hidden=true;
@@ -782,7 +782,7 @@ function renderHero(){
  ORB.L=L;ORB.cd=cd;ORB.days=Array.from({length:L},(_,i)=>dayType(add(c.start,i)));ORB.ovDay=diff(c.start,c.dist.est)+1;
  $('orbN').textContent=cd;$('orbL').textContent='день цикла';
  const inf=dayInfo(t),lv=level(inf.tier),ov=c.dist.est,R=c.dist.range,late=diff(M.nextStart,t),toP=diff(t,M.nextPred),est=c.dist.confirmed?'':'вероятно ';
- $('hDate').textContent=`${D.getDate()} ${MONG[D.getMonth()]} · ${inf.ext&&!inf.ov?'расширенный диапазон':phase(t)||'цикл'}`;
+ $('hDate').textContent=`${D.getDate()} ${MONG[D.getMonth()]} · ${inf.ext&&!inf.ov?(S.showExt?'расширенный диапазон':t<ov?'фолликулярная фаза':'лютеиновая фаза'):phase(t)||'цикл'}`;
  let T,B,Sb='',act='start',bl='Начало цикла';
  if(isFlow(t)){const run=curRun();const fut=run?diff(t,run.end):0;T='Месячные';B=`${cd}-й день`;Sb=fut>0?`По прогнозу ещё ${days(fut)}.`:'По прогнозу последний день.';act=fut>0?'end':'more';bl=fut>0?'Закончились':'Ещё идут'}
  else if(late>=1){T='Задержка';B=days(late);Sb='Тест на беременность уже покажет результат.'}
@@ -792,13 +792,13 @@ function renderHero(){
  else{T='До месячных';B=toP>0?days(toP):'сегодня';Sb=c.dist.confirmed?`Овуляция была ${fmt(ov)} (${c.dist.src}). ${dpoOf(c,t)} ДПО.`:`Предполагаемая овуляция — ${fmt(ov)}, не подтверждена. Сейчас ${dpoOf(c,t)} ДПО.`}
  {const tm=(E[today()]||{}).mucus;if((tm==='egg'||tm==='watery')&&!S.preg?.on)Sb=(Sb?Sb+' ':'')+'Сегодня слизь '+(tm==='egg'?'как яичный белок':'водянистая')+' — признак самых фертильных дней.'}
  $('hTitle').textContent=T;$('hBig').textContent=B;$('hSub').textContent=Sb;$('hSub').hidden=!Sb;
- $('hCh').hidden=false;$('hCh').innerHTML=`<i style="--c:${lv[2]}"></i>${cap(lv[3]||lv[0])}`;
+ $('hCh').hidden=false;$('hCh').innerHTML=`<i style="--c:${lv[2]}"></i>${inf.ext&&!S.showExt?(t<ov?'До основного окна':'После основного окна'):cap(lv[3]||lv[0])}`;
  btn.textContent=bl;btn.dataset.act=act;
  // фазы
  const run=periods().find(p=>p.start===c.start);const pEnd=run?run.end:add(c.start,Math.round(M.avgPer)-1);const nxt=add(M.nextPred,-1);
  const Wc=c.dist.main;
- const PH=[['period','Месячные',c.start,pEnd,'Слой эндометрия обновляется'],['foll','Фолликулярная',add(pEnd,1),add(Wc.from,-1),'Растёт фолликул, поднимается эстроген'],['ov','Фертильное окно',Wc.from,Wc.to,`Лучшие дни ${fmtR(c.dist.best.from,c.dist.best.to)}`],['lut','Лютеиновая',add(Wc.to,1),nxt,'Прогестерон готовит эндометрий']];
- const cur=ph==='period'?'period':t<Wc.from?'foll':t<=Wc.to?'ov':'lut';
+ const PH=[['period','Месячные',c.start,pEnd,'Слой эндометрия обновляется'],['foll','Фолликулярная',add(pEnd,1),add(Wc.from,-1),'Растёт фолликул, поднимается эстроген'],['ov','Фертильное окно',Wc.from,Wc.to,`Лучшие дни ${fmtR(c.dist.best.from,c.dist.best.to)}${S.showExt?`. Расширенный диапазон ${fmtR(c.dist.win.from,c.dist.win.to)}`:''}`],['lut','Лютеиновая',add(Wc.to,1),nxt,'Прогестерон готовит эндометрий']];
+ const cur=ph==='period'?'period':ph==='fert'||ph==='ov'?'ov':t<Wc.from?'foll':'lut';
  $('phases').innerHTML=PH.filter(x=>x[3]>=x[2]).map(([k,n,a,b,tx])=>`<div class="ph${k===cur?' now':''}" style="--c1:${PAL[k].a};--c2:${PAL[k].b}">${k===cur?'<em>сейчас</em>':''}<div class="mo"></div><b>${n}</b><div class="dt">${fmtR(a,b)}</div><p>${tx}</p></div>`).join('');
  requestAnimationFrame(phScroll);
  const inN=n=>n<=0?'сегодня':'через '+days(n);
@@ -1603,7 +1603,7 @@ $('fbSend').onclick=async()=>{const t=$('fbText').value.trim();if(!t)return toas
 
 /* ---------- календарь: показывать расширенный диапазон ---------- */
 function applyExt(){$('extCh').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===(S.showExt?'1':'0'))))}
-$('extCh').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;S.showExt=c.dataset.k==='1';saveSet();applyExt();if(typeof renderCal==='function')renderCal()};
+$('extCh').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;S.showExt=c.dataset.k==='1';saveSet();applyExt();render()};
 applyExt();
 const TITLES={today:'Сегодня',cal:'Календарь',stats:'Аналитика',plan:'Планирование',set:'Настройки'};let prevTab='today';
 function go(v){if(v!=='set')prevTab=v;tab=v;$('gearBtn').setAttribute('aria-pressed',v==='set');if(v==='today')requestAnimationFrame(phScroll);$('title').textContent=TITLES[v];document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$('fab').hidden=v==='plan'||v==='set';window.scrollTo({top:0});if(v==='stats')drawBBT()}

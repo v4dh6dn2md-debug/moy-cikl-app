@@ -1,5 +1,5 @@
 // Офлайн-кэш «Мой цикл». Данные пользователя здесь не хранятся — они в localStorage на телефоне.
-const CACHE = 'moy-cikl-74c75b847d';
+const CACHE = 'moy-cikl-ede9c267fc';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== 'moy-cikl-ics').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
