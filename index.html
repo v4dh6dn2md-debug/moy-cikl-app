@@ -208,7 +208,7 @@ section.view{display:none}section.view.on{display:block}
 .cell .bar{position:absolute;top:5px;bottom:5px;left:2px;right:2px;border-radius:15px}
 .cell .bar.jl{left:0;border-top-left-radius:0;border-bottom-left-radius:0}
 .cell .bar.jr{right:0;border-top-right-radius:0;border-bottom-right-radius:0}
-.cell .bar.per{background:linear-gradient(90deg,#ff6f91,#ff9a8b)}.cell .bar.pp{background:var(--roseSoft)}.cell .bar.fer{background:linear-gradient(90deg,#b39dff,#d99cf0)}.cell .bar.fer.best{background:linear-gradient(90deg,#7f5ce0,#b26fd9)}
+.cell .bar.per{background:linear-gradient(90deg,#ff6f91,#ff9a8b)}.cell .bar.pp{background:var(--roseSoft)}.cell .bar.fer{background:linear-gradient(90deg,#b39dff,#d99cf0)}.cell .bar.fer.best{background:linear-gradient(90deg,#7f5ce0,#b26fd9)}.cell .bar.fer.ext{background:rgba(179,157,255,.26)}
 .tierDot{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 6px color-mix(in srgb,currentColor 0%,transparent)}
 .cell.w{color:#fff}
 .cell .num{position:relative;z-index:1;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:15px}
@@ -222,6 +222,8 @@ section.view{display:none}section.view.on{display:block}
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 4px 12px;font-size:12px;color:var(--mute)}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend span::before{content:"";width:16px;height:10px;border-radius:5px;background:var(--c)}
+.legend span.lx{flex-basis:100%}
+#pCur .plist .r{gap:14px;align-items:baseline}#pCur .plist .r>span{flex:0 1 auto;min-width:0}#pCur .plist .r>b{flex:0 1 58%;min-width:0;overflow-wrap:anywhere}
 .legend span.o::before{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f4a259)}
 .cellrow{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--glass);background:var(--card);border-radius:22px;padding:15px 18px;margin-bottom:12px;color:var(--ink);font-size:17px;text-align:start}
 .cellrow svg{width:22px;height:22px;flex:none;color:var(--rose)}
@@ -234,7 +236,7 @@ section.view{display:none}section.view.on{display:block}
     <div class="wdrow"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
     <div class="grid" id="grid"></div>
   </div>
-  <div class="legend"><span style="--c:linear-gradient(90deg,#ff6f91,#ff9a8b)">Месячные</span><span style="--c:var(--roseSoft)">Прогноз</span><span style="--c:linear-gradient(90deg,#b39dff,#d99cf0)">Фертильное окно</span><span style="--c:linear-gradient(90deg,#7f5ce0,#b26fd9)">Лучшие дни</span><span class="o">Вероятная овуляция</span></div>
+  <div class="legend"><span style="--c:linear-gradient(90deg,#ff6f91,#ff9a8b)">Месячные</span><span style="--c:var(--roseSoft)">Прогноз</span><span style="--c:linear-gradient(90deg,#7f5ce0,#b26fd9)">Лучшие дни</span><span style="--c:linear-gradient(90deg,#b39dff,#d99cf0)">Основное фертильное окно</span><span style="--c:rgba(179,157,255,.24)" class="lx">Расширенный диапазон: возможная фертильность при смещении овуляции</span><span class="o">Предполагаемая овуляция</span></div>
   <button class="cellrow" id="editP"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg><span>Изменить даты месячных</span></button>
   <div class="card" id="dayCard"></div>
 </section>
@@ -297,6 +299,7 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
   <div class="card" id="notifCard"></div></div>
   <h2>Цикл и оформление</h2>
   <div class="card">
+    <div style="padding:4px 0 12px;border-bottom:.5px solid var(--line)"><div style="margin-bottom:8px">Календарь</div><div class="chips" id="extCh"><button class="chip" data-k="0">Основной прогноз</button><button class="chip" data-k="1">С расширенным диапазоном</button></div><p class="small" style="margin:8px 0 0">Расширенный диапазон — светлые дни, фертильные только при смещении овуляции.</p></div>
     <div style="padding:4px 0 12px;border-bottom:.5px solid var(--line)"><div style="margin-bottom:8px">Оформление</div><div class="chips" id="themeCh"><button class="chip" data-k="auto">Как в iPhone</button><button class="chip" data-k="light">Светлое</button><button class="chip" data-k="dark">Тёмное</button></div></div>
     <label class="sw" style="border-bottom:.5px solid var(--line)"><span>Режим беременности</span><input type="checkbox" id="pregSw"><i></i></label>
     <div class="set" id="pregLmpRow"><label for="pregLmp">Первый день последних месячных</label><input type="date" id="pregLmp"></div>
@@ -599,7 +602,7 @@ function markers(a,b){
 }
 // диапазон с весами: тре­угольник вокруг наиболее вероятной даты
 function spread(from,to,est){const n=diff(from,to)+1,w=[];let tot=0;for(let i=0;i<n;i++){const d=add(from,i),v=1/(1+Math.abs(diff(est,d)));w.push([d,v]);tot+=v}w.forEach(x=>x[1]/=tot);return w}
-function mkDist(o){const best={from:add(o.est,-BEST_BEFORE),to:o.est},win={from:add(o.range.from,-SPERM_DAYS),to:add(o.range.to,EGG_DAYS)};return{...o,best,win,w:o.w||spread(o.range.from,o.range.to,o.est)}}
+function mkDist(o){const best={from:add(o.est,-BEST_BEFORE),to:o.est},main={from:add(o.est,-SPERM_DAYS),to:add(o.est,EGG_DAYS)},win={from:add(o.range.from,-SPERM_DAYS),to:add(o.range.to,EGG_DAYS)};return{...o,best,main,win,w:o.w||spread(o.range.from,o.range.to,o.est)}}
 function ovDist(c,avgLen,lenSd,lut){
  const m=c.marks,g=+S.grow||1.5,doc=m.doc||null;
  if(m.rupt)return mkDist({how:'УЗИ',src:'разрыв фолликула на УЗИ',conf:'подтверждена',confirmed:true,est:add(m.rupt,-1),range:{from:add(m.rupt,-2),to:m.rupt},doc,
@@ -625,30 +628,57 @@ function ovDist(c,avgLen,lenSd,lut){
 }
 const cycleOf=d=>{if(!M.cyc.length)return null;let c=null;for(const x of M.cyc)if(x.start<=d)c=x;if(!c)return null;if(c.next&&d>=c.next)return null;if(!c.next&&d>=M.nextPred)return null;return c};
 // где день относительно окна: 'best' — лучшие дни, 'win' — расширенное окно, 'low' — вне окна
-function tierOf(d,dist){if(d>=dist.best.from&&d<=dist.best.to)return'best';if(d>=dist.win.from&&d<=dist.win.to)return'win';return'low'}
+function tierOf(d,dist){if(d>=dist.best.from&&d<=dist.best.to)return'best';if(d>=dist.main.from&&d<=dist.main.to)return'win';if(d>=dist.win.from&&d<=dist.win.to)return'ext';return'low'}
 // покрытие окна: для каждой возможной даты овуляции смотрим, была ли близость в лучшие дни (0–2 дня до неё) или хотя бы в окне
 function coverage(c){
  const end=c.next?add(c.next,-1):add(c.start,70);
  const sx=Object.keys(E).filter(d=>d>=c.start&&d<=end&&E[d].sex?.includes('u')).sort();
- let best=0,any=0,nBest=0;const n=c.dist.w.length;
+ let best=0,any=0,nBest=0;const n=c.dist.w.length,miss=[];
  for(const[o,w]of c.dist.w){const offs=sx.map(d=>diff(d,o));const b=offs.some(x=>x>=0&&x<=BEST_BEFORE),a=b||offs.some(x=>x>=-EGG_DAYS&&x<=SPERM_DAYS);
-  if(b){best+=w;nBest++}if(a)any+=w}
- const lvl=best>=.7?'good':best>=.3||any>=.7?'part':any>0?'weak':'none';
- return{sx,best,any,nBest,n,lvl};
+  if(b){best+=w;nBest++}else miss.push(o);if(a)any+=w}
+ // оценивается своевременность близости, а не вероятность беременности
+ const lvl=!sx.length?'low':best>=.9?'vgood':best>=.65?'good':best>=.3||any>=.6?'mod':'low';
+ return{sx,best,any,nBest,n,lvl,miss};
 }
-const COV={good:['хорошее','var(--fert)'],part:['частичное','var(--gold)'],weak:['слабое','var(--gold)'],none:['не покрыто','var(--rose)']};
+const COV={vgood:['очень хорошее','var(--fert)'],good:['хорошее','var(--fert)'],mod:['умеренное','var(--gold)'],low:['недостаточное','var(--rose)']};
+// список дат: «17, 20 и 21 декабря»
+function fmtDays(ds){if(!ds.length)return'';const g=[];for(const d of ds){const k=d.slice(0,7);const l=g[g.length-1];if(l&&l.k===k)l.d.push(d);else g.push({k,d:[d]})}
+ const parts=g.map(x=>{const n=x.d.map(d=>+d.slice(8));const m=fmt(x.d[0]).replace(/^\d+\s*/,'');return{n,m}});
+ const all=[];parts.forEach((p,i)=>p.n.forEach((v,j)=>all.push(v+(j===p.n.length-1?' '+p.m:''))));
+ return all.length===1?all[0]:all.slice(0,-1).join(', ')+' и '+all[all.length-1]}
+// группы подряд идущих дат: «15–16 декабря»
+function fmtSpans(ds){const r=[];for(const d of ds){const l=r[r.length-1];if(l&&diff(l[1],d)===1)l[1]=d;else r.push([d,d])}return r.map(([a,b])=>fmtR(a,b)).join(', ')}
+// ДПО — от самой поздней и самой ранней возможной овуляции
+function dpoOf(c,t){const R=c.dist.range;if(t<=R.to)return null;const a=diff(R.to,t),b=diff(R.from,t);return c.dist.confirmed||a===b?String(diff(c.dist.est,t)):a+'–'+b}
+// тест на беременность — от самой поздней возможной даты овуляции
+function testOf(c){const o=c.dist.range.to;return{early:add(o,10),rel:add(o,14),from:o}}
+// единая сводка цикла: её используют «Сегодня», «Календарь», «Аналитика» и «Планирование»
+function plan(c,t=today()){const D=c.dist,a=coverage(c);return{c,D,est:D.est,main:D.main,best:D.best,ext:D.win,range:D.range,doc:D.doc,sx:a.sx,cov:a,dpo:dpoOf(c,t),test:testOf(c),open:!c.next&&t<=D.win.to}}
+// персональный вывод простыми словами
+function verdict(P,t=today()){const D=P.D,a=P.cov,sx=P.sx;const out=[];
+ if(!sx.length)return P.open?`Близость в этом цикле не отмечена. Основное фертильное окно — ${fmtR(P.main.from,P.main.to)}, лучшие дни — ${fmtR(P.best.from,P.best.to)}.`:'Близость в фертильное окно этого цикла не отмечена.';
+ const inBest=sx.filter(d=>d>=P.best.from&&d<=P.best.to),later=sx.filter(d=>d>P.best.to&&d<=P.ext.to),early=sx.filter(d=>d<P.best.from&&d>=P.main.from),earlier=sx.filter(d=>d<P.main.from&&d>=P.ext.from),out_=sx.filter(d=>d<P.ext.from||d>P.ext.to);
+ if(inBest.length)out.push(`Близость ${fmtDays(inBest)} пришлась ${inBest.length>1?'на наиболее благоприятные дни':'на один из наиболее благоприятных дней'}.`);
+ if(early.length)out.push(`${inBest.length?'Контакт':'Близость'}${early.length>1&&inBest.length?'ы':''} ${fmtDays(early)} ${inBest.length?(early.length>1?'пришлись':'пришёлся'):'пришлась'} на основное фертильное окно.`);
+ if(earlier.length)out.push(`${fmtDays(earlier)} — учитывает возможность более ранней овуляции.`.replace(/^./,x=>x.toUpperCase()));
+ if(later.length)out.push(`${out.length?'Контакт'+(later.length>1?'ы ':' '):'Близость '}${fmtDays(later)} ${out.length?'дополнительно учитыва'+(later.length>1?'ют':'ет'):'учитывает'} возможность более поздней овуляции.`);
+ if(out_.length&&!inBest.length&&!early.length&&!earlier.length&&!later.length)out.push(`Близость ${fmtDays(out_)} была вне фертильного окна по прогнозу.`);
+ const mE=a.miss.filter(o=>o<P.est),mL=a.miss.filter(o=>o>P.est);
+ if(!a.miss.length)out.push('Благоприятные дни покрыты при любой из возможных дат овуляции.');
+ else{if(mE.length)out.push(`Если овуляция была раньше (${fmtSpans(mE)}), её лучшие дни близостью не покрыты.`);
+  if(mL.length)out.push(`Если овуляция будет позже (${fmtSpans(mL)}), её лучшие дни пока не покрыты.`.replace('будет позже',t>mL[mL.length-1]?'была позже':'будет позже').replace(' пока не',t>mL[mL.length-1]?' не':' пока не'))}
+ if(P.open&&!D.confirmed){const fut=mL.filter(o=>o>=t);
+  out.push(fut.length?`Если хочется подстраховаться на случай поздней овуляции, достаточно близости раз в 1–2 дня до ${fmt(add(fut[fut.length-1],0))} — каждый день не нужен.`:'Дополнительная близость не обязательна — каждый день не нужен.')}
+ if(!P.c.next&&t>P.range.from)out.push(`Тест на беременность: чувствительный — с ${fmt(P.test.early)}, обычный — с ${fmt(P.test.rel)}.`);
+ if(D.how==='календарь')out.push('Овуляция здесь — расчёт по календарю, поэтому оценка приблизительная. ЛГ-тесты сделают её точнее.');
+ return out.join(' ')}
 // оценка цикла как попытки
 function attempt(c){
- const r=coverage(c);const t=today();const ov=c.dist.est;
+ const P=plan(c);const r=P.cov;const ov=c.dist.est;
  const offs=r.sx.map(d=>diff(ov,d));
- const open=!c.next&&t<=c.dist.win.to;
- let why;
- if(!r.sx.length)why='Близости без защиты не было.';
- else if(r.lvl==='none')why='Близость была вне фертильного окна при любой возможной дате овуляции.';
- else why=`Лучшие дни покрыты для ${r.nBest} из ${r.n} возможных дат овуляции (${fmtR(c.dist.range.from,c.dist.range.to)}).`+(r.lvl==='good'?'':r.any>r.best+.05?' Остальная близость пришлась на окно, но не на самые благоприятные дни.':'');
- if(c.dist.how==='календарь'&&r.sx.length)why+=' Овуляция здесь — расчёт по календарю, поэтому оценка приблизительная. ЛГ-тесты сделают её точнее.';
- const st=open?['идёт','var(--mute)']:COV[r.lvl];
- return{...r,open,why,st,offs};
+ const why=verdict(P);
+ const st=P.open&&!r.sx.length?['идёт','var(--mute)']:COV[r.lvl];
+ return{...r,open:P.open,why,st,offs};
 }
 function strip(c,a){let h='';for(let o=-6;o<=2;o++){const p=o>=-BEST_BEFORE&&o<=0?2:o>=-SPERM_DAYS&&o<=EGG_DAYS?1:0;const sx=a.offs.includes(o);
   h+=`<div style="text-align:center"><div style="height:28px;border-radius:8px;background:${o===0?'var(--ov)':p?`color-mix(in srgb,var(--fert) ${p===2?70:30}%,transparent)`:'var(--line)'};display:grid;place-items:center">${sx?'<svg width="15" height="15" viewBox="0 0 24 24" fill="var(--rose)" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg>':''}</div><span class="small">${o===0?'ов.':o>0?'+'+o:o}</span></div>`}
@@ -660,16 +690,16 @@ function predict(d){
  const L=Math.round(M.avgLen);const k=Math.floor(diff(M.nextPred,d)/L);const st=add(M.nextPred,k*L);
  const off=diff(st,d);const est=add(st,L-M.lut-1);const u=Math.min(5,Math.ceil(2*Math.max(1.2,M.lenSd)));
  const dist=mkDist({est,range:{from:add(est,-u),to:add(est,u)},w:[[est,1]]});const tier=tierOf(d,dist);
- return{start:st,per:off<M.avgPer,tier,ov:d===est,win:tier!=='low',best:tier==='best'};
+ return{start:st,per:off<M.avgPer,tier,ov:d===est,win:tier!=='low',best:tier==='best',ext:tier==='ext'};
 }
 function dayInfo(d){
  const c=cycleOf(d);
- if(c){const tier=tierOf(d,c.dist);return{c,cd:diff(c.start,d)+1,tier,ov:d===c.dist.est,per:isFlow(d),pper:false,win:tier!=='low',best:tier==='best'}}
- const p=predict(d);if(p)return{cd:diff(p.start,d)+1,tier:p.tier,ov:p.ov,per:false,pper:p.per,win:p.win,best:p.best};
+ if(c){const tier=tierOf(d,c.dist);return{c,cd:diff(c.start,d)+1,tier,ov:d===c.dist.est,per:isFlow(d),pper:false,win:tier!=='low',best:tier==='best',ext:tier==='ext'}}
+ const p=predict(d);if(p)return{cd:diff(p.start,d)+1,tier:p.tier,ov:p.ov,per:false,pper:p.per,win:p.win,best:p.best,ext:p.ext};
  return{tier:'low'}
 }
 // качественная оценка дня вместо процентов
-const TIER={best:['лучшие дни','самые благоприятные дни для зачатия','#ff6f91'],win:['фертильное окно','зачатие возможно','#b39dff'],low:['вне окна','зачатие маловероятно','#cdbce7']};
+const TIER={best:['лучшие дни','наиболее благоприятные дни для зачатия','#ff6f91'],win:['основное фертильное окно','дни вокруг предполагаемой даты овуляции','#b39dff'],ext:['возможная фертильность при смещении овуляции','зачатие возможно, если овуляция окажется раньше или позже предполагаемой даты','#d9ccff','возможная фертильность'],low:['вне окна по прогнозу','зачатие маловероятно, если овуляция не сместится сильнее ожидаемого','#cdbce7']};
 const level=t=>TIER[t||'low'];
 
 /* ---------- render ---------- */
@@ -680,7 +710,7 @@ function render(){if(!S.seed&&Object.keys(LABSEED).length){S.seed={labs:LABSEED,
 const ICON={drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',heart:'<path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/>',lh:'<rect x="9" y="3" width="6" height="18" rx="2"/><path d="M9 9h6M9 13h6"/>',temp:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>',sym:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14s1.2 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9.5 10h.01M14.5 10h.01"/>'};
 const ico=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 const fmtR=(a,b)=>{if(a===b)return fmt(a);const A=P(a),B=P(b);return A.getMonth()===B.getMonth()?`${A.getDate()}–${B.getDate()} ${MONG[B.getMonth()]}`:`${fmt(a)} – ${fmt(b)}`};
-function phase(d){const inf=dayInfo(d);if(isFlow(d))return'Месячные';if(inf.pper)return'Месячные (прогноз)';if(inf.ov)return inf.c?.dist.confirmed?'День овуляции':'Вероятная овуляция';if(inf.best)return'Лучшие дни';if(inf.win)return'Фертильное окно';if(!inf.cd)return'';
+function phase(d){const inf=dayInfo(d);if(isFlow(d))return'Месячные';if(inf.pper)return'Месячные (прогноз)';if(inf.ov)return inf.c?.dist.confirmed?'День овуляции':'Предполагаемая овуляция';if(inf.best)return'Лучшие дни';if(inf.ext)return'Возможная фертильность при смещении овуляции';if(inf.win)return'Основное фертильное окно';if(!inf.cd)return'';
  const ov=inf.c?inf.c.dist.est:null;if(ov)return d<ov?'Фолликулярная фаза':'Лютеиновая фаза';return inf.cd<M.avgLen-M.lut?'Фолликулярная фаза':'Лютеиновая фаза'}
 function tags(e){if(!e)return[];const T=[];const L=(o,k)=>o.find(x=>x[0]===k)?.[1]||'';
  if(e.flow)T.push('Месячные: '+L(OPT.flow,e.flow).toLowerCase());
@@ -743,7 +773,7 @@ function renderHero(){
  if(c){const inf=dayInfo(t),ov=c.dist.est;ph=isFlow(t)?'period':diff(M.nextStart,t)>=1?'late':t===ov?'ov':inf.win&&t<=c.dist.range.to?'fert':t<ov?'foll':'lut'}
  const pal=PAL[ph];ORB.phase=ph;
  const rs=document.documentElement.style;pal.bg.forEach((x,i)=>rs.setProperty('--b'+(i+1),x));
- $('giant').textContent=pal.word;fitGiant();$('tagline').textContent=pal.tag;
+ $('giant').textContent=pal.word;fitGiant();$('tagline').textContent=ph==='fert'&&dayInfo(t).ext?'Возможна при смещении овуляции':pal.tag;
  $('hDate').textContent=`${D.getDate()} ${MONG[D.getMonth()]}`;
  if(!c){ORB.L=28;ORB.cd=0;ORB.days=[];$('orbN').textContent='';$('orbL').textContent='';
   $('hTitle').textContent='Добро пожаловать';$('hBig').textContent='Начнём';$('hSub').textContent='Отметьте первый день последних месячных — прогноз и фазы построятся сами.';$('hCh').hidden=true;
@@ -756,33 +786,33 @@ function renderHero(){
  let T,B,Sb='',act='start',bl='Начало цикла';
  if(isFlow(t)){const run=curRun();const fut=run?diff(t,run.end):0;T='Месячные';B=`${cd}-й день`;Sb=fut>0?`По прогнозу ещё ${days(fut)}.`:'По прогнозу последний день.';act=fut>0?'end':'more';bl=fut>0?'Закончились':'Ещё идут'}
  else if(late>=1){T='Задержка';B=days(late);Sb='Тест на беременность уже покажет результат.'}
- else if(t<ov){T='До овуляции';B='≈ '+days(diff(t,ov));Sb=`Вероятнее всего ${fmt(ov)}, возможно ${fmtR(R.from,R.to)} (${c.dist.src}).`}
- else if(t===ov){T=c.dist.confirmed?'Овуляция':'Вероятная овуляция';B='сегодня';Sb=`Возможные даты — ${fmtR(R.from,R.to)} (${c.dist.src}).${t<=c.dist.doc?.to?' Врач рекомендовал близость до '+fmt(c.dist.doc.to)+'.':''}`}
- else if(t<=R.to){T='До месячных';B=toP>0?days(toP):'сегодня';Sb=`Овуляция ${est}была ${fmt(ov)}, но могла быть до ${fmt(R.to)} — окно ещё открыто.`}
- else{T='До месячных';B=toP>0?days(toP):'сегодня';const a=diff(R.to,t),b=diff(R.from,t);Sb=c.dist.confirmed?`Овуляция была ${fmt(ov)} (${c.dist.src}). ${a===b?a:a+'–'+b} ДПО.`:`Овуляция ${est}была ${fmt(ov)} (${c.dist.src}). Сейчас ${a}–${b} ДПО.`}
+ else if(t<ov){T='До овуляции';B='≈ '+days(diff(t,ov));Sb=`Предполагаемая овуляция ${fmt(ov)}. Основное фертильное окно ${fmtR(c.dist.main.from,c.dist.main.to)}, лучшие дни ${fmtR(c.dist.best.from,c.dist.best.to)}.`}
+ else if(t===ov){T=c.dist.confirmed?'Овуляция':'Предполагаемая овуляция';B='сегодня';Sb=`${c.dist.confirmed?'Подтверждена: '+c.dist.src+'.':'Овуляция не подтверждена — это оценка.'}${t<=c.dist.doc?.to?' Врач рекомендовал близость до '+fmt(c.dist.doc.to)+'.':''}`}
+ else if(t<=R.to){T='До месячных';B=toP>0?days(toP):'сегодня';Sb=`Предполагаемая овуляция — ${fmt(ov)}, не подтверждена. Возможна и более поздняя, до ${fmt(R.to)}.`}
+ else{T='До месячных';B=toP>0?days(toP):'сегодня';Sb=c.dist.confirmed?`Овуляция была ${fmt(ov)} (${c.dist.src}). ${dpoOf(c,t)} ДПО.`:`Предполагаемая овуляция — ${fmt(ov)}, не подтверждена. Сейчас ${dpoOf(c,t)} ДПО.`}
  {const tm=(E[today()]||{}).mucus;if((tm==='egg'||tm==='watery')&&!S.preg?.on)Sb=(Sb?Sb+' ':'')+'Сегодня слизь '+(tm==='egg'?'как яичный белок':'водянистая')+' — признак самых фертильных дней.'}
  $('hTitle').textContent=T;$('hBig').textContent=B;$('hSub').textContent=Sb;$('hSub').hidden=!Sb;
- $('hCh').hidden=false;$('hCh').innerHTML=`<i style="--c:${lv[2]}"></i>${cap(lv[0])}`;
+ $('hCh').hidden=false;$('hCh').innerHTML=`<i style="--c:${lv[2]}"></i>${cap(lv[3]||lv[0])}`;
  btn.textContent=bl;btn.dataset.act=act;
  // фазы
  const run=periods().find(p=>p.start===c.start);const pEnd=run?run.end:add(c.start,Math.round(M.avgPer)-1);const nxt=add(M.nextPred,-1);
- const Wc=c.dist.win;
- const PH=[['period','Месячные',c.start,pEnd,'Слой эндометрия обновляется'],['foll','Фолликулярная',add(pEnd,1),add(Wc.from,-1),'Растёт фолликул, поднимается эстроген'],['ov','Овуляция и окно',Wc.from,Wc.to,`Лучшие дни ${fmtR(c.dist.best.from,c.dist.best.to)}`],['lut','Лютеиновая',add(Wc.to,1),nxt,'Прогестерон готовит эндометрий']];
+ const Wc=c.dist.main;
+ const PH=[['period','Месячные',c.start,pEnd,'Слой эндометрия обновляется'],['foll','Фолликулярная',add(pEnd,1),add(Wc.from,-1),'Растёт фолликул, поднимается эстроген'],['ov','Фертильное окно',Wc.from,Wc.to,`Лучшие дни ${fmtR(c.dist.best.from,c.dist.best.to)}`],['lut','Лютеиновая',add(Wc.to,1),nxt,'Прогестерон готовит эндометрий']];
  const cur=ph==='period'?'period':ph==='foll'?'foll':ph==='fert'||ph==='ov'?'ov':'lut';
  $('phases').innerHTML=PH.filter(x=>x[3]>=x[2]).map(([k,n,a,b,tx])=>`<div class="ph${k===cur?' now':''}" style="--c1:${PAL[k].a};--c2:${PAL[k].b}">${k===cur?'<em>сейчас</em>':''}<div class="mo"></div><b>${n}</b><div class="dt">${fmtR(a,b)}</div><p>${tx}</p></div>`).join('');
  requestAnimationFrame(phScroll);
  const inN=n=>n<=0?'сегодня':'через '+days(n);
  const curEnd=R.to;
  const nextOv=add(M.nextPred,Math.round(M.avgLen)-M.lut-1);
- let w1,w2,wl,ws;if(t<=Wc.to){w1=Wc.from;w2=Wc.to;wl='Фертильное окно';ws=t>=w1?'<em class="now">идёт сейчас</em>':`<em>${inN(diff(t,w1))}</em>`}else{const u=Math.min(5,Math.ceil(2*Math.max(1.2,M.lenSd)));w1=add(nextOv,-u-5);w2=add(nextOv,u+1);wl='Следующее окно';ws=`<em>${inN(diff(t,w1))}</em>`}
- let od,ol,os;if(t<=curEnd){od=(c.dist.confirmed?'':'≈ ')+fmt(ov);ol=c.dist.confirmed?'Овуляция':'Вероятная овуляция';os=t>=R.from?'<em class="now">возможна сейчас</em>':`<em>${inN(diff(t,ov))}</em>`}else{od='≈ '+fmt(nextOv);ol='Следующая овуляция';os=`<em>${inN(diff(t,nextOv))}</em>`}
+ let w1,w2,wl,ws;if(t<=Wc.to){w1=Wc.from;w2=Wc.to;wl='Основное фертильное окно';ws=t>=w1?'<em class="now">идёт сейчас</em>':`<em>${inN(diff(t,w1))}</em>`}else{w1=add(nextOv,-SPERM_DAYS);w2=add(nextOv,EGG_DAYS);wl='Следующее окно';ws=`<em>${inN(diff(t,w1))}</em>`}
+ let od,ol,os;if(t<=curEnd){od=(c.dist.confirmed?'':'≈ ')+fmt(ov);ol=c.dist.confirmed?'Овуляция':'Овуляция (оценка)';os=t>=R.from?'<em class="now">возможна сейчас</em>':`<em>${inN(diff(t,ov))}</em>`}else{od='≈ '+fmt(nextOv);ol='Следующая овуляция';os=`<em>${inN(diff(t,nextOv))}</em>`}
  const pl=late>=1?'Месячные ожидались':'Следующие месячные',ps=late>=1?`<em class="now">задержка ${days(late)}</em>`:`<em>${inN(diff(t,M.nextPred))}</em>`;
  $('nextc').innerHTML=[['#b39dff',wl,fmtR(w1,w2),ws],['#f4a259',ol,od,os],['#ff6f91',pl,fmt(late>=1?M.nextStart:M.nextPred),ps]].map(([c,a,b,s])=>`<div style="--c:${c}"><i></i><b>${b}</b><span>${a}</span>${s}</div>`).join('');
  renderQuick();
  let h='';
  const ovT=R.to;
- if(t>ovT&&!isFlow(t)){const pos=Object.keys(E).some(d=>d>=c.start&&(E[d].preg==='pos'||E[d].preg==='faint'));if(!pos)h=`<div class="card"><h3>Тест на беременность</h3><div class="plist"><div class="r"><span>Чувствительный</span><b>с ${fmt(add(ovT,10))}</b></div><div class="r"><span>Обычный, надёжнее</span><b>с ${fmt(add(ovT,14))}</b></div></div></div>`}
- else if(inf.win)h=`<div class="card"><h3>${inf.best?'Лучшие дни':'Фертильное окно'}</h3><p class="mute" style="margin:0">Окно ${fmtR(c.dist.win.from,c.dist.win.to)}, лучшие дни — ${fmtR(c.dist.best.from,c.dist.best.to)}. Сперматозоиды живут до 5 дней, яйцеклетка — около суток, поэтому близость раз в 1–2 дня до конца окна покрывает и неточность даты овуляции.${c.dist.doc?` Рекомендация врача: ${fmtR(c.dist.doc.from,c.dist.doc.to)}.`:''}</p></div>`;
+ if(t>ovT&&!isFlow(t)){const pos=Object.keys(E).some(d=>d>=c.start&&(E[d].preg==='pos'||E[d].preg==='faint'));const T_=testOf(c);if(!pos)h=`<div class="card"><h3>Тест на беременность</h3><div class="plist"><div class="r"><span>Чувствительный</span><b>с ${fmt(T_.early)}</b></div><div class="r"><span>Обычный, надёжнее</span><b>с ${fmt(T_.rel)}</b></div></div></div>`}
+ else if(inf.win)h=`<div class="card"><h3>${inf.best?'Лучшие дни':inf.ext?'Возможная фертильность при смещении овуляции':'Основное фертильное окно'}</h3><p class="mute" style="margin:0">${inf.ext?'Этот день фертилен, только если овуляция сместится относительно предполагаемой. ':''}Основное фертильное окно — ${fmtR(c.dist.main.from,c.dist.main.to)}, лучшие дни — ${fmtR(c.dist.best.from,c.dist.best.to)}.${c.dist.doc?` Рекомендация врача: ${fmtR(c.dist.doc.from,c.dist.doc.to)}.`:''} Близости раз в 1–2 дня достаточно — каждый день не нужен.</p></div>`;
  $('hintCard').innerHTML=h;drawOrbOnce();
 }
 
@@ -880,7 +910,8 @@ function renderToday(){
  let hint='';
  if(e.mucus==='egg'||e.mucus==='watery')hint='Слизь водянистая или тянущаяся — частый признак ближайших дней до овуляции.';
  else if(e.lh==='pos')hint='Положительный ЛГ-тест: овуляция обычно через 12–36 часов. Сегодня и завтра — лучшие дни.';
- else if(inf.best)hint='Сейчас самые благоприятные дни. Близость раз в 1–2 дня покрывает всё окно.';
+ else if(inf.best)hint='Сейчас самые благоприятные дни. Близости раз в 1–2 дня достаточно — каждый день не нужен.';
+ else if(inf.ext)hint='Этот день фертилен, только если овуляция сместится относительно предполагаемой даты. Это расширенный диапазон — погрешность прогноза, а не основное окно.';
  $('dayChance').innerHTML=`<div class="chance"><i class="tierDot" style="background:${lv[2]}"></i><div><b>${cap(lv[0])}</b><div class="mute">${lv[1]}</div></div></div>${hint?`<div class="hint">${hint}</div>`:''}`;
  chips('c-flow','flow',OPT.flow);chips('c-sex','sex',OPT.sex,true);chips('c-lh','lh',OPT.lh);chips('c-mucus','mucus',OPT.mucus);chips('c-preg','preg',OPT.preg);chips('c-sym','sym',OPT.sym,true);chips('c-vit','vit',OPT.vit,true);
  renderUS();renderLHT();
@@ -920,11 +951,12 @@ function renderCal(){
  $('mLabel').textContent=cap(MON[m.getMonth()])+' '+m.getFullYear();
  const first=iso(m);const lead=(m.getDay()+6)%7;const t=today();
  const cells=[];for(let i=0;i<42;i++){const d=add(first,i-lead);if(i>=35&&P(d).getMonth()!==m.getMonth())break;const inf=dayInfo(d);
-  cells.push({d,inf,ty:isFlow(d)?'per':inf.pper?'pp':(inf.win||inf.ov)?'fer':''})}
+  cells.push({d,inf,ty:isFlow(d)?'per':inf.pper?'pp':(inf.ov||(inf.win&&(!inf.ext||S.showExt)))?'fer':''})}
+ {const lx=document.querySelector('.legend .lx');if(lx)lx.hidden=!S.showExt}
  $('grid').innerHTML=cells.map((c,i)=>{const dd=P(c.d),e=E[c.d]||{};
   const jl=i%7>0&&c.ty&&cells[i-1].ty===c.ty,jr=i%7<6&&c.ty&&cells[i+1]?.ty===c.ty;
   const mk=(e.sex?.includes('u')?HEART:'')+(e.lh==='pos'?'<i></i>':'');
-  return`<button class="cell${dd.getMonth()!==m.getMonth()?' out':''}${c.ty==='per'||c.ty==='fer'?' w':''}" data-d="${c.d}" aria-label="${fmt(c.d)}${c.ty?', '+phase(c.d):''}">${c.ty?`<span class="bar ${c.ty}${c.ty==='fer'&&c.inf.best?' best':''}${jl?' jl':''}${jr?' jr':''}"></span>`:''}<span class="num${c.d===t?' td':''}${c.d===calSel?' sl':''}">${dd.getDate()}</span>${c.inf.ov?'<i class="ovm"></i>':''}<span class="mk">${mk}</span></button>`}).join('');
+  return`<button class="cell${dd.getMonth()!==m.getMonth()?' out':''}${c.ty==='per'||(c.ty==='fer'&&!(c.inf.ext&&!c.inf.ov))?' w':''}" data-d="${c.d}" aria-label="${fmt(c.d)}${c.ty?', '+phase(c.d):''}">${c.ty?`<span class="bar ${c.ty}${c.ty==='fer'&&c.inf.best?' best':''}${c.ty==='fer'&&c.inf.ext&&!c.inf.ov?' ext':''}${jl?' jl':''}${jr?' jr':''}"></span>`:''}<span class="num${c.d===t?' td':''}${c.d===calSel?' sl':''}">${dd.getDate()}</span>${c.inf.ov?'<i class="ovm"></i>':''}<span class="mk">${mk}</span></button>`}).join('');
 }
 function renderDayCard(){const d=calSel,t=today(),inf=dayInfo(d),D=P(d);const tg=tagHtml(E[d]);
  const W=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
@@ -1151,13 +1183,13 @@ function notifPlan(){
  if(n.labs)allLab().forEach(x=>{const d=dueDate(x[0]);if(d){const s=sugFor(x[0]);push('lab-'+x[0],d<t?t:d,n.time,`Пора пересдать: ${s?s.title:x[1]}`,s?s.why:'Напоминание из «Моего цикла».','labs')}});
  if(n.vit)for(let i=0;i<14;i++)push('vit'+i,add(t,i),n.time,'Витамины','Фолиевая кислота и витамины по назначению врача.','vit');
  if(c&&!pregOn()){
-  const ov=c.dist.est,W=c.dist.win,B=c.dist.best,ovT=c.dist.range.to;
+  const ov=c.dist.est,W=c.dist.main,B=c.dist.best,ovT=c.dist.range.to;
   const L=Math.round(M.avgLen),nOv=add(M.nextPred,L-M.lut-1);
   if(n.period){push('per-1',add(M.nextPred,-1),'20:00','Завтра ожидаются месячные',`По прогнозу ${fmt(M.nextPred)}. Если начнутся — отметьте «Начало цикла».`,'period');push('per-2',add(M.nextPred,L-1),'20:00','Завтра ожидаются месячные','Прогноз на следующий цикл.','period')}
-  if(n.fert){push('fert-1',W.from,n.time,'Началось фертильное окно',`Окно до ${fmt(W.to)}, лучшие дни ${fmtR(B.from,B.to)}. Близость раз в 1–2 дня покрывает всё окно.`,'fert');push('fert-2',add(nOv,-5),n.time,'Началось фертильное окно','Следующий цикл: лучшие дни для зачатия.','fert')}
-  if(n.ov){push('ov-1',ov,n.time,'Вероятная дата овуляции',`Оценка: ${c.dist.src}. Возможно ${fmtR(c.dist.range.from,c.dist.range.to)}.`,'ov');push('ov-2',nOv,n.time,'Вероятная дата овуляции','Прогноз по средней длине цикла.','ov')}
+  if(n.fert){push('fert-1',W.from,n.time,'Началось фертильное окно',`Окно до ${fmt(W.to)}, лучшие дни ${fmtR(B.from,B.to)}. Близости раз в 1–2 дня достаточно.`,'fert');push('fert-2',add(nOv,-5),n.time,'Началось фертильное окно','Следующий цикл: лучшие дни для зачатия.','fert')}
+  if(n.ov){push('ov-1',ov,n.time,'Предполагаемая дата овуляции',`Оценка: ${c.dist.src}. Возможно ${fmtR(c.dist.range.from,c.dist.range.to)}.`,'ov');push('ov-2',nOv,n.time,'Предполагаемая дата овуляции','Прогноз по средней длине цикла.','ov')}
   if(n.lh)for(let i=-3;i<=1;i++)push('lh'+i,add(ov,i),n.time,'ЛГ-тест','Сделайте тест на овуляцию и отметьте результат.','lh');
-  if(n.test){push('test-1',add(ovT,10),n.time,'Можно сделать чувствительный тест','Тест 10 мМЕ. Надёжнее — с '+fmt(add(ovT,14))+'.','test');push('test-2',add(ovT,14),n.time,'Можно сделать тест на беременность','Утренняя моча даёт самый точный результат.','test')}
+  if(n.test){push('test-1',testOf(c).early,n.time,'Можно сделать чувствительный тест','Тест 10 мМЕ. Надёжнее — с '+fmt(testOf(c).rel)+'.','test');push('test-2',testOf(c).rel,n.time,'Можно сделать тест на беременность','Утренняя моча даёт самый точный результат.','test')}
   if(n.bbt)for(let i=0;i<7;i++)push('bbt'+i,add(t,i+1),'07:00','Базальная температура','Измерьте сразу после сна, не вставая.','bbt');
  }
  return out.sort((a,b)=>a.at<b.at?-1:1).slice(0,60);
@@ -1297,7 +1329,7 @@ function quality(){
  const useful=from?list:list.filter((x,i)=>list.slice(0,i+1).some(y=>y.sx.length)); // без даты начала — считаем с первого цикла с близостью
  const done=useful.filter(x=>!x.open);
  const cnt=k=>done.filter(x=>x.lvl===k).length;
- return{list:useful,done,good:cnt('good'),part:cnt('part')+cnt('weak'),none:cnt('none')};
+ return{list:useful,done,vgood:cnt('vgood'),good:cnt('good')+cnt('vgood'),good1:cnt('good'),mod:cnt('mod'),low:cnt('low')};
 }
 function renderStats(){
  const closed=M.cyc.filter(c=>c.len);
@@ -1308,23 +1340,27 @@ function renderStats(){
   [(Math.round(M.avgLen)-M.lut)+'-й','день овуляции']
  ].map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('')+`<p class="small" style="grid-column:1/-1;margin:0">${closed.length} завершённых циклов. Овуляция — по стандарту гинекологов: за ${M.lut} дней до следующих месячных (при цикле 28 дней — 14-й день). Положительный ЛГ-тест или подъём температуры уточняют её в своём цикле.${M.lens.length>=3&&M.lenSd>4?' Циклы довольно нерегулярные, поэтому календарный прогноз менее точен — ЛГ-тесты сильно помогут.':''}</p>`;
  // текущий цикл: оценка овуляции и покрытие окна
- if(M.cur){const c=M.cur,D=c.dist,R=D.range,t=today(),a=coverage(c),A=attempt(c);
-  const dpo=t>R.to?(diff(R.to,t)===diff(R.from,t)?`${diff(R.to,t)}`:`${diff(R.to,t)}–${diff(R.from,t)}`):null;
-  const rows=[['Вероятная дата',(D.confirmed?'':'≈ ')+fmt(D.est)+` · ${diff(c.start,D.est)+1}-й день`],['Возможные даты',fmtR(R.from,R.to)],['Источник',D.src],['Надёжность',D.conf],
-   ['Фертильное окно',fmtR(D.win.from,D.win.to)],['Лучшие дни',fmtR(D.best.from,D.best.to)]].concat(D.doc?[['Рекомендация врача',fmtR(D.doc.from,D.doc.to)]]:[]).concat(dpo?[['Дней после овуляции',dpo+' ДПО']]:[]);
-  $('pCur').innerHTML=`<h3>Овуляция в текущем цикле</h3><div class="plist">${rows.map(([k,v])=>`<div class="r"><span class="mute">${k}</span><b style="font-weight:600;text-align:end">${v}</b></div>`).join('')}</div>
-  <h3 style="margin-top:16px">Покрытие фертильного окна</h3>
-  <div class="row" style="justify-content:space-between;align-items:center"><span class="mute">${a.sx.length?`близость без защиты: ${a.sx.map(d=>fmt(d)).join(', ')}`:'близость без защиты не отмечена'}</span><span style="background:${A.st[1]};color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap">${A.open&&a.sx.length?COV[a.lvl][0]+' пока':A.st[0]}</span></div>
-  ${a.sx.length?`<p class="small" style="margin:8px 0 0">${A.why}</p>`:''}
-  <details class="how" style="margin-top:12px"><summary>Как рассчитано</summary><p class="small">${D.why}</p>
-  <p class="small">Фертильное окно — 5 дней до самой ранней возможной овуляции и день после самой поздней: сперматозоиды живут до 5 суток, яйцеклетка — около 12–24 часов. Лучшие дни — 2 дня до вероятной овуляции и её день.${D.doc?' Даты врача показаны отдельно как план близости и не меняют оценку овуляции.':''}</p>
-  <p class="small">Покрытие показывает, для скольких возможных дат овуляции близость пришлась на лучшие дни. Это не вероятность беременности: точный личный процент без медицинской модели посчитать нельзя.</p></details>`}
+ if(M.cur){const c=M.cur,t=today(),P=plan(c,t),D=P.D,R=P.range,a=P.cov;
+  const rows=[['Предполагаемая овуляция',(D.confirmed?'':'ориентировочно ')+fmt(P.est).replace(' ','\u00a0')],['Основное фертильное окно',fmtR(P.main.from,P.main.to)],['Лучшие дни',fmtR(P.best.from,P.best.to)]]
+   .concat(P.doc?[['Рекомендация врача',fmtR(P.doc.from,P.doc.to)]]:[]).concat([['Близость',a.sx.length?fmtDays(a.sx):'не отмечена']]);
+  const lv=a.sx.length||!P.open?COV[a.lvl]:null;
+  const fol=D.fol;
+  const how=[['Возможные даты овуляции',fmtR(R.from,R.to)],['Расширенный диапазон',fmtR(P.ext.from,P.ext.to)],['Источник прогноза',D.src],['Неопределённость',`${D.conf}${D.confirmed?'':`, ±${Math.max(diff(R.from,P.est),diff(P.est,R.to))} дн.`}`]]
+   .concat(fol?[['Фолликул на УЗИ',`${fmtN(fol.mm)} мм, ${fmt(fol.d)}`],['Скорость роста',`≈ ${fmtN(fol.g)} мм в сутки (предположение)`]]:[])
+   .concat([['Лучшие дни покрыты',`для ${a.nBest} из ${a.n} возможных дат овуляции`]]).concat(P.dpo?[['Сейчас',P.dpo+' ДПО']]:[]);
+  $('pCur').innerHTML=`<h3>Текущий цикл</h3><div class="plist">${rows.map(([k,v])=>`<div class="r"><span class="mute">${k}</span><b style="font-weight:600;text-align:end">${v}</b></div>`).join('')}
+  <div class="r"><span class="mute">Покрытие окна</span>${lv?`<span style="background:${lv[1]};color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap">${cap(lv[0])} покрытие</span>`:'<b style="font-weight:600">пока нет отметок</b>'}</div></div>
+  ${D.confirmed?'':'<p class="small" style="margin:6px 0 0">Овуляция не подтверждена — это оценка.</p>'}
+  <div class="hint" style="margin-top:12px"><b>Вывод.</b> ${verdict(P,t)}</div>
+  <details class="how" style="margin-top:12px"><summary>Как рассчитано</summary><div class="plist" style="margin-top:8px">${how.map(([k,v])=>`<div class="r"><span class="mute">${k}</span><b style="font-weight:600;text-align:end">${v}</b></div>`).join('')}</div><p class="small">${D.why}</p>
+  <p class="small">Основное фертильное окно — 5 дней до предполагаемой овуляции и день после неё: сперматозоиды живут до 5 суток, яйцеклетка — около 12–24 часов. Лучшие дни — 2 дня до предполагаемой овуляции и её день. Расширенный диапазон — то же окно для самой ранней и самой поздней возможной даты овуляции; он учитывает погрешность прогноза и не является основным окном.${P.doc?' Даты врача показаны отдельно как план близости и не меняют оценку овуляции.':''}</p>
+  <p class="small">Покрытие оценивает своевременность близости: для каждой возможной даты овуляции проверяется, была ли близость в её лучшие дни (с учётом того, насколько дата вероятна). Очень хорошее — почти при любой дате, хорошее — при большинстве, умеренное — при части дат или в менее благоприятные дни окна, недостаточное — лучшие дни почти не покрыты. Это не вероятность беременности.</p></details>`}
  else $('pCur').innerHTML='<p class="mute">Нужна хотя бы одна отметка месячных.</p>';
  const Q=quality();
  if(Q.list.length){
-  $('pHist').innerHTML=`<h3>Покрытие окна по циклам</h3><p class="mute" style="margin-top:0">Шкала — дни вокруг вероятной овуляции: яркие — лучшие дни, бледные — остальное окно. Сердечки — близость без защиты.</p>`+
-  Q.list.slice(-8).reverse().map(x=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b>Цикл с ${fmt(x.c.start)}</b><span style="background:${x.st[1]};color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600">${x.st[0]}</span></div>${strip(x.c,x)}<div class="small">овуляция ${x.c.dist.confirmed?'':'≈ '}${fmt(x.c.dist.est)} · ${x.c.dist.src}</div><p class="small" style="margin:4px 0 0">${x.why}</p></div>`).join('')+
-  `<div class="hint">Из ${Q.done.length} завершённ${Q.done.length===1?'ого цикла':'ых циклов'}: хорошее покрытие — ${Q.good}, частичное — ${Q.part}, не покрыто — ${Q.none}.</div>`}
+  $('pHist').innerHTML=`<h3>Покрытие окна по циклам</h3><p class="mute" style="margin-top:0">Шкала — дни вокруг предполагаемой овуляции: яркие — лучшие дни, бледные — остальное основное окно. Сердечки — близость без защиты.</p>`+
+  Q.list.slice(-8).reverse().map(x=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b>Цикл с ${fmt(x.c.start)}</b><span style="background:${x.st[1]};color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600">${cap(x.st[0])}</span></div>${strip(x.c,x)}<div class="small">предполагаемая овуляция ${x.c.dist.confirmed?'':'≈ '}${fmt(x.c.dist.est)} · ${x.c.dist.src}</div><p class="small" style="margin:4px 0 0">${x.why}</p></div>`).join('')+
+  `<div class="hint">Из ${Q.done.length} завершённ${Q.done.length===1?'ого цикла':'ых циклов'}: очень хорошее покрытие — ${Q.vgood}, хорошее — ${Q.good1}, умеренное — ${Q.mod}, недостаточное — ${Q.low}.</div>`}
  else $('pHist').innerHTML='<p class="mute">История появится после первого цикла с отметками.</p>';
  // lengths
  const ls=closed.slice(-12);const mx=Math.max(40,...ls.map(c=>c.len));
@@ -1358,7 +1394,7 @@ new ResizeObserver(()=>{if(tab==='stats')drawBBT()}).observe($('bbt'));
 
 function renderPlan(){renderExams();
  const t=today();const c=M.cur;
- if(c){const ov=c.dist.range.to;const early=add(ov,10),rel=add(ov,14);const late=diff(M.nextStart,t);
+ if(c){const T_=testOf(c),ov=T_.from,early=T_.early,rel=T_.rel;const late=diff(M.nextStart,t);
   const pos=Object.keys(E).filter(d=>d>=c.start&&(E[d].preg==='pos'||E[d].preg==='faint')).sort().pop();
   $('testCard').innerHTML=pos?`<b>Есть положительный тест (${fmt(pos)}).</b><p class="mute">Обычно следующий шаг — анализ крови на ХГЧ и запись к гинекологу.</p>`:
   `<div class="plist"><div class="r"><span>Чувствительный тест (10 мМЕ)</span><b>с ${fmt(early)}</b></div><div class="r"><span>Обычный тест, надёжнее</span><b>с ${fmt(rel)}</b></div><div class="r"><span>Ожидаемые месячные</span><b>${fmt(M.nextStart)}</b></div></div>`+
@@ -1367,8 +1403,8 @@ function renderPlan(){renderExams();
  // trying timer
  if(S.tryStart){const days=diff(S.tryStart,t);const mo=Math.floor(days/30.4);const Q=quality();const lim=+ageNow()>=35?6:12;
   $('tryCard').innerHTML=`<div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="tile"><b>${mo} мес.</b><span>по календарю, ${Q.done.length} цикл${Q.done.length===1?'':Q.done.length>1&&Q.done.length<5?'а':'ов'}</span></div><div class="tile"><b style="color:var(--fert)">${Q.good}</b><span>с хорошим покрытием окна</span></div></div>
-  <p class="mute">Хорошее покрытие — близость пришлась на лучшие дни при большинстве возможных дат овуляции. Частичное — только при части дат или в менее благоприятные дни окна. Не покрыто — в окно близости не было.</p>
-  <div class="plist">${[['хорошее покрытие',Q.good],['частичное',Q.part],['окно не покрыто',Q.none]].map(([a,b])=>`<div class="r"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+  <p class="mute">Покрытие показывает, насколько своевременной была близость относительно возможных дат овуляции. Это не вероятность беременности.</p>
+  <div class="plist">${[['очень хорошее покрытие',Q.vgood],['хорошее',Q.good1],['умеренное',Q.mod],['недостаточное',Q.low]].map(([a,b])=>`<div class="r"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
   <div class="hint">${mo>=lim?`Прошло ${mo} мес. — по общим рекомендациям пора обследоваться у врача вместе с партнёром.`:`Обычно к врачу советуют идти, если беременность не наступила за ${lim} мес.${+ageNow()>=35?' (после 35 срок короче)':''}.`} Врачи считают календарные месяцы при регулярной близости. Если циклов с хорошим покрытием мало, это стоит упомянуть на приёме, но откладывать визит из-за этого не нужно — особенно при нерегулярном цикле или если не получается попасть в окно.${+ageNow()?'':' Укажите дату рождения в настройках.'}</div>`}
  else $('tryCard').innerHTML='<p class="mute">Укажите в <a href="#" data-goset style="color:var(--fert)">настройках</a> дату, когда начали пытаться, — здесь появится счётчик.</p>';
 
@@ -1564,6 +1600,11 @@ $('fbSend').onclick=async()=>{const t=$('fbText').value.trim();if(!t)return toas
  try{await navigator.clipboard.writeText(msg)}catch(e){}
  location.href=`https://t.me/${FEEDBACK_TG}?text=${encodeURIComponent(msg)}`;
  setTimeout(()=>{$('fbText').value='';toast('Спасибо! Если текст не вставился — он скопирован, вставьте его в чат')},800)};
+
+/* ---------- календарь: показывать расширенный диапазон ---------- */
+function applyExt(){$('extCh').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===(S.showExt?'1':'0'))))}
+$('extCh').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;S.showExt=c.dataset.k==='1';saveSet();applyExt();if(typeof renderCal==='function')renderCal()};
+applyExt();
 const TITLES={today:'Сегодня',cal:'Календарь',stats:'Аналитика',plan:'Планирование',set:'Настройки'};let prevTab='today';
 function go(v){if(v!=='set')prevTab=v;tab=v;$('gearBtn').setAttribute('aria-pressed',v==='set');if(v==='today')requestAnimationFrame(phScroll);$('title').textContent=TITLES[v];document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$('fab').hidden=v==='plan'||v==='set';window.scrollTo({top:0});if(v==='stats')drawBBT()}
 document.querySelector('nav.tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
