@@ -277,7 +277,7 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
   <div class="card"><h3>Муж</h3><div id="labsHim"></div></div>
   <p class="small" style="margin:-4px 4px 0">Нажмите на анализ, чтобы увидеть график, внести новый результат и настроить напоминание.</p>
   <h2>Другие обследования</h2>
-  <div class="card" id="exams"></div>
+  <div class="card"><div id="exams"></div><button class="btn" id="exAddBtn" style="width:100%;margin-top:10px">+ Добавить обследование</button></div>
   <h2>Для врача</h2>
   <div class="card"><p class="mute" style="margin-top:0">Циклы, анализы с динамикой и обследования — одним файлом.</p><button class="btn pri" id="pdfBtn" style="width:100%">Скачать PDF для врача</button><button class="btn" id="copyDoc" style="width:100%;margin-top:8px">Скопировать сводку текстом</button></div>
   <h2>Уведомления</h2>
@@ -403,8 +403,37 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
       <p class="small" style="margin:8px 0 0">Приложение сравнит с нормой и прошлым результатом и покажет, стало лучше или хуже.</p></div>
     <div class="card"><h3>Напомнить пересдать</h3><p class="small" style="margin:-4px 0 10px">Если врач назвал другой срок — поменяйте дату.</p>
       <div class="usd" style="grid-template-columns:minmax(0,1fr) auto"><input type="date" id="labRem" aria-label="Дата напоминания"><button class="chip" id="labRemOff">Убрать</button></div>
-      <button class="btn" id="labIcs" style="width:100%;margin-top:10px">Добавить в календарь iPhone</button></div>
+      <button class="btn" id="labIcs" style="width:100%;margin-top:10px">Добавить в Календарь</button></div>
     <div class="card"><h3>История</h3><div class="plist" id="labHist"></div></div>
+    <div class="card"><h3>Норма вашей лаборатории</h3><p class="small" style="margin:-4px 0 10px">Перепишите с бланка, если там другие цифры. Пустое поле — без границы.</p>
+      <div class="usd" style="grid-template-columns:1fr 1fr"><input type="text" id="labLo" inputmode="decimal" placeholder="от" aria-label="Норма от"><input type="text" id="labHi" inputmode="decimal" placeholder="до" aria-label="Норма до"></div>
+      <button class="btn" id="labNormSave" style="width:100%;margin-top:10px">Сохранить норму</button></div>
+    <button class="btn" id="labDelCustom" style="width:100%;color:#c0264f" hidden>Удалить этот анализ</button>
+  </div>
+</div></div>
+<div class="sheet" id="addLabSheet" hidden><div class="panel" role="dialog" aria-label="Добавить анализ">
+  <div class="grab"></div>
+  <div class="nav"><button class="l" data-close>Закрыть</button><b id="addLabTitle">Добавить анализ</b><span></span></div>
+  <div class="pb">
+    <input type="text" id="addLabQ" placeholder="Поиск: ферритин, ТТГ, АМГ…" autocomplete="off" aria-label="Поиск анализа" style="width:100%;margin-bottom:12px">
+    <div class="card"><div class="plist" id="addLabList"></div></div>
+    <div class="card"><h3>Своего анализа нет в списке?</h3>
+      <input type="text" id="cuName" placeholder="Название, например «Цинк»" autocomplete="off" aria-label="Название анализа" style="width:100%;margin-bottom:8px">
+      <div class="usd" style="grid-template-columns:1fr 1fr 1fr"><input type="text" id="cuUnit" placeholder="ед." autocomplete="off" aria-label="Единицы"><input type="text" id="cuLo" inputmode="decimal" placeholder="норма от" aria-label="Норма от"><input type="text" id="cuHi" inputmode="decimal" placeholder="до" aria-label="Норма до"></div>
+      <button class="btn pri" id="cuAdd" style="width:100%;margin-top:10px">Создать анализ</button></div>
+  </div>
+</div></div>
+<div class="sheet" id="examSheet" hidden><div class="panel" role="dialog" aria-label="Добавить обследование">
+  <div class="grab"></div>
+  <div class="nav"><button class="l" data-close>Закрыть</button><b>Обследование</b><span></span></div>
+  <div class="pb">
+    <div class="card"><h3>Чьё</h3><div class="chips" id="exWho"><button class="chip" data-k="Вы" aria-pressed="true">Моё</button><button class="chip" data-k="Муж" aria-pressed="false">Мужа</button></div></div>
+    <div class="card"><h3>Что и когда</h3>
+      <input type="text" id="exName" placeholder="Например: УЗИ малого таза, ЭхоГСГ, мазок" autocomplete="off" aria-label="Название обследования" style="width:100%;margin-bottom:8px">
+      <input type="date" id="exDate" aria-label="Дата" style="width:100%;margin-bottom:8px">
+      <textarea id="exText" rows="3" placeholder="Результат или заключение врача" aria-label="Результат" style="width:100%"></textarea></div>
+    <div class="card"><h3>Итог</h3><div class="chips" id="exMark"><button class="chip" data-k="ok" aria-pressed="true">Норма</button><button class="chip" data-k="warn" aria-pressed="false">Обсудить с врачом</button><button class="chip" data-k="info" aria-pressed="false">На контроле</button></div></div>
+    <button class="btn pri" id="exSave" style="width:100%">Сохранить</button>
   </div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -920,7 +949,32 @@ const LAB=[
  ['hcg','ХГЧ','мМЕ/мл',null,null,'me',0,'Норма зависит от срока беременности']
 ];
 const LABSEED={};
-const labDef=k=>LAB.find(x=>x[0]===k);
+// ещё анализы для выбора: норма у них зависит от лаборатории или дня цикла — её вписывают с бланка
+const LABX=[
+ ['fsh','ФСГ','мМЕ/мл',null,null,'me',365,'Сдают на 2–5-й день цикла; норму берите с бланка лаборатории'],
+ ['lh','ЛГ','мМЕ/мл',null,null,'me',365,'Сдают на 2–5-й день цикла; норму берите с бланка лаборатории'],
+ ['e2','Эстрадиол','пмоль/л',null,null,'me',365,'Норма зависит от дня цикла — берите с бланка'],
+ ['prog','Прогестерон','нмоль/л',null,null,'me',365,'Сдают примерно через 7 дней после овуляции; норма зависит от фазы'],
+ ['testf','Тестостерон общий','нмоль/л',null,null,'me',365,''],
+ ['dhea','ДГЭА-С','мкмоль/л',null,null,'me',365,''],
+ ['ohp','17-ОН-прогестерон','нмоль/л',null,null,'me',365,''],
+ ['ft3','Свободный Т3','пмоль/л',null,null,'me',180,''],
+ ['atg','Антитела к ТГ','МЕ/мл',null,null,'me',180,''],
+ ['b12','Витамин B12','пг/мл',null,null,'me',180,''],
+ ['fol','Фолиевая кислота','нг/мл',null,null,'me',180,''],
+ ['hcy','Гомоцистеин','мкмоль/л',null,null,'me',180,''],
+ ['ins','Инсулин','мкЕд/мл',null,null,'me',365,''],
+ ['fe','Железо','мкмоль/л',null,null,'me',180,''],
+ ['plt','Тромбоциты','×10⁹/л',null,null,'me',365,''],
+ ['wbc','Лейкоциты','×10⁹/л',null,null,'me',365,''],
+ ['crp','С-реактивный белок','мг/л',null,null,'me',365,''],
+ ['svol','Объём эякулята','мл',1.4,null,'him',90,'Норма ВОЗ 2021 — от 1,4 мл'],
+ ['smot','Общая подвижность','%',42,null,'him',90,'Норма ВОЗ 2021 — от 42%'],
+ ['dfi','Фрагментация ДНК сперматозоидов','%',null,null,'him',180,'Норму и пороги берите с бланка лаборатории'],
+ ['testm','Тестостерон (муж)','нмоль/л',null,null,'him',365,''],
+];
+const allLab=()=>LAB.concat(LABX,S.labCustom||[]);
+const labDef=k=>{const L=allLab().find(x=>x[0]===k);if(!L)return L;const n=(S.labNorm||{})[k];return n?[L[0],L[1],L[2],n.lo,n.hi,...L.slice(5)]:L};
 const nf=v=>String(Math.round(v*100)/100).replace('.',',');
 function labVals(k){const hid=new Set(S.labsHid||[]);
  const a=((S.seed&&S.seed.labs||LABSEED)[k]||[]).filter(([d])=>!hid.has(k+'|'+d)).map(([d,v])=>({d,v,seed:1}));
@@ -935,17 +989,20 @@ function trend(k,vals){if(vals.length<2)return null;const a=vals[vals.length-2].
  if(db>da+1e-9)return[da===0?'вышло за норму':'ухудшение','#ff6f91',b>a?'↑':'↓'];
  return['без изменений','#9db4ff','=']}
 function dueDate(k){const r=(S.rem||{})[k];if(r==='off')return null;if(r)return r;const s=sugFor(k);return s?addM(s.base(),s.m):null}
-function sugFor(k){if(typeof SUG==='undefined')return null;const s=SUG.find(x=>x.k===k);return s&&!(S.sugHid||[]).includes(k)&&s.when()&&s.base()?s:null}
+function sugFor(k){if(typeof SUG==='undefined')return null;if((S.sugHid||[]).includes(k))return null;const s=SUG.find(x=>x.k===k);if(s)return s.when()&&s.base()?s:null;
+ const L=labDef(k);if(!L||!L[6]||k==='tpo'||k==='hcg')return null;const v=labVals(k),l=v[v.length-1];if(!l||!(dist(k,l.v)>0))return null;const m=Math.max(1,Math.round(L[6]/30));
+ return{k,m,base:()=>l.d,title:L[1],why:`Последний результат вне нормы. Обычно такой анализ перепроверяют примерно через ${m} мес. — точный срок уточните у врача.`}}
 function spark(k,vals){if(vals.length<2)return'';const w=70,h=24,xs=vals.map(x=>x.v),mn=Math.min(...xs),mx=Math.max(...xs),r=mx-mn||1;
  return`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="#b39dff" stroke-width="2" stroke-linecap="round" points="${xs.map((v,i)=>`${4+i/(xs.length-1)*(w-8)},${h-4-(v-mn)/r*(h-8)}`).join(' ')}"/><circle cx="${w-4}" cy="${h-4-(xs[xs.length-1]-mn)/r*(h-8)}" r="3" fill="#b39dff"/></svg>`}
 function renderLabs(){const t=today();
  const row=k=>{const L=labDef(k),v=labVals(k);if(!v.length)return'';const last=v[v.length-1],st=stat(k,last.v),tr=trend(k,v),due=dueDate(k);
-  return`<button class="lrow" data-lab="${k}"><span class="ln"><b>${L[1]}</b><span class="small">${fmt(last.d)} ${P(last.d).getFullYear()}${due?` · ${due<=t?'<span style="color:#ff6f91;font-weight:700">пора пересдать</span>':'напомнить '+fmt(due)}`:''}</span></span><span class="lv">${spark(k,v)}<span><b>${nf(last.v)}</b> <span class="small">${L[2]}</span><span class="lt" style="color:${tr?tr[1]:st[1]}">${tr?tr[2]+' '+tr[0]:st[0]}</span></span></span></button>`};
- $('labsMe').innerHTML=LAB.filter(x=>x[5]==='me').map(x=>row(x[0])).join('');
- $('labsHim').innerHTML=LAB.filter(x=>x[5]==='him').map(x=>row(x[0])).join('');
+  return`<button class="lrow" data-lab="${k}"><span class="ln"><b>${esc(L[1])}</b><span class="small">${fmt(last.d)} ${P(last.d).getFullYear()}${due?` · ${due<=t?'<span style="color:#ff6f91;font-weight:700">пора пересдать</span>':'напомнить '+fmt(due)}`:''}</span></span><span class="lv">${spark(k,v)}<span><b>${nf(last.v)}</b> <span class="small">${L[2]}</span><span class="lt" style="color:${tr?tr[1]:st[1]}">${tr?tr[2]+' '+tr[0]:st[0]}</span></span></span></button>`};
+ const list=w=>{const h=allLab().filter(x=>x[5]===w).map(x=>row(x[0])).join('');
+  return(h||`<p class="small" style="margin:0 0 10px">${w==='me'?'Добавьте свои анализы — приложение сравнит их с нормой и покажет, лучше стало или хуже.':'Сюда можно внести спермограмму и другие анализы мужа.'}</p>`)+`<button class="btn" data-addlab="${w}" style="width:100%;margin-top:${h?10:0}px">+ Добавить анализ</button>`};
+ $('labsMe').innerHTML=list('me');$('labsHim').innerHTML=list('him');
  // пора обследоваться
- const all=LAB.map(x=>[x,dueDate(x[0])]).filter(([,d])=>d).sort((a,b)=>a[1]<b[1]?-1:1);const due=all.filter(([,d])=>d<=add(t,14));
- $('dueCard').innerHTML=all.length?`<div class="card"><h3>Напоминания</h3><p class="small" style="margin:-4px 0 4px">Ставятся сами там, где анализ был не в норме, по общепринятым срокам. Ненужное уберите крестиком.</p>${all.map(([x,d])=>{const s=(S.rem||{})[x[0]]?null:sugFor(x[0]);return`<div style="padding:11px 0;border-top:.5px solid var(--line)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-weight:600">${s?s.title:x[1]}${x[5]==='him'&&!s?' <span class="small">(муж)</span>':''}</b><span style="display:flex;align-items:center;gap:8px"><b style="color:${d<=t?'#ff6f91':'var(--ink)'};white-space:nowrap">${d<=t?'пора':fmt(d)}</b><button class="x" data-remoff="${x[0]}" aria-label="Убрать напоминание">×</button></span></div>${s?`<p class="small" style="margin:4px 0 0">${s.why}</p>`:''}</div>`}).join('')}<button class="btn" id="icsAll" style="width:100%;margin-top:10px">Добавить в календарь iPhone</button></div>`:'';
+ const all=allLab().map(x=>[x,dueDate(x[0])]).filter(([,d])=>d).sort((a,b)=>a[1]<b[1]?-1:1);const due=all.filter(([,d])=>d<=add(t,14));
+ $('dueCard').innerHTML=all.length?`<div class="card"><h3>Напоминания</h3><p class="small" style="margin:-4px 0 4px">Ставятся сами там, где анализ был не в норме, по общепринятым срокам. Ненужное уберите крестиком.</p>${all.map(([x,d])=>{const s=(S.rem||{})[x[0]]?null:sugFor(x[0]);return`<div style="padding:11px 0;border-top:.5px solid var(--line)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-weight:600">${s?s.title:x[1]}${x[5]==='him'&&!s?' <span class="small">(муж)</span>':''}</b><span style="display:flex;align-items:center;gap:8px"><b style="color:${d<=t?'#ff6f91':'var(--ink)'};white-space:nowrap">${d<=t?'пора':fmt(d)}</b><button class="x" data-remoff="${x[0]}" aria-label="Убрать напоминание">×</button></span></div>${s?`<p class="small" style="margin:4px 0 0">${s.why}</p>`:''}</div>`}).join('')}<button class="btn" id="icsAll" style="width:100%;margin-top:10px">Добавить все в Календарь</button></div>`:'';
  $('dueHome').innerHTML=due.length?`<button class="cellrow" onclick="" data-go="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg><span>Пора обследоваться: ${due.map(([x])=>x[1]).slice(0,2).join(', ')}${due.length>2?' и ещё '+(due.length-2):''}</span></button>`:'';
  $('sugCard').innerHTML='';
  $('dueCount').textContent=due.length?`${due.length}`:'';$('dueCount').hidden=!due.length;
@@ -957,11 +1014,12 @@ function renderLabSheet(){const k=labK,L=labDef(k),v=labVals(k),t=today();if(!L)
  const last=v[v.length-1],st=last?stat(k,last.v):null,tr=trend(k,v);
  const rng=L[3]!=null&&L[4]!=null?`${nf(L[3])}–${nf(L[4])}`:L[3]!=null?`от ${nf(L[3])}`:L[4]!=null?`до ${nf(L[4])}`:'зависит от срока';
  $('labHead').innerHTML=last?`<div class="row1" style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="small">${fmt(last.d)} ${P(last.d).getFullYear()}</div><div style="font-size:40px;font-weight:300;letter-spacing:-.03em;line-height:1.05">${nf(last.v)} <span class="small">${L[2]}</span></div></div><span class="ch"><i style="--c:${st[1]}"></i>${st[0]}</span></div>
-  <p class="mute" style="margin:8px 0 0">Норма: ${rng} ${L[2]}${L[7]?'. '+L[7].replace(/^Норма[^;.]*[;.]\s*/,'').replace(/^./,x=>x.toUpperCase()):''}</p>${tr?`<div class="hint" style="background:color-mix(in srgb,${tr[1]} 18%,transparent)">${tr[2]} ${cap(tr[0])}: было ${nf(v[v.length-2].v)} (${fmt(v[v.length-2].d)} ${P(v[v.length-2].d).getFullYear()}), стало ${nf(last.v)}.</div>`:''}`:'<p class="mute">Пока нет результатов.</p>';
+  <p class="mute" style="margin:8px 0 0">Норма: ${rng} ${L[2]}${(n=>n?'. '+n:'')(L[7].replace(/^Норма[^;.]*(?:[;.]\s*|$)/,'').replace(/^./,x=>x.toUpperCase()))}</p>${tr?`<div class="hint" style="background:color-mix(in srgb,${tr[1]} 18%,transparent)">${tr[2]} ${cap(tr[0])}: было ${nf(v[v.length-2].v)} (${fmt(v[v.length-2].d)} ${P(v[v.length-2].d).getFullYear()}), стало ${nf(last.v)}.</div>`:''}`:'<p class="mute">Пока нет результатов.</p>';
  drawLab(k,v);
  $('labHist').innerHTML=v.slice().reverse().map(x=>{const s2=stat(k,x.v);return`<div class="r"><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${s2[1]};margin-inline-end:8px"></i>${fmt(x.d)} ${P(x.d).getFullYear()}</span><span style="display:flex;align-items:center;gap:10px"><b>${nf(x.v)}</b><button class="x" data-del="${x.seed?'s|'+x.d:'u|'+x.i}" aria-label="Удалить значение">×</button></span></div>`}).join('');
  $('labDate').value=t;$('labDate').max=t;$('labVal').value='';$('labVal').placeholder=L[2];
  const r=(S.rem||{})[k];$('labRem').value=dueDate(k)||'';$('labRemOff').hidden=!dueDate(k);
+ if(typeof renderLabExtra==='function')renderLabExtra();
 }
 function drawLab(k,v){const svg=$('labChart'),L=labDef(k);const W=Math.max(280,(svg.parentNode.clientWidth||320)),H=180;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  if(!v.length){svg.innerHTML='';return}
@@ -987,9 +1045,18 @@ $('labRemOff').onclick=()=>{S.rem={...(S.rem||{}),[labK]:'off'};saveSet();render
 function ics(items){const st=d=>d.replace(/-/g,'');const now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
  const ev=items.map(([title,d,desc],i)=>['BEGIN:VEVENT',`UID:cycle-${st(d)}-${i}-${Math.random().toString(36).slice(2)}@moi-cikl`,`DTSTAMP:${now}`,`DTSTART;VALUE=DATE:${st(d)}`,`DTEND;VALUE=DATE:${st(add(d,1))}`,`SUMMARY:${title}`,`DESCRIPTION:${desc}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${title}`,'TRIGGER:PT9H','END:VALARM','END:VEVENT'].join('\r\n'));
  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Moi cikl//RU','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n')}
-async function saveIcs(items,name){try{if(!await saveFile(name,new Blob([ics(items)],{type:'text/calendar'})))throw 0;toast('Откройте файл — iPhone предложит добавить в Календарь')}catch(e){toast('Не получилось сохранить файл')}}
+/* В веб-приложении на iPhone открываем приглашение по настоящему адресу (его отдаёт service worker):
+   тогда iOS сразу показывает своё окно Календаря с кнопкой «Добавить все», без файлов. */
+async function openIcsInCalendar(text){
+ if(window.claude||window.webkit?.messageHandlers?.cycleFile||!('caches' in window)||!navigator.serviceWorker?.controller)return false;
+ const url=new URL('napominaniya.ics',location.href).href;
+ const c=await caches.open('moy-cikl-ics');await c.put(url,new Response(text,{headers:{'Content-Type':'text/calendar; charset=utf-8'}}));
+ location.href=url;return true}
+async function saveIcs(items,name){const text=ics(items);
+ try{if(await openIcsInCalendar(text))return}catch(e){}
+ try{if(!await saveFile(name,new Blob([text],{type:'text/calendar'})))throw 0;toast('Откройте файл — iPhone предложит добавить в Календарь')}catch(e){toast('Не получилось сохранить файл')}}
 $('labIcs').onclick=()=>{const d=$('labRem').value||dueDate(labK);if(!d)return toast('Сначала выберите дату напоминания');const L=labDef(labK);saveIcs([[`Пересдать: ${L[1]}`,d<today()?today():d,`Напоминание из приложения «Мой цикл». Норма: ${L[3]??''}–${L[4]??''} ${L[2]}`]],'napominanie.ics')};
-document.addEventListener('click',e=>{if(e.target.id==='icsAll'){const t=today();const items=LAB.map(x=>[x,dueDate(x[0])]).filter(([,d])=>d).map(([x,d])=>[`Пересдать: ${x[1]}${x[5]==='him'?' (муж)':''}`,d<t?t:d,'Напоминание из приложения «Мой цикл»']);if(items.length)saveIcs(items,'napominaniya.ics')}});
+document.addEventListener('click',e=>{if(e.target.id==='icsAll'){const t=today();const items=allLab().map(x=>[x,dueDate(x[0])]).filter(([,d])=>d).map(([x,d])=>[`Пересдать: ${x[1]}${x[5]==='him'?' (муж)':''}`,d<t?t:d,'Напоминание из приложения «Мой цикл»']);if(items.length)saveIcs(items,'napominaniya.ics')}});
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(b.dataset.go);setTimeout(()=>$('dueCard').scrollIntoView({behavior:'smooth'}),50)}});
 
@@ -1030,7 +1097,7 @@ const nset=()=>({...NDEF,...(S.notif||{})});
 const at=(d,hm)=>`${d}T${hm}:00`;
 function notifPlan(){
  const n=nset(),t=today(),now=Date.now(),out=[],c=M.cur,push=(id,d,hm,title,body,kind)=>{if(d<t)return;let w=at(d,hm);if(new Date(w).getTime()<now)w=at(add(t,1),hm);if(!out.some(o=>o.id===id||o.title===title&&o.at===w))out.push({id,at:w,title,body,kind})};
- if(n.labs)LAB.forEach(x=>{const d=dueDate(x[0]);if(d){const s=sugFor(x[0]);push('lab-'+x[0],d<t?t:d,n.time,`Пора пересдать: ${s?s.title:x[1]}`,s?s.why:'Напоминание из «Моего цикла».','labs')}});
+ if(n.labs)allLab().forEach(x=>{const d=dueDate(x[0]);if(d){const s=sugFor(x[0]);push('lab-'+x[0],d<t?t:d,n.time,`Пора пересдать: ${s?s.title:x[1]}`,s?s.why:'Напоминание из «Моего цикла».','labs')}});
  if(n.vit)for(let i=0;i<14;i++)push('vit'+i,add(t,i),n.time,'Витамины','Фолиевая кислота и витамины по назначению врача.','vit');
  if(c&&!pregOn()){
   const ov=c.dist.est,W=c.dist.win||{from:add(ov,-5),to:add(ov,1)},ovT=c.dist.range?c.dist.range.to:ov;
@@ -1125,8 +1192,8 @@ async function makePDF(){const btn=$('pdfBtn');btn.disabled=true;btn.textContent
   ${pregOn()?`<h2 style="font-size:18px">Беременность</h2><table style="width:100%;border-collapse:collapse">${row('Первый день последних месячных',fmt(S.preg.lmp))}${row('Срок',weeks(pregInfo().w)+' '+days(pregInfo().d))}${row('Предполагаемая дата родов',fmt(pregInfo().edd))}</table>`:''}
   <h2 style="font-size:18px">Цикл</h2><table style="width:100%;border-collapse:collapse">${row('Средняя длина цикла',M.lens.length?nf(Math.round(M.avgLen*10)/10)+' дн. (±'+nf(Math.round(M.lenSd*10)/10)+')':'—')}${row('Длительность месячных','~'+M.avgPer+' дн.')}${row('Овуляция','~'+(Math.round(M.avgLen)-M.lut)+'-й день цикла')}${S.tryStart?row('Планируем с',fmt(S.tryStart)+' '+P(S.tryStart).getFullYear()):''}</table>
   <h2 style="font-size:18px">Последние циклы</h2><table style="width:100%;border-collapse:collapse"><tr style="color:#666"><td style="padding:5px 8px">Начало</td><td style="padding:5px 8px">Длина</td><td style="padding:5px 8px">Месячные</td><td style="padding:5px 8px">Овуляция</td><td style="padding:5px 8px;text-align:right">Близость в окно</td></tr>${cyc.map(c=>{const a=attempt(c);return`<tr><td style="padding:5px 8px;border-bottom:1px solid #eee">${fmt(c.start)} ${P(c.start).getFullYear()}</td><td style="padding:5px 8px;border-bottom:1px solid #eee">${c.len?c.len+' дн.':'текущий'}</td><td style="padding:5px 8px;border-bottom:1px solid #eee">${c.per} дн.</td><td style="padding:5px 8px;border-bottom:1px solid #eee">~${diff(c.start,c.dist.est)+1}-й день (${c.dist.how})</td><td style="padding:5px 8px;border-bottom:1px solid #eee;text-align:right">${a.open?'идёт':Math.round(a.eff*100)+'%'}</td></tr>`}).join('')}</table>
-  <h2 style="font-size:18px">Анализы</h2><table style="width:100%;border-collapse:collapse"><tr style="color:#666"><td style="padding:5px 8px">Показатель</td><td style="padding:5px 8px">Дата</td><td style="padding:5px 8px">Значение</td><td style="padding:5px 8px">Норма</td><td style="padding:5px 8px;text-align:right">Оценка</td></tr>${LAB.map(x=>{const v=labVals(x[0]);if(!v.length)return'';const l=v[v.length-1],tr=trend(x[0],v),st=stat(x[0],l.v);const rng=x[3]!=null&&x[4]!=null?nf(x[3])+'–'+nf(x[4]):x[3]!=null?'от '+nf(x[3]):x[4]!=null?'до '+nf(x[4]):'—';return`<tr><td style="padding:5px 8px;border-bottom:1px solid #eee">${x[1]}${x[5]==='him'?' (муж)':''}</td><td style="padding:5px 8px;border-bottom:1px solid #eee">${fmt(l.d)} ${P(l.d).getFullYear()}</td><td style="padding:5px 8px;border-bottom:1px solid #eee"><b>${nf(l.v)}</b> ${x[2]}${v.length>1?` <span style="color:#888">(было ${nf(v[v.length-2].v)})</span>`:''}</td><td style="padding:5px 8px;border-bottom:1px solid #eee">${rng}</td><td style="padding:5px 8px;border-bottom:1px solid #eee;text-align:right;color:${st[1]}">${st[0]}${tr?', '+tr[0]:''}</td></tr>`}).join('')}</table>
-  <h2 style="font-size:18px">Обследования</h2><table style="width:100%;border-collapse:collapse">${EXAMS.map(([w,l])=>l.map(([k,n,d,t])=>row(`${w}: ${n} (${d})`,t)).join('')).join('')}</table>
+  <h2 style="font-size:18px">Анализы</h2><table style="width:100%;border-collapse:collapse"><tr style="color:#666"><td style="padding:5px 8px">Показатель</td><td style="padding:5px 8px">Дата</td><td style="padding:5px 8px">Значение</td><td style="padding:5px 8px">Норма</td><td style="padding:5px 8px;text-align:right">Оценка</td></tr>${allLab().map(x=>{const v=labVals(x[0]);if(!v.length)return'';const l=v[v.length-1],tr=trend(x[0],v),st=stat(x[0],l.v);const rng=x[3]!=null&&x[4]!=null?nf(x[3])+'–'+nf(x[4]):x[3]!=null?'от '+nf(x[3]):x[4]!=null?'до '+nf(x[4]):'—';return`<tr><td style="padding:5px 8px;border-bottom:1px solid #eee">${x[1]}${x[5]==='him'?' (муж)':''}</td><td style="padding:5px 8px;border-bottom:1px solid #eee">${fmt(l.d)} ${P(l.d).getFullYear()}</td><td style="padding:5px 8px;border-bottom:1px solid #eee"><b>${nf(l.v)}</b> ${x[2]}${v.length>1?` <span style="color:#888">(было ${nf(v[v.length-2].v)})</span>`:''}</td><td style="padding:5px 8px;border-bottom:1px solid #eee">${rng}</td><td style="padding:5px 8px;border-bottom:1px solid #eee;text-align:right;color:${st[1]}">${st[0]}${tr?', '+tr[0]:''}</td></tr>`}).join('')}</table>
+  <h2 style="font-size:18px">Обследования</h2><table style="width:100%;border-collapse:collapse">${examsAll().map(([w,l])=>l.map(([k,n,d,t])=>row(`${w}: ${n} (${d})`,t)).join('')).join('')}</table>
   <p style="color:#888;font-size:12px;margin-top:24px">Расчёты приложения — ориентир по средним данным, не диагноз.</p>`;
   document.body.appendChild(r);
   const cv=await html2canvas(r,{scale:2,backgroundColor:'#ffffff'});r.remove();
@@ -1221,8 +1288,13 @@ for(const[id,k,num]of[['sLen','len',1],['sPer','per',1],['sLut','lut',1],['sAge'
 const EXAMS=[];
 const MARK={ok:['#34c759','норма'],warn:['#f4a259','обсудить'],info:['#9db4ff','контроль']};
 const FACTORS={rows:[],hint:''};
-function renderExams(){const EX=S.seed&&S.seed.exams||EXAMS;
- $('exams').innerHTML=EX.length?'':'<p class="small" style="margin:0">Пока ничего не добавлено.</p>';$('exams').innerHTML+=EX.map(([who,list])=>`<h3 style="margin:${who==='Вы'?0:16}px 0 6px">${who}</h3><div class="plist">${list.map(([k,n,d,t])=>`<div class="r" style="align-items:flex-start"><span style="display:flex;gap:10px"><i style="flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:${MARK[k][0]}"></i><span><b style="font-weight:600">${n}</b><span class="small" style="display:block">${t}</span></span></span><span class="small" style="white-space:nowrap">${d}</span></div>`).join('')}</div>`).join('');
+function examsAll(){const G={'Вы':[],'Муж':[]};
+ (S.seed&&S.seed.exams||EXAMS).forEach(([who,list])=>list.forEach(x=>(G[who]||(G[who]=[])).push(x)));
+ (S.examsAdd||[]).slice().sort((a,b)=>a.d<b.d?1:-1).forEach(x=>(G[x.who]||(G[x.who]=[])).push([x.k,x.n,fmt(x.d)+' '+P(x.d).getFullYear(),x.t,x.id]));
+ return Object.entries(G).filter(([,l])=>l.length)}
+function renderExams(){const EX=examsAll();
+ $('exams').innerHTML=EX.length?'':'<p class="small" style="margin:0">Сюда можно записать УЗИ, ЭхоГСГ, мазки, консультации — у себя и у мужа.</p>';
+ $('exams').innerHTML+=EX.map(([who,list],gi)=>`<h3 style="margin:${gi?16:0}px 0 6px">${who}</h3><div class="plist">${list.map(([k,n,d,t,id])=>`<div class="r" style="align-items:flex-start"><span style="display:flex;gap:10px"><i style="flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:${MARK[k][0]}"></i><span><b style="font-weight:600">${esc(n)}</b><span class="small" style="display:block">${esc(t)}</span></span></span><span class="small" style="white-space:nowrap;text-align:end">${d}${id?`<button class="chip" data-exdel="${id}" style="display:block;margin:6px 0 0 auto;min-height:30px;padding:4px 10px;font-size:13px" aria-label="Удалить ${esc(n)}">×</button>`:''}</span></div>`).join('')}</div>`).join('');
  const F=S.seed&&S.seed.factors||FACTORS;
  $('factors').hidden=!F.rows.length;
  $('factors').innerHTML=F.rows.length?`<h3>Что учтено в расчётах</h3><div class="plist">${F.rows.map(([a,b])=>`<div class="r"><span><b style="font-weight:600">${a}</b><span class="small" style="display:block">${b}</span></span><span style="color:#34c759;font-weight:700">✓</span></div>`).join('')}</div>
@@ -1239,8 +1311,8 @@ function docSummary(){
  const cnt={};Object.values(E).forEach(e=>(e.sym||[]).forEach(s=>cnt[s]=(cnt[s]||0)+1));
  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
  if(top.length)L.push('','Частые симптомы: '+top.map(([k,v])=>`${OPT.sym.find(x=>x[0]===k)?.[1]||k} (${v})`).join(', '));
- L.push('','Обследования:');EXAMS.forEach(([w,l])=>{L.push(w+':');l.forEach(([k,n,d,t])=>L.push(`- ${n} (${d}): ${t}`))});
- L.push('','Анализы (последние значения):');LAB.forEach(x=>{const v=labVals(x[0]);if(!v.length)return;const l=v[v.length-1],tr=trend(x[0],v);L.push(`- ${x[1]}${x[5]==='him'?' (муж)':''}: ${nf(l.v)} ${x[2]} (${fmt(l.d)} ${P(l.d).getFullYear()}) — ${stat(x[0],l.v)[0]}${tr?', '+tr[0]:''}`)});
+ L.push('','Обследования:');examsAll().forEach(([w,l])=>{L.push(w+':');l.forEach(([k,n,d,t])=>L.push(`- ${n} (${d}): ${t}`))});
+ L.push('','Анализы (последние значения):');allLab().forEach(x=>{const v=labVals(x[0]);if(!v.length)return;const l=v[v.length-1],tr=trend(x[0],v);L.push(`- ${x[1]}${x[5]==='him'?' (муж)':''}: ${nf(l.v)} ${x[2]} (${fmt(l.d)} ${P(l.d).getFullYear()}) — ${stat(x[0],l.v)[0]}${tr?', '+tr[0]:''}`)});
  return L.join('\n');
 }
 async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg)}catch(e){const b=$('copyBox');b.hidden=false;b.value=txt;b.focus();b.select();toast('Не получилось скопировать — выделите текст в поле ниже')}}
@@ -1284,6 +1356,47 @@ document.addEventListener('click',e=>{if(e.target.id!=='pinBtn')return;
 let pinHidAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pinHidAt=Date.now();else if(pinHidAt&&Date.now()-pinHidAt>5*60000)pinLock()});
 renderPin();
+/* ---------- свои анализы и обследования: для любого пользователя ---------- */
+let addWho='me';
+const numIn=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:null};
+function renderAddLab(){const q=$('addLabQ').value.trim().toLowerCase();
+ const list=allLab().filter(x=>x[5]===addWho&&x[0]!=='hcg'&&(!q||x[1].toLowerCase().includes(q)));
+ $('addLabList').innerHTML=list.length?list.map(x=>{const n=labVals(x[0]).length;
+  return`<button class="lrow" data-pick="${x[0]}"><span class="ln"><b>${esc(x[1])}</b><span class="small">${esc(x[2])}${n?` · внесено: ${n}`:''}</span></span><span class="small" style="color:var(--fert);font-weight:600">${n?'открыть':'внести'}</span></button>`}).join('')
+  :'<p class="small" style="margin:0">Ничего не нашлось — создайте свой анализ ниже.</p>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-addlab]');if(!b)return;
+ addWho=b.dataset.addlab;$('addLabTitle').textContent=addWho==='me'?'Мой анализ':'Анализ мужа';$('addLabQ').value='';
+ ['cuName','cuUnit','cuLo','cuHi'].forEach(id=>$(id).value='');renderAddLab();openSheet('addLabSheet')});
+$('addLabQ').oninput=renderAddLab;
+$('addLabList').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b)return;$('addLabSheet').hidden=true;openLab(b.dataset.pick)};
+$('cuAdd').onclick=()=>{const name=$('cuName').value.trim();if(!name)return toast('Напишите название анализа');
+ const lo=numIn($('cuLo').value),hi=numIn($('cuHi').value);if(lo!=null&&hi!=null&&lo>hi)return toast('«Норма от» больше, чем «до»');
+ const k='c'+Date.now().toString(36);
+ S.labCustom=[...(S.labCustom||[]),[k,name,$('cuUnit').value.trim(),lo,hi,addWho,180,'Свой анализ']];saveSet();
+ $('addLabSheet').hidden=true;openLab(k);toast('Анализ создан — внесите результат')};
+// норма лаборатории и удаление своего анализа — в карточке анализа
+function renderLabExtra(){const k=labK,L=labDef(k);if(!L)return;
+ if(document.activeElement!==$('labLo'))$('labLo').value=L[3]!=null?String(L[3]).replace('.',','):'';
+ if(document.activeElement!==$('labHi'))$('labHi').value=L[4]!=null?String(L[4]).replace('.',','):'';
+ $('labDelCustom').hidden=!(S.labCustom||[]).some(x=>x[0]===k)}
+$('labNormSave').onclick=()=>{const lo=numIn($('labLo').value),hi=numIn($('labHi').value);if(lo!=null&&hi!=null&&lo>hi)return toast('«От» больше, чем «до»');
+ S.labNorm={...(S.labNorm||{}),[labK]:{lo,hi}};saveSet();renderLabSheet();renderLabs();toast('Норма сохранена')};
+$('labDelCustom').onclick=()=>{const b=$('labDelCustom');if(!b.dataset.s){b.dataset.s=1;b.textContent='Точно удалить анализ и все его значения?';return}
+ delete b.dataset.s;b.textContent='Удалить этот анализ';
+ S.labCustom=(S.labCustom||[]).filter(x=>x[0]!==labK);S.labs=(S.labs||[]).filter(x=>x.k!==labK);saveSet();closeSheet('labSheet');toast('Анализ удалён')};
+// обследования
+let exWho='Вы',exMark='ok';
+const setChips=(id,v)=>$(id).querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===v));
+$('exAddBtn').onclick=()=>{exWho='Вы';exMark='ok';setChips('exWho',exWho);setChips('exMark',exMark);
+ $('exName').value='';$('exText').value='';$('exDate').value=today();$('exDate').max=today();openSheet('examSheet')};
+$('exWho').onclick=e=>{const c=e.target.closest('.chip');if(c){exWho=c.dataset.k;setChips('exWho',exWho)}};
+$('exMark').onclick=e=>{const c=e.target.closest('.chip');if(c){exMark=c.dataset.k;setChips('exMark',exMark)}};
+$('exSave').onclick=()=>{const n=$('exName').value.trim();if(!n)return toast('Напишите, что за обследование');
+ S.examsAdd=[...(S.examsAdd||[]),{id:Date.now().toString(36),who:exWho,k:exMark,n,d:$('exDate').value||today(),t:$('exText').value.trim()}];
+ saveSet();closeSheet('examSheet');toast('Обследование сохранено')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exdel]');if(!b)return;
+ if(!b.dataset.s){b.dataset.s=1;b.textContent='удалить?';return}
+ S.examsAdd=(S.examsAdd||[]).filter(x=>x.id!==b.dataset.exdel);saveSet();render();toast('Удалено')});
 const TITLES={today:'Сегодня',cal:'Календарь',stats:'Аналитика',plan:'Планирование'};
 function go(v){tab=v;if(v==='today')requestAnimationFrame(phScroll);$('title').textContent=TITLES[v];document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$('fab').hidden=v==='plan';window.scrollTo({top:0});if(v==='stats')drawBBT()}
 document.querySelector('nav.tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
