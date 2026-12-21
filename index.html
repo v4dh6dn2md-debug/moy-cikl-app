@@ -770,10 +770,10 @@ function renderHero(){
  if(pregOn())return renderPregHero();
  const t=today(),c=M.cur,btn=$('hBtn'),D=P(t);
  let ph='none';
- if(c){const inf=dayInfo(t),ov=c.dist.est;ph=isFlow(t)?'period':diff(M.nextStart,t)>=1?'late':t===ov?'ov':inf.win&&t<=c.dist.range.to?'fert':t<ov?'foll':'lut'}
+ if(c){const inf=dayInfo(t),ov=c.dist.est;ph=isFlow(t)?'period':diff(M.nextStart,t)>=1?'late':t===ov?'ov':t>=c.dist.main.from&&t<=c.dist.main.to?'fert':t<ov?'foll':'lut'}
  const pal=PAL[ph];ORB.phase=ph;
  const rs=document.documentElement.style;pal.bg.forEach((x,i)=>rs.setProperty('--b'+(i+1),x));
- $('giant').textContent=pal.word;fitGiant();$('tagline').textContent=ph==='fert'&&dayInfo(t).ext?'Возможна при смещении овуляции':pal.tag;
+ $('giant').textContent=pal.word;fitGiant();$('tagline').textContent=pal.tag;
  $('hDate').textContent=`${D.getDate()} ${MONG[D.getMonth()]}`;
  if(!c){ORB.L=28;ORB.cd=0;ORB.days=[];$('orbN').textContent='';$('orbL').textContent='';
   $('hTitle').textContent='Добро пожаловать';$('hBig').textContent='Начнём';$('hSub').textContent='Отметьте первый день последних месячных — прогноз и фазы построятся сами.';$('hCh').hidden=true;
