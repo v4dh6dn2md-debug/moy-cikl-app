@@ -649,7 +649,14 @@ function fmtDays(ds){if(!ds.length)return'';const g=[];for(const d of ds){const 
 // группы подряд идущих дат: «15–16 декабря»
 function fmtSpans(ds){const r=[];for(const d of ds){const l=r[r.length-1];if(l&&diff(l[1],d)===1)l[1]=d;else r.push([d,d])}return r.map(([a,b])=>fmtR(a,b)).join(', ')}
 // ДПО — от самой поздней и самой ранней возможной овуляции
-function dpoOf(c,t){const R=c.dist.range;if(t<=R.to)return null;const a=diff(R.to,t),b=diff(R.from,t);return c.dist.confirmed||a===b?String(diff(c.dist.est,t)):a+'–'+b}
+function dpoOf(c,t){const R=c.dist.range,n=diff(c.dist.est,t);if(n<=0)return null;if(c.dist.confirmed)return String(n);
+ if(t<=R.to)return'≈ '+n; // овуляция могла быть и позже — тогда ДПО меньше
+ const a=diff(R.to,t),b=diff(R.from,t);return a===b?String(a):a+'–'+b}
+// подробная подпись ДПО для первого экрана
+function dpoText(c,t){const d=dpoOf(c,t);if(!d)return'';const R=c.dist.range,n=diff(c.dist.est,t);
+ if(c.dist.confirmed)return`${n}-й день после овуляции (${n} ДПО).`;
+ if(t<=R.to)return`≈ ${n} ДПО — ${n}-й день после предполагаемой овуляции ${fmt(c.dist.est)}. Она не подтверждена: если была позже (до ${fmt(R.to)}), ДПО меньше.`;
+ return`${d} ДПО — ${n}-й день после предполагаемой овуляции ${fmt(c.dist.est)}. Овуляция не подтверждена, поэтому указан диапазон.`}
 // тест на беременность — от самой поздней возможной даты овуляции
 function testOf(c){const o=c.dist.range.to;return{early:add(o,10),rel:add(o,14),from:o}}
 // единая сводка цикла: её используют «Сегодня», «Календарь», «Аналитика» и «Планирование»
@@ -788,8 +795,8 @@ function renderHero(){
  else if(late>=1){T='Задержка';B=days(late);Sb='Тест на беременность уже покажет результат.'}
  else if(t<ov){T='До овуляции';B='≈ '+days(diff(t,ov));Sb=`Предполагаемая овуляция ${fmt(ov)}. Основное фертильное окно ${fmtR(c.dist.main.from,c.dist.main.to)}, лучшие дни ${fmtR(c.dist.best.from,c.dist.best.to)}.`}
  else if(t===ov){T=c.dist.confirmed?'Овуляция':'Предполагаемая овуляция';B='сегодня';Sb=`${c.dist.confirmed?'Подтверждена: '+c.dist.src+'.':'Овуляция не подтверждена — это оценка.'}${t<=c.dist.doc?.to?' Врач рекомендовал близость до '+fmt(c.dist.doc.to)+'.':''}`}
- else if(t<=R.to){T='До месячных';B=toP>0?days(toP):'сегодня';Sb=`Предполагаемая овуляция — ${fmt(ov)}, не подтверждена. Возможна и более поздняя, до ${fmt(R.to)}.`}
- else{T='До месячных';B=toP>0?days(toP):'сегодня';Sb=c.dist.confirmed?`Овуляция была ${fmt(ov)} (${c.dist.src}). ${dpoOf(c,t)} ДПО.`:`Предполагаемая овуляция — ${fmt(ov)}, не подтверждена. Сейчас ${dpoOf(c,t)} ДПО.`}
+ else if(t<=R.to){T='До месячных';B=toP>0?days(toP):'сегодня';Sb=dpoText(c,t)}
+ else{T='До месячных';B=toP>0?days(toP):'сегодня';Sb=c.dist.confirmed?`Овуляция была ${fmt(ov)} (${c.dist.src}). ${dpoText(c,t)}`:dpoText(c,t)}
  {const tm=(E[today()]||{}).mucus;if((tm==='egg'||tm==='watery')&&!S.preg?.on)Sb=(Sb?Sb+' ':'')+'Сегодня слизь '+(tm==='egg'?'как яичный белок':'водянистая')+' — признак самых фертильных дней.'}
  $('hTitle').textContent=T;$('hBig').textContent=B;$('hSub').textContent=Sb;$('hSub').hidden=!Sb;
  $('hCh').hidden=false;$('hCh').innerHTML=`<i style="--c:${lv[2]}"></i>${inf.ext&&!S.showExt?(t<ov?'До основного окна':'После основного окна'):cap(lv[3]||lv[0])}`;
@@ -1342,12 +1349,12 @@ function renderStats(){
  // текущий цикл: оценка овуляции и покрытие окна
  if(M.cur){const c=M.cur,t=today(),P=plan(c,t),D=P.D,R=P.range,a=P.cov;
   const rows=[['Предполагаемая овуляция',(D.confirmed?'':'ориентировочно ')+fmt(P.est).replace(' ','\u00a0')],['Основное фертильное окно',fmtR(P.main.from,P.main.to)],['Лучшие дни',fmtR(P.best.from,P.best.to)]]
-   .concat(P.doc?[['Рекомендация врача',fmtR(P.doc.from,P.doc.to)]]:[]).concat([['Близость',a.sx.length?fmtDays(a.sx):'не отмечена']]);
+   .concat(P.doc?[['Рекомендация врача',fmtR(P.doc.from,P.doc.to)]]:[]).concat([['Близость',a.sx.length?fmtDays(a.sx):'не отмечена']]).concat(P.dpo?[['ДПО',P.dpo+' ДПО']]:[]);
   const lv=a.sx.length||!P.open?COV[a.lvl]:null;
   const fol=D.fol;
   const how=[['Возможные даты овуляции',fmtR(R.from,R.to)],['Расширенный диапазон',fmtR(P.ext.from,P.ext.to)],['Источник прогноза',D.src],['Неопределённость',`${D.conf}${D.confirmed?'':`, ±${Math.max(diff(R.from,P.est),diff(P.est,R.to))} дн.`}`]]
    .concat(fol?[['Фолликул на УЗИ',`${fmtN(fol.mm)} мм, ${fmt(fol.d)}`],['Скорость роста',`≈ ${fmtN(fol.g)} мм в сутки (предположение)`]]:[])
-   .concat([['Лучшие дни покрыты',`для ${a.nBest} из ${a.n} возможных дат овуляции`]]).concat(P.dpo?[['Сейчас',P.dpo+' ДПО']]:[]);
+   .concat([['Лучшие дни покрыты',`для ${a.nBest} из ${a.n} возможных дат овуляции`]]).concat(P.dpo&&!D.confirmed?[['ДПО по возможным датам',(t>R.from?Math.max(0,diff(R.to,t))+'–'+diff(R.from,t):'—')+' ДПО']]:[]);
   $('pCur').innerHTML=`<h3>Текущий цикл</h3><div class="plist">${rows.map(([k,v])=>`<div class="r"><span class="mute">${k}</span><b style="font-weight:600;text-align:end">${v}</b></div>`).join('')}
   <div class="r"><span class="mute">Покрытие окна</span>${lv?`<span style="background:${lv[1]};color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap">${cap(lv[0])} покрытие</span>`:'<b style="font-weight:600">пока нет отметок</b>'}</div></div>
   ${D.confirmed?'':'<p class="small" style="margin:6px 0 0">Овуляция не подтверждена — это оценка.</p>'}
