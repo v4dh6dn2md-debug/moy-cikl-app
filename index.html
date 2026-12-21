@@ -42,15 +42,16 @@ input[type=number],input[type=text],input[type=date],input[type=time],textarea,s
 .plist .r:last-child{border:0}
 .plist .r>:first-child{min-width:0}
 [hidden]{display:none!important}
-#pinOv{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:linear-gradient(160deg,#efe6ff,#ffe3ef 55%,#e3ebff);padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom)}
+#pinOv{position:fixed;inset:0;z-index:200;display:grid;place-items:center;color:var(--ink);background:light-dark(linear-gradient(160deg,#efe6ff,#ffe3ef 55%,#e3ebff),linear-gradient(160deg,#1d1330,#2a1426 55%,#141a2e));padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom)}
 .pinIn{width:min(320px,100%);text-align:center}.pinT{font-size:22px;font-weight:600;margin-bottom:22px}
-.pinD{display:flex;gap:16px;justify-content:center;margin-bottom:10px}.pinD i{width:14px;height:14px;border-radius:50%;border:1.5px solid #1e1029}.pinD i.on{background:#1e1029}
+.pinD{display:flex;gap:16px;justify-content:center;margin-bottom:10px}.pinD i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink)}.pinD i.on{background:var(--ink)}
 .pinD.bad{animation:pinShake .35s}@keyframes pinShake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .pinE{min-height:22px;color:#c0264f;font-size:15px;margin-bottom:14px}
 .pinK{display:grid;grid-template-columns:repeat(3,76px);gap:16px 24px;justify-content:center}
-.pinK button{width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,255,255,.7);font:500 28px/1 inherit;color:#1e1029;-webkit-tap-highlight-color:transparent}
-.pinK button:active{background:#fff}.pinK .pinX{background:none;font-size:15px}
-.pinF{margin-top:22px;border:0;background:none;color:#5b3fb8;font:500 15px inherit}.pinF.bad{color:#c0264f}
+.pinK button{width:76px;height:76px;border-radius:50%;border:0;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.1));font:500 28px/1 inherit;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.pinK button:active{background:light-dark(#fff,rgba(255,255,255,.25))}.pinK .pinX{background:none;font-size:15px}
+.pinBio{display:block;margin:0 auto 18px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 16px inherit;padding:12px 22px}
+.pinF{margin-top:22px;border:0;background:none;color:light-dark(#5b3fb8,#c9b8ff);font:500 15px inherit}.pinF.bad{color:#c0264f}
 h2:has(+ :empty){display:none}
 .plist .r>:last-child:not(:first-child){flex-shrink:0}
 .hint{background:var(--fertSoft);border-radius:16px;padding:10px 12px;margin-top:10px;font-size:15px}
@@ -182,7 +183,9 @@ section.view{display:none}section.view.on{display:block}
     <div class="tags" id="todayTags"></div>
   </div>
   <div id="hintCard"></div>
+  <div id="pregWeek"></div>
   <div id="dueHome"></div>
+  <div id="bkHome"></div>
 </section>
 
 
@@ -280,10 +283,11 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
   <div class="card"><div id="exams"></div><button class="btn" id="exAddBtn" style="width:100%;margin-top:10px">+ Добавить обследование</button></div>
   <h2>Для врача</h2>
   <div class="card"><p class="mute" style="margin-top:0">Циклы, анализы с динамикой и обследования — одним файлом.</p><button class="btn pri" id="pdfBtn" style="width:100%">Скачать PDF для врача</button><button class="btn" id="copyDoc" style="width:100%;margin-top:8px">Скопировать сводку текстом</button></div>
-  <h2>Уведомления</h2>
-  <div class="card" id="notifCard"></div>
+  <div id="notifWrap" hidden><h2>Уведомления</h2>
+  <div class="card" id="notifCard"></div></div>
   <h2>Настройки</h2>
   <div class="card">
+    <div style="padding:4px 0 12px;border-bottom:.5px solid var(--line)"><div style="margin-bottom:8px">Оформление</div><div class="chips" id="themeCh"><button class="chip" data-k="auto">Как в iPhone</button><button class="chip" data-k="light">Светлое</button><button class="chip" data-k="dark">Тёмное</button></div></div>
     <label class="sw" style="border-bottom:.5px solid var(--line)"><span>Режим беременности</span><input type="checkbox" id="pregSw"><i></i></label>
     <div class="set" id="pregLmpRow"><label for="pregLmp">Первый день последних месячных</label><input type="date" id="pregLmp"></div>
     <div class="set"><label for="sLen">Обычная длина цикла, дней</label><input type="number" id="sLen" min="18" max="60" inputmode="numeric"></div>
@@ -293,11 +297,15 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
     <div class="set"><label for="sAge">Возраст</label><input type="number" id="sAge" min="14" max="60" inputmode="numeric"></div>
     <div class="set"><label for="sTry">Начали пытаться</label><input type="date" id="sTry"></div>
     <div class="set"><label for="pinBtn">Код-пароль<span class="small" style="display:block">спрашивается при открытии приложения</span></label><button class="btn" id="pinBtn" type="button">Установить</button></div>
+    <label class="sw" id="bioRow" hidden><span>Вход по Face ID<span class="small" style="display:block">код остаётся запасным способом</span></span><input type="checkbox" id="bioSw"><i></i></label>
     <p class="small" style="margin:8px 0 0">Пока отмечено меньше двух циклов, прогноз строится по этим цифрам. Потом — по вашим данным.</p>
   </div>
   <h2>Резервная копия</h2>
   <div class="card">
     <textarea class="code" id="copyBox" rows="5" hidden readonly style="margin-bottom:10px"></textarea>
+    <button class="btn pri" id="bkSave" style="width:100%;margin-bottom:8px">Сохранить копию в «Файлы»</button>
+    <label class="btn" id="bkOpenL" style="display:flex;align-items:center;justify-content:center;width:100%;margin-bottom:8px;cursor:pointer">Восстановить из файла<input type="file" id="bkOpen" accept="application/json,.json,text/plain" hidden></label>
+    <p class="small" id="bkWhen" style="margin:0 0 10px"></p>
     <div class="row"><button class="btn" id="copyAll">Скопировать все данные</button><button class="btn" id="showImp">Восстановить из копии</button></div>
     <div id="impBox" hidden style="margin-top:10px"><textarea class="code" id="impText" rows="5" placeholder="Вставьте сюда скопированные данные"></textarea><button class="btn pri" id="doImp" style="margin-top:8px;width:100%">Восстановить</button></div>
   </div>
@@ -558,15 +566,21 @@ function markers(a,b){
  for(const d of us.slice().reverse()){const u=E[d].us;
   if(u.from&&u.to&&u.to>=u.from){uw={from:u.from,to:u.to,src:'врач',d,mm:u.mm};break}
   if(u.mm){const s=+u.mm,g=+S.grow||1.5;uw={from:add(d,Math.max(0,Math.ceil((18-s)/g))),to:add(d,Math.max(0,Math.ceil((24-s)/g))),src:'фолликул',d,mm:s};break}}
+ // пик слизи: последний день «яичного белка»/водянистой, после которого слизь стала нефертильной (метод Биллингса)
+ const FM=new Set(['egg','watery']);let peak=null;
+ const mu=ds.filter(d=>E[d].mucus);
+ for(let i=0;i<mu.length;i++){const d=mu[i];if(!FM.has(E[d].mucus))continue;const nx=mu[i+1];
+  if(nx&&!FM.has(E[nx].mucus)&&diff(d,nx)<=3)peak=d}
  let ov=null,how=null;
- if(rupt){ov=add(rupt,-1);how='УЗИ'}else if(lh){ov=add(lh,1);how='ЛГ-тест'}else if(shift){ov=add(shift.d,-1);how='температура'}
- return{lh,shift,ov,how,rupt,uw};
+ if(rupt){ov=add(rupt,-1);how='УЗИ'}else if(lh){ov=add(lh,1);how='ЛГ-тест'}else if(shift){ov=add(shift.d,-1);how='температура'}else if(peak){ov=peak;how='слизь'}
+ return{lh,shift,ov,how,rupt,uw,peak};
 }
 function ovDist(c,avgLen,lenSd,lut){
  const m=c.marks;
  if(m.rupt)return{how:'УЗИ',est:add(m.rupt,-1),w:[[add(m.rupt,-2),.3],[add(m.rupt,-1),.5],[m.rupt,.2]]};
  if(m.lh)return{how:'ЛГ-тест',est:add(m.lh,1),w:[[m.lh,.2],[add(m.lh,1),.6],[add(m.lh,2),.2]]};
  if(m.shift)return{how:'температура',est:add(m.shift.d,-1),w:[[add(m.shift.d,-2),.25],[add(m.shift.d,-1),.5],[m.shift.d,.25]]};
+ if(m.peak)return{how:'слизь',est:m.peak,w:[[add(m.peak,-2),.1],[add(m.peak,-1),.25],[m.peak,.35],[add(m.peak,1),.2],[add(m.peak,2),.1]]};
  if(m.uw){const wEnd=m.uw.src==='врач'?m.uw.to:add(m.uw.to,2),n=diff(m.uw.from,wEnd)+1,w=[];for(let i=0;i<n;i++)w.push([add(m.uw.from,i),1/n]); // по размеру фолликула овуляция может запоздать на пару дней — это и есть «запас» окна
   let est=add(m.uw.from,Math.floor((n-1)/2));
   if(m.uw.src==='врач'&&m.uw.mm){const g=+S.grow||1.5,a1=add(m.uw.d,Math.max(0,Math.ceil((18-m.uw.mm)/g))),a2=add(m.uw.d,Math.max(0,Math.ceil((24-m.uw.mm)/g))),mid=add(a1,Math.floor(diff(a1,a2)/2));if(mid>=m.uw.from&&mid<=m.uw.to)est=mid}
@@ -624,7 +638,7 @@ const level=f=>f>=.25?['пик','очень высокий']:f>=.15?['высок
 
 /* ---------- render ---------- */
 
-function render(){if(!S.seed&&Object.keys(LABSEED).length){S.seed={labs:LABSEED,exams:EXAMS,factors:FACTORS,sconc:SCONC};saveSet()}model();renderHist();$('pregCard').innerHTML=pregPrompt();renderHero();renderToday();renderCal();renderDayCard();renderStats();renderPlan();renderLabs();renderNotif();drawLHCurve();renderPregSet();if(!$('labSheet').hidden)renderLabSheet()}
+function render(){if(!S.seed&&Object.keys(LABSEED).length){S.seed={labs:LABSEED,exams:EXAMS,factors:FACTORS,sconc:SCONC};saveSet()}model();renderHist();$('pregCard').innerHTML=pregPrompt();renderHero();renderToday();renderCal();renderDayCard();renderStats();renderPlan();renderLabs();renderNotif();drawLHCurve();renderPregSet();if(typeof renderBackup==='function')renderBackup();if(typeof applyTheme==='function')applyTheme();if(!pregOn())$('pregWeek').innerHTML='';if(!$('labSheet').hidden)renderLabSheet()}
 
 /* ---------- helpers ---------- */
 const ICON={drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',heart:'<path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/>',lh:'<rect x="9" y="3" width="6" height="18" rx="2"/><path d="M9 9h6M9 13h6"/>',temp:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>',sym:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14s1.2 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9.5 10h.01M14.5 10h.01"/>'};
@@ -710,6 +724,7 @@ function renderHero(){
  else if(t<ov){T='До овуляции';B=days(diff(t,ov))}
  else if(t===ov){T='Сегодня';B='овуляция';Sb='Самый благоприятный день для зачатия.'}
  else{T='До месячных';B=toP>0?days(toP):'сегодня';Sb=`Овуляция прошла ${days(diff(ov,t))} назад.`}
+ {const tm=(E[today()]||{}).mucus;if((tm==='egg'||tm==='watery')&&!S.preg?.on)Sb=(Sb?Sb+' ':'')+'Сегодня слизь '+(tm==='egg'?'как яичный белок':'водянистая')+' — признак самых фертильных дней.'}
  $('hTitle').textContent=T;$('hBig').textContent=B;$('hSub').textContent=Sb;$('hSub').hidden=!Sb;
  const cc=inf.fert>=.15?'#ff6f91':inf.fert>=.04?'#b39dff':'#cdbce7';
  $('hCh').hidden=false;$('hCh').innerHTML=`<i style="--c:${cc}"></i>${cap(lv[0])} · ${pct(inf.fert)}`;
@@ -1120,7 +1135,7 @@ const NB={kind(){const C=window.Capacitor;if(C?.Plugins?.LocalNotifications)retu
    else window.webkit.messageHandlers.cycleNotify.postMessage({action:'replace',items:plan.map(x=>({...x,nid:nid(x.id)}))});
    return true}catch(e){return false}}};
 let nTmr;function notifSync(){clearTimeout(nTmr);nTmr=setTimeout(()=>{if(M)NB.sync(notifPlan())},800)}
-function renderNotif(){const n=nset(),plan=M?notifPlan():[];
+function renderNotif(){$('notifWrap').hidden=!NB.kind();if(!NB.kind())return;const n=nset(),plan=M?notifPlan():[];
  const T=[['labs','Пересдача анализов'],['period','За день до месячных'],['fert','Начало фертильного окна'],['ov','День овуляции'],['test','Когда делать тест'],['lh','ЛГ-тесты в дни перед овуляцией'],['bbt','Утром — базальная температура'],['vit','Витамины каждый день']];
  $('notifCard').innerHTML=`${NB.kind()?'':window.claude?'<p class="small" style="margin:0 0 8px">Сейчас приложение открыто в Claude — здесь пуши недоступны. В версии для iPhone они придут сами по этим настройкам.</p>':'<p class="small" style="margin:0 0 8px">В веб-приложении iPhone не даёт ставить пуши на нужный день. Напоминания об анализах добавьте в Календарь кнопкой в «Напоминаниях» — он напомнит сам.</p>'}
  ${T.map(([k,l])=>`<label class="sw"><span>${l}</span><input type="checkbox" data-nk="${k}" ${n[k]?'checked':''}><i></i></label>`).join('')}
@@ -1150,7 +1165,7 @@ function renderPregHero(){
  const h=labVals('hcg');let tx='';
  if(h.length>=2){const a=h[h.length-2],b=h[h.length-1],dt=diff(a.d,b.d);if(dt>0&&b.v>a.v){const td=dt*Math.log(2)/Math.log(b.v/a.v);tx=`ХГЧ вырос с ${nf(a.v)} до ${nf(b.v)} за ${days(dt)} — удвоение примерно за ${nf(Math.round(td*10)/10)} дн. В ранние сроки ХГЧ обычно удваивается примерно за 2–3 дня; оценку динамики даёт врач.`}else tx=`ХГЧ: ${nf(a.v)} → ${nf(b.v)}. Динамику оценит врач.`}
  $('hintCard').innerHTML=`<div class="card"><h3>ХГЧ</h3>${h.length?`<p class="mute" style="margin:0 0 10px">Последний: ${nf(h[h.length-1].v)} мМЕ/мл, ${fmt(h[h.length-1].d)}.</p>`:'<p class="mute" style="margin:0 0 10px">Внесите результаты ХГЧ — приложение посчитает, за сколько дней он удваивается.</p>'}${tx?`<div class="hint">${tx}</div>`:''}<button class="btn pri" data-lab="hcg" style="width:100%;margin-top:10px">Внести ХГЧ</button></div>`;
- renderQuick();drawOrbOnce();
+ renderQuick();drawOrbOnce();renderPregWeek(p);
 }
 function pregPrompt(){const c=M.cur;if(pregOn()||!c||(S.pregAsk===c.start))return'';
  const pos=Object.keys(E).filter(d=>d>=c.start&&(E[d].preg==='pos'||E[d].preg==='faint')).sort().pop();if(!pos)return'';
@@ -1205,6 +1220,41 @@ async function makePDF(){const btn=$('pdfBtn');btn.disabled=true;btn.textContent
 $('pdfBtn').onclick=makePDF;
 
 function fitGiant(){const g=$('giant'),n=g.textContent.length||1;g.style.fontSize=`min(150px,${Math.min(23,170/n).toFixed(1)}vw)`}
+/* ---------- беременность по неделям ---------- */
+const PWEEKS=[
+ [4,5,'Эмбрион прикрепился к стенке матки, ХГЧ быстро растёт.','Продолжайте фолиевую кислоту. Запишитесь к гинекологу, чтобы встать на учёт.'],
+ [6,7,'На УЗИ уже можно увидеть сердцебиение.','Может начаться утренняя тошнота — помогает есть понемногу и часто.'],
+ [8,10,'Закладываются все основные органы, плод уже двигается, хотя вы этого не чувствуете.','Встаньте на учёт до 12 недель: анализы крови и мочи, осмотр.'],
+ [11,13,'Время первого скрининга: УЗИ и биохимия крови.','Скрининг делают с 11 недель до 13 недель и 6 дней — запишитесь заранее.'],
+ [14,17,'Начался второй триместр, обычно уходят тошнота и усталость.','Хорошее время для спокойной активности и прогулок.'],
+ [18,21,'Время второго УЗИ-скрининга. Многие впервые чувствуют шевеления.','Второй скрининг делают в 18–21 неделю.'],
+ [22,23,'Малыш активно растёт и реагирует на звуки.','Следите за давлением и отёками, рассказывайте о них врачу.'],
+ [24,28,'Рекомендуют глюкозотолерантный тест на скрытый диабет беременных.','Тест обычно делают в 24–28 недель, если врач не назначил раньше.'],
+ [29,31,'Начался третий триместр. Шевеления стали заметными и регулярными.','Узнайте свой обычный ритм шевелений — ниже есть счётчик.'],
+ [32,34,'Время третьего УЗИ и допплерометрии.','Обычно назначают в 32–34 недели.'],
+ [35,36,'Малыш набирает вес, многие занимают положение головой вниз.','Соберите сумку в роддом и документы.'],
+ [37,40,'Беременность доношенная — роды могут начаться в любой день.','Знайте признаки начала родов и как связаться с роддомом.'],
+ [41,43,'Срок перевалил за 40 недель.','Обсудите с врачом дальнейший план наблюдения.'],
+];
+const PSCR=[[11,13,'Первый скрининг: УЗИ + биохимия'],[18,21,'Второй УЗИ-скрининг'],[24,28,'Глюкозотолерантный тест'],[32,34,'Третье УЗИ и допплер']];
+function renderPregWeek(p){const el=$('pregWeek');if(!el)return;const w=p.w,t=today();
+ const cur=PWEEKS.find(([a,b])=>w>=a&&w<=b);
+ const scr=PSCR.map(([a,b,n])=>{const from=add(p.lmp,a*7),to=add(p.lmp,b*7+6);const st=t>to?'прошло':t>=from?'сейчас':'через '+weeks(Math.ceil(diff(t,from)/7));
+  return`<div class="r"><span><b style="font-weight:600">${n}</b><span class="small" style="display:block">${fmt(from)} – ${fmt(to)}</span></span><span class="small" style="white-space:nowrap;${st==='сейчас'?'color:var(--rose);font-weight:700':''}">${st}</span></div>`}).join('');
+ const ks=S.kick&&S.kick.start&&!S.kick.end?S.kick:null;const hist=(S.kicks||[]).slice(-3).reverse();
+ el.innerHTML=(cur?`<div class="card"><h3>${weeks(w)}</h3><p style="margin:0 0 8px">${cur[2]}</p><p class="mute" style="margin:0">${cur[3]}</p></div>`:'')+
+  `<div class="card"><h3>Обследования по срокам</h3><p class="small" style="margin:-4px 0 6px">Ориентир по общим рекомендациям — точные даты назначит врач.</p><div class="plist">${scr}</div></div>`+
+  (w>=24?`<div class="card"><h3>Шевеления</h3>
+   ${ks?`<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><div><div style="font-size:40px;font-weight:300;line-height:1">${ks.n}</div><div class="small">с ${ks.start.slice(11,16)}</div></div><button class="btn pri" id="kickAdd" style="min-width:150px">+ Шевеление</button></div><button class="btn" id="kickEnd" style="width:100%;margin-top:10px">Закончить подсчёт</button>`
+   :`<button class="btn pri" id="kickStart" style="width:100%">Начать подсчёт</button>`}
+   ${hist.length?`<div class="plist" style="margin-top:10px">${hist.map(k=>`<div class="r"><span>${fmt(k.start.slice(0,10))}, ${k.start.slice(11,16)}</span><span class="small">${k.n} за ${Math.max(1,Math.round((new Date(k.end)-new Date(k.start))/60000))} мин</span></div>`).join('')}</div>`:''}
+   <div class="hint">Важно не число, а изменения: если шевеления стали реже или слабее, чем обычно для вашего малыша, — сразу свяжитесь с врачом или роддомом, не ждите до утра.</div></div>`:'');
+}
+const nowLocal=()=>{const d=new Date();return iso(d)+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0')};
+document.addEventListener('click',e=>{const id=e.target.id;
+ if(id==='kickStart'){S.kick={start:nowLocal(),n:0};saveSet();render()}
+ if(id==='kickAdd'&&S.kick){S.kick={...S.kick,n:S.kick.n+1};saveSet();render()}
+ if(id==='kickEnd'&&S.kick){const k={...S.kick,end:nowLocal()};S.kicks=[...(S.kicks||[]),k].slice(-30);delete S.kick;saveSet();render();toast(`Записано: ${k.n}`)}});
 const fmtN=x=>(Math.round(x*10)/10).toString().replace('.',',');
 function quality(){
  const from=S.tryStart||'';const list=M.cyc.filter(c=>(c.next||c===M.cur)&&(!from||(c.next||'9')>from)).map(c=>({c,...attempt(c)}));
@@ -1237,7 +1287,7 @@ function renderStats(){
  $('lenBars').innerHTML=ls.length?ls.map(c=>`<div class="r"><span>${fmt(c.start)}</span><div class="t"><i style="width:${c.len/mx*100}%;background:${Math.abs(c.len-M.avgLen)>5?'var(--gold)':'var(--rose)'}"></i></div><b>${c.len}</b></div>`).join(''):'<p class="mute">Появится после первого завершённого цикла.</p>';
  // ovulation list
  const ol=M.cyc.slice(-8).reverse();
- $('ovList').innerHTML=ol.length?ol.map(c=>`<div class="r"><span style="min-width:0">Цикл с ${fmt(c.start)}<span class="small" style="display:block">${({'календарь':c.next?'расчёт: за 14 дней до месячных':'прогноз: за 14 дней до месячных','УЗИ, размер фолликула':'оценка по росту фолликула на УЗИ','УЗИ, окно врача':'середина окна врача по УЗИ','УЗИ':'подтверждена на УЗИ','ЛГ-тест':'по положительному ЛГ-тесту','температура':'по подъёму температуры'})[c.dist.how]||c.dist.how}</span></span><b style="white-space:nowrap;font-weight:600">${c.dist.how==='календарь'||c.dist.how.startsWith('УЗИ,')?'≈ ':''}${diff(c.start,c.dist.est)+1}-й день</b></div>`).join(''):'<p class="mute">Нет данных.</p>';
+ $('ovList').innerHTML=ol.length?ol.map(c=>`<div class="r"><span style="min-width:0">Цикл с ${fmt(c.start)}<span class="small" style="display:block">${({'календарь':c.next?'расчёт: за 14 дней до месячных':'прогноз: за 14 дней до месячных','УЗИ, размер фолликула':'оценка по росту фолликула на УЗИ','УЗИ, окно врача':'середина окна врача по УЗИ','УЗИ':'подтверждена на УЗИ','ЛГ-тест':'по положительному ЛГ-тесту','слизь':'по пику слизи (метод Биллингса)','температура':'по подъёму температуры'})[c.dist.how]||c.dist.how}</span></span><b style="white-space:nowrap;font-weight:600">${c.dist.how==='календарь'||c.dist.how.startsWith('УЗИ,')?'≈ ':''}${diff(c.start,c.dist.est)+1}-й день</b></div>`).join(''):'<p class="mute">Нет данных.</p>';
  // symptoms
  const cnt={};Object.values(E).forEach(e=>(e.sym||[]).forEach(s=>cnt[s]=(cnt[s]||0)+1));
  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6);const sm=top[0]?.[1]||1;
@@ -1319,7 +1369,8 @@ async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(
 $('copyDoc').onclick=()=>copy(docSummary(),'Сводка скопирована');
 $('copyAll').onclick=()=>copy(JSON.stringify({v:1,E,S}),'Данные скопированы — сохраните их в заметки');
 $('showImp').onclick=()=>{$('impBox').hidden=!$('impBox').hidden};
-$('doImp').onclick=()=>{try{const o=JSON.parse($('impText').value);if(!o.E)throw 0;for(const k in o.E){E[k]=o.E[k];saveDay(k)}S={...S,...(o.S||{})};saveSet();$('impText').value='';$('impBox').hidden=true;render();toast('Данные восстановлены')}catch(e){toast('Не получилось прочитать данные')}};
+function importData(txt){const o=JSON.parse(txt);if(!o||!o.E)throw 0;for(const k in o.E){E[k]=o.E[k];saveDay(k)}S={...S,...(o.S||{})};saveSet();render()}
+$('doImp').onclick=()=>{try{importData($('impText').value);$('impText').value='';$('impBox').hidden=true;toast('Данные восстановлены')}catch(e){toast('Не получилось прочитать данные')}};
 
 /* ---------- код-пароль: запрашивается при открытии и после 5 минут в фоне ---------- */
 const PIN_LEN=4;
@@ -1340,19 +1391,40 @@ function pinPad(title,onDone,cancel){
   if(v.length>=PIN_LEN)return;v+=k;dots();
   if(v.length===PIN_LEN){const r=await onDone(v);if(r===true){o.remove();pinOv=null}else{o.querySelector('.pinE').textContent=r||'';v='';setTimeout(dots,150);o.querySelector('.pinD').classList.add('bad');setTimeout(()=>o.querySelector('.pinD')?.classList.remove('bad'),400)}}};
 }
+/* Face ID: ключ входа (passkey) на этом iPhone; проверка лица делается самим iOS */
+const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const ub64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+let bioOk=false;
+(async()=>{try{bioOk=!!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch(e){}renderPin();addBioBtn()})();
+async function bioCreate(){const c=await navigator.credentials.create({publicKey:{rp:{name:'Мой цикл',id:location.hostname},
+ user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'Мой цикл',displayName:'Мой цикл'},challenge:crypto.getRandomValues(new Uint8Array(32)),
+ pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],timeout:60000,attestation:'none',
+ authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'}}});
+ return b64u(c.rawId)}
+async function bioCheck(){const a=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:location.hostname,
+ allowCredentials:[{type:'public-key',id:ub64(S.bio)}],userVerification:'required',timeout:60000}});
+ return !!a&&b64u(a.rawId)===S.bio}
 function pinLock(){if(!S.pin||pinOv)return;renderPin();pinPad('Введите код',async v=>await pinHash(v)===S.pin?true:'Неверный код');
  const f=document.createElement('button');f.className='pinF';f.type='button';f.textContent='Забыли код?';pinOv.querySelector('.pinIn').appendChild(f);
  f.onclick=()=>{if(f.dataset.s){try{localStorage.removeItem(LS)}catch(e){}location.reload();return}
-  f.dataset.s=1;f.textContent='Стереть все данные на этом телефоне и сбросить код';f.classList.add('bad')}}
+  f.dataset.s=1;f.textContent='Стереть все данные на этом телефоне и сбросить код';f.classList.add('bad')};
+ addBioBtn()}
+function addBioBtn(){if(!pinOv||!S.bio||!bioOk||pinOv.querySelector('.pinBio')||!pinOv.querySelector('.pinF'))return;
+ const fb=document.createElement('button');fb.className='pinBio';fb.type='button';fb.textContent='Войти с Face ID';pinOv.querySelector('.pinD').before(fb);
+ fb.onclick=async()=>{try{if(await bioCheck()){pinOv.remove();pinOv=null}}catch(e){pinOv.querySelector('.pinE').textContent='Face ID не сработал — введите код'}}}
 function pinSet(){let first='';
  pinPad('Придумайте код из 4 цифр',async v=>{
   if(!first){first=v;pinOv.querySelector('.pinT').textContent='Повторите код';return ''}
   if(v!==first){first='';pinOv.querySelector('.pinT').textContent='Придумайте код из 4 цифр';return 'Коды не совпали'}
   S.pin=await pinHash(v);saveSet();renderPin();toast('Код установлен');return true},true)}
-function renderPin(){const b=$('pinBtn');if(b)b.textContent=S.pin?'Убрать':'Установить'}
+function renderPin(){const b=$('pinBtn');if(b)b.textContent=S.pin?'Убрать':'Установить';
+ const r=$('bioRow');if(r){r.hidden=!(S.pin&&bioOk);$('bioSw').checked=!!S.bio}}
+document.addEventListener('change',async e=>{if(e.target.id!=='bioSw')return;const sw=e.target;
+ if(!sw.checked){delete S.bio;saveSet();toast('Вход по Face ID выключен');return}
+ try{S.bio=await bioCreate();saveSet();toast('Готово: теперь можно входить по Face ID')}catch(err){sw.checked=false;toast('Не получилось включить Face ID')}});
 document.addEventListener('click',e=>{if(e.target.id!=='pinBtn')return;
  if(!S.pin){pinSet();return}
- pinPad('Введите текущий код',async v=>{if(await pinHash(v)!==S.pin)return 'Неверный код';delete S.pin;saveSet();renderPin();toast('Код убран');return true},true)});
+ pinPad('Введите текущий код',async v=>{if(await pinHash(v)!==S.pin)return 'Неверный код';delete S.pin;delete S.bio;saveSet();renderPin();toast('Код убран');return true},true)});
 let pinHidAt=0;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pinHidAt=Date.now();else if(pinHidAt&&Date.now()-pinHidAt>5*60000)pinLock()});
 renderPin();
@@ -1397,6 +1469,24 @@ $('exSave').onclick=()=>{const n=$('exName').value.trim();if(!n)return toast('Н
 document.addEventListener('click',e=>{const b=e.target.closest('[data-exdel]');if(!b)return;
  if(!b.dataset.s){b.dataset.s=1;b.textContent='удалить?';return}
  S.examsAdd=(S.examsAdd||[]).filter(x=>x.id!==b.dataset.exdel);saveSet();render();toast('Удалено')});
+/* ---------- резервная копия файлом: раз в неделю приложение само напомнит ---------- */
+const BK_DAYS=7;
+function bkDue(){const n=Object.keys(E).length;if(n<3)return false;const last=S.bkAt||0,snz=S.bkSnooze||0;return Date.now()-last>BK_DAYS*864e5&&Date.now()>snz}
+function renderBackup(){const w=$('bkWhen');if(w)w.textContent=S.bkAt?`Последняя копия: ${fmt(iso(new Date(S.bkAt)))}. Напомню сохранить снова через неделю.`:'Копия — это файл, который можно сохранить в «Файлы» или iCloud Drive. Из него всё восстанавливается одной кнопкой.';
+ const h=$('bkHome');if(!h)return;h.innerHTML=bkDue()?`<div class="card"><h3>Пора сохранить копию</h3><p class="small" style="margin:-4px 0 10px">Раз в неделю сохраняйте данные в «Файлы» или iCloud — тогда они не пропадут, даже если забудете код или смените телефон.</p><div class="row"><button class="btn pri" data-bk="save">Сохранить</button><button class="btn" data-bk="later">Позже</button></div></div>`:''}
+async function bkSave(){const name=`moy-cikl-kopiya-${today()}.json`;const blob=new Blob([JSON.stringify({v:1,saved:new Date().toISOString(),E,S})],{type:'application/json'});
+ try{if(!await saveFile(name,blob))throw 0;S.bkAt=Date.now();delete S.bkSnooze;saveSet();renderBackup();toast('Копия сохранена')}catch(e){if(e&&e.name==='AbortError')return;toast('Не получилось сохранить файл — скопируйте данные кнопкой ниже')}}
+$('bkSave').onclick=bkSave;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bk]');if(!b)return;if(b.dataset.bk==='save')bkSave();else{S.bkSnooze=Date.now()+2*864e5;saveSet();renderBackup()}});
+$('bkOpen').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{importData(await f.text());toast('Данные восстановлены из файла')}catch(err){toast('Это не похоже на копию «Моего цикла»')}e.target.value=''};
+/* ---------- оформление: как в iPhone / светлое / тёмное ---------- */
+function applyTheme(){const t=S.theme||'auto';if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;
+ const dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=dark?'#0d0a12':'#F1E9FD');
+ $('themeCh').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===t))}
+$('themeCh').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;S.theme=c.dataset.k;saveSet();applyTheme()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);
+applyTheme();
 const TITLES={today:'Сегодня',cal:'Календарь',stats:'Аналитика',plan:'Планирование'};
 function go(v){tab=v;if(v==='today')requestAnimationFrame(phScroll);$('title').textContent=TITLES[v];document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$('fab').hidden=v==='plan';window.scrollTo({top:0});if(v==='stats')drawBBT()}
 document.querySelector('nav.tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
