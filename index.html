@@ -318,6 +318,10 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
     <div class="row"><button class="btn" id="copyAll">Скопировать все данные</button><button class="btn" id="showImp">Восстановить из копии</button></div>
     <div id="impBox" hidden style="margin-top:10px"><textarea class="code" id="impText" rows="5" placeholder="Вставьте сюда скопированные данные"></textarea><button class="btn pri" id="doImp" style="margin-top:8px;width:100%">Восстановить</button></div>
   </div>
+  <h2>Предложить идею</h2>
+  <div class="card"><p class="small" style="margin:-2px 0 10px">Чего не хватает в приложении? Напишите — текст откроется в Telegram, останется нажать «Отправить».</p>
+    <textarea id="fbText" rows="4" placeholder="Например: хочу отмечать настроение…" aria-label="Ваше предложение" style="width:100%"></textarea>
+    <button class="btn pri" id="fbSend" style="width:100%;margin-top:10px">Отправить в Telegram</button></div>
 </section>
 </main>
 
@@ -1521,6 +1525,13 @@ document.addEventListener('click',e=>{
   if($('onbPer').value&&!(p>=1&&p<=12))return toast('Месячные — от 1 до 12 дней');
   if(l)S.len=l;if(p)S.per=p;S.onb=1;saveSet();render();toast('Сохранено — прогноз пересчитан')}
  if(e.target.id==='onbSkip'){S.onb=1;saveSet();render();toast('Пока считаю по средним: 28 и 5 дней')}});
+/* ---------- предложения: открываем Telegram с готовым текстом, ничего не храним ---------- */
+const FEEDBACK_TG='maariiaasa';
+$('fbSend').onclick=async()=>{const t=$('fbText').value.trim();if(!t)return toast('Напишите предложение');
+ const msg='Идея для «Моего цикла»:\n'+t;
+ try{await navigator.clipboard.writeText(msg)}catch(e){}
+ location.href=`https://t.me/${FEEDBACK_TG}?text=${encodeURIComponent(msg)}`;
+ setTimeout(()=>{$('fbText').value='';toast('Спасибо! Если текст не вставился — он скопирован, вставьте его в чат')},800)};
 const TITLES={today:'Сегодня',cal:'Календарь',stats:'Аналитика',plan:'Планирование',set:'Настройки'};let prevTab='today';
 function go(v){if(v!=='set')prevTab=v;tab=v;$('gearBtn').setAttribute('aria-pressed',v==='set');if(v==='today')requestAnimationFrame(phScroll);$('title').textContent=TITLES[v];document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$('fab').hidden=v==='plan'||v==='set';window.scrollTo({top:0});if(v==='stats')drawBBT()}
 document.querySelector('nav.tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
