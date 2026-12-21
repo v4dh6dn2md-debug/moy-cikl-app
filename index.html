@@ -1418,7 +1418,11 @@ function pinLock(){if(!S.pin||pinOv)return;renderPin();pinPad('Введите к
  addBioBtn()}
 function addBioBtn(){if(!pinOv||!S.bio||!bioOk||pinOv.querySelector('.pinBio')||!pinOv.querySelector('.pinF'))return;
  const fb=document.createElement('button');fb.className='pinBio';fb.type='button';fb.textContent='Войти с Face ID';pinOv.querySelector('.pinD').before(fb);
- fb.onclick=async()=>{try{if(await bioCheck()){pinOv.remove();pinOv=null}}catch(e){pinOv.querySelector('.pinE').textContent='Face ID не сработал — введите код'}}}
+ const go=async auto=>{try{if(await bioCheck()&&pinOv){pinOv.remove();pinOv=null}}catch(e){if(!auto&&pinOv)pinOv.querySelector('.pinE').textContent='Face ID не сработал — введите код'}};
+ fb.onclick=()=>go(false);
+ // iPhone разрешает один вызов Face ID без нажатия при открытии — используем его, кнопка остаётся на случай отказа
+ if(!bioAutoTried){bioAutoTried=true;setTimeout(()=>go(true),250)}}
+let bioAutoTried=false;
 function pinSet(){let first='';
  pinPad('Придумайте код из 4 цифр',async v=>{
   if(!first){first=v;pinOv.querySelector('.pinT').textContent='Повторите код';return ''}
@@ -1433,7 +1437,9 @@ document.addEventListener('click',e=>{if(e.target.id!=='pinBtn')return;
  if(!S.pin){pinSet();return}
  pinPad('Введите текущий код',async v=>{if(await pinHash(v)!==S.pin)return 'Неверный код';delete S.pin;delete S.bio;saveSet();renderPin();toast('Код убран');return true},true)});
 let pinHidAt=0;
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pinHidAt=Date.now();else if(pinHidAt&&Date.now()-pinHidAt>5*60000)pinLock()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pinHidAt=Date.now();else if(pinHidAt&&Date.now()-pinHidAt>5*60000&&S.pin){
+ // с Face ID перезапускаем страницу: так iPhone снова сам спросит лицо, без нажатия
+ if(S.bio&&bioOk&&!window.claude)location.reload();else pinLock()}});
 renderPin();
 /* ---------- свои анализы и обследования: для любого пользователя ---------- */
 let addWho='me';
