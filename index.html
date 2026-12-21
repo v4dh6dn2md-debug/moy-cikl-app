@@ -1276,19 +1276,12 @@ function loadJS(src){return new Promise((ok,no)=>{if(document.querySelector(`scr
 async function makePDF(){const btn=$('pdfBtn');btn.disabled=true;btn.textContent='Готовлю PDF…';
  try{await loadJS('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
   const r=document.createElement('div');r.style.cssText='position:fixed;left:-10000px;top:0;width:794px;padding:40px;background:#fff;color:#111;font:14px/1.45 Manrope,Arial,sans-serif';
-  const row=(a,b)=>`<tr><td style="padding:5px 8px;border-bottom:1px solid #eee">${a}</td><td style="padding:5px 8px;border-bottom:1px solid #eee;text-align:right">${b}</td></tr>`;
-  const cyc=M.cyc.slice(-8).reverse();
-  r.innerHTML=`<h1 style="font-size:26px;margin:0 0 4px">Сводка для врача</h1><div style="color:#666;margin-bottom:18px">${fmt(today())} ${new Date().getFullYear()} · приложение «Мой цикл»</div>
-  ${pregOn()?`<h2 style="font-size:18px">Беременность</h2><table style="width:100%;border-collapse:collapse">${row('Первый день последних месячных',fmt(S.preg.lmp))}${row('Срок',weeks(pregInfo().w)+' '+days(pregInfo().d))}${row('Предполагаемая дата родов',fmt(pregInfo().edd))}</table>`:''}
-  <h2 style="font-size:18px">Цикл</h2><table style="width:100%;border-collapse:collapse">${row('Средняя длина цикла',M.lens.length?nf(Math.round(M.avgLen*10)/10)+' дн. (±'+nf(Math.round(M.lenSd*10)/10)+')':'—')}${row('Длительность месячных','~'+M.avgPer+' дн.')}${row('Овуляция','~'+(Math.round(M.avgLen)-M.lut)+'-й день цикла')}${S.tryStart?row('Планируем с',fmt(S.tryStart)+' '+P(S.tryStart).getFullYear()):''}</table>
-  <h2 style="font-size:18px">Последние циклы</h2><table style="width:100%;border-collapse:collapse"><tr style="color:#666"><td style="padding:5px 8px">Начало</td><td style="padding:5px 8px">Длина</td><td style="padding:5px 8px">Месячные</td><td style="padding:5px 8px">Овуляция</td><td style="padding:5px 8px;text-align:right">Покрытие окна</td></tr>${cyc.map(c=>{const a=attempt(c);return`<tr><td style="padding:5px 8px;border-bottom:1px solid #eee">${fmt(c.start)} ${P(c.start).getFullYear()}</td><td style="padding:5px 8px;border-bottom:1px solid #eee">${c.len?c.len+' дн.':'текущий'}</td><td style="padding:5px 8px;border-bottom:1px solid #eee">${c.per} дн.</td><td style="padding:5px 8px;border-bottom:1px solid #eee">${c.dist.confirmed?'':'≈ '}${diff(c.start,c.dist.est)+1}-й день (${c.dist.src}; возможно ${fmtR(c.dist.range.from,c.dist.range.to)})</td><td style="padding:5px 8px;border-bottom:1px solid #eee;text-align:right">${a.open?'цикл идёт':a.st[0]}</td></tr>`}).join('')}</table>
-  <h2 style="font-size:18px">Анализы</h2><table style="width:100%;border-collapse:collapse"><tr style="color:#666"><td style="padding:5px 8px">Показатель</td><td style="padding:5px 8px">Дата</td><td style="padding:5px 8px">Значение</td><td style="padding:5px 8px">Норма</td><td style="padding:5px 8px;text-align:right">Оценка</td></tr>${allLab().map(x=>{const v=labVals(x[0]);if(!v.length)return'';const l=v[v.length-1],tr=trend(x[0],v),st=stat(x[0],l.v);const rng=x[3]!=null&&x[4]!=null?nf(x[3])+'–'+nf(x[4]):x[3]!=null?'от '+nf(x[3]):x[4]!=null?'до '+nf(x[4]):'—';return`<tr><td style="padding:5px 8px;border-bottom:1px solid #eee">${x[1]}${x[5]==='him'?' (муж)':''}</td><td style="padding:5px 8px;border-bottom:1px solid #eee">${fmt(l.d)} ${P(l.d).getFullYear()}</td><td style="padding:5px 8px;border-bottom:1px solid #eee"><b>${nf(l.v)}</b> ${x[2]}${v.length>1?` <span style="color:#888">(было ${nf(v[v.length-2].v)})</span>`:''}</td><td style="padding:5px 8px;border-bottom:1px solid #eee">${rng}</td><td style="padding:5px 8px;border-bottom:1px solid #eee;text-align:right;color:${st[1]}">${st[0]}${tr?', '+tr[0]:''}</td></tr>`}).join('')}</table>
-  <h2 style="font-size:18px">Обследования</h2><table style="width:100%;border-collapse:collapse">${examsAll().map(([w,l])=>l.map(([k,n,d,t])=>row(`${w}: ${n} (${d})`,t)).join('')).join('')}</table>
-  <p style="color:#888;font-size:12px;margin-top:24px">Расчёты приложения — ориентир по средним данным, не диагноз.</p>`;
+  r.innerHTML=docHTML();
   document.body.appendChild(r);
+  const k0=r.getBoundingClientRect().top,cuts=[...r.querySelectorAll('tr,h2,p,h1,div')].map(e=>Math.round((e.getBoundingClientRect().bottom-k0)*2)).sort((a,b)=>a-b);
   const cv=await html2canvas(r,{scale:2,backgroundColor:'#ffffff'});r.remove();
   const{jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'pt',format:'a4'});const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
-  const sliceH=Math.floor(cv.width*ph/pw);for(let y=0,i=0;y<cv.height;y+=sliceH,i++){const c2=document.createElement('canvas');c2.width=cv.width;c2.height=Math.min(sliceH,cv.height-y);c2.getContext('2d').drawImage(cv,0,-y);if(i)pdf.addPage();pdf.addImage(c2.toDataURL('image/jpeg',.92),'JPEG',0,0,pw,c2.height*pw/cv.width)}
+  const sliceH=Math.floor(cv.width*ph/pw);for(let y=0,i=0;y<cv.height;i++){let h=Math.min(sliceH,cv.height-y);if(y+h<cv.height){const ok=cuts.filter(v=>v>y+sliceH*.5&&v<=y+sliceH);if(ok.length)h=ok[ok.length-1]-y}const c2=document.createElement('canvas');c2.width=cv.width;c2.height=h;c2.getContext('2d').drawImage(cv,0,-y);if(i)pdf.addPage();pdf.addImage(c2.toDataURL('image/jpeg',.92),'JPEG',0,0,pw,c2.height*pw/cv.width);y+=h}
   const blob=pdf.output('blob');if(!await saveFile('svodka-dlya-vracha.pdf',blob))throw new Error('nodl');toast('PDF готов')}
  catch(e){toast(e&&e.message==='nodl'?'Скачивание здесь недоступно':'Не получилось собрать PDF')}
  btn.disabled=false;btn.textContent='Скачать PDF для врача'}
@@ -1439,21 +1432,6 @@ function renderExams(){const EX=examsAll();
  $('factors').innerHTML=F.rows.length?`<h3>Медицинские факторы</h3><div class="plist">${F.rows.map(([a,b])=>`<div class="r"><span><b style="font-weight:600">${a}</b><span class="small" style="display:block">${b}</span></span></div>`).join('')}</div>
   <div class="hint">Эти обследования — для вас и врача. Приложение не умножает и не уменьшает оценки на поправки по анализам: даты и покрытие окна считаются только по отметкам цикла.</div>`:''}
 
-function docSummary(){
- const c=M.cyc.slice(-6);const L=[];
- L.push('Сводка по циклу — '+fmt(today())+' '+new Date().getFullYear());
- L.push(`Средняя длина цикла: ${M.lens.length?Math.round(M.avgLen*10)/10:'нет данных'} дн.${M.lens.length>=3?` (разброс ±${Math.round(M.lenSd*10)/10})`:''}`);
- L.push(`Длительность месячных: ~${M.avgPer} дн. Овуляция: ~${Math.round(M.avgLen)-M.lut}-й день цикла (стандартный расчёт)`);
- if(S.tryStart)L.push(`Пытаемся с ${fmt(S.tryStart)} ${P(S.tryStart).getFullYear()}`);
- L.push('','Последние циклы:');
- c.forEach(x=>{const D=x.dist,A=attempt(x);L.push(`- с ${fmt(x.start)}: ${x.len?x.len+' дн.':'текущий'}, месячные ${x.per} дн., овуляция ${D.confirmed?'':'≈ '}${fmt(D.est)} (возможно ${fmtR(D.range.from,D.range.to)}; ${D.src}, надёжность: ${D.conf})${D.doc?`, рекомендация врача ${fmtR(D.doc.from,D.doc.to)}`:''}, покрытие окна: ${A.open?'цикл идёт':A.st[0]}`)});
- const cnt={};Object.values(E).forEach(e=>(e.sym||[]).forEach(s=>cnt[s]=(cnt[s]||0)+1));
- const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
- if(top.length)L.push('','Частые симптомы: '+top.map(([k,v])=>`${OPT.sym.find(x=>x[0]===k)?.[1]||k} (${v})`).join(', '));
- L.push('','Обследования:');examsAll().forEach(([w,l])=>{L.push(w+':');l.forEach(([k,n,d,t])=>L.push(`- ${n} (${d}): ${t}`))});
- L.push('','Анализы (последние значения):');allLab().forEach(x=>{const v=labVals(x[0]);if(!v.length)return;const l=v[v.length-1],tr=trend(x[0],v);L.push(`- ${x[1]}${x[5]==='him'?' (муж)':''}: ${nf(l.v)} ${x[2]} (${fmt(l.d)} ${P(l.d).getFullYear()}) — ${stat(x[0],l.v)[0]}${tr?', '+tr[0]:''}`)});
- return L.join('\n');
-}
 async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg)}catch(e){const b=$('copyBox');b.hidden=false;b.value=txt;b.focus();b.select();toast('Не получилось скопировать — выделите текст в поле ниже')}}
 $('copyDoc').onclick=()=>copy(docSummary(),'Сводка скопирована');
 $('copyAll').onclick=()=>copy(JSON.stringify({v:1,E,S}),'Данные скопированы — сохраните их в заметки');
@@ -1461,6 +1439,70 @@ $('showImp').onclick=()=>{$('impBox').hidden=!$('impBox').hidden};
 function importData(txt){const o=JSON.parse(txt);if(!o||!o.E)throw 0;for(const k in o.E){E[k]=o.E[k];saveDay(k)}S={...S,...(o.S||{})};saveSet();render()}
 $('doImp').onclick=()=>{try{importData($('impText').value);$('impText').value='';$('impBox').hidden=true;toast('Данные восстановлены')}catch(e){toast('Не получилось прочитать данные')}};
 
+/* ---------- подробная сводка для врача: одни данные — и для PDF, и для текста ---------- */
+const dmy=d=>d?d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4):'—';
+const cday=(c,d)=>diff(c.start,d)+1;
+function docData(){const t=today(),X=[];const age=ageNow();
+ X.push({h:'Пациентка',rows:[['Дата сводки',dmy(t)],['Возраст',age?age+' '+(age%10===1&&age%100!==11?'год':[2,3,4].includes(age%10)&&![12,13,14].includes(age%100)?'года':'лет'):'не указан'],
+  ...(S.tryStart?[['Планирование беременности с',`${dmy(S.tryStart)} (≈ ${Math.floor(diff(S.tryStart,t)/30.4)} мес.)`]]:[]),
+  ...(pregOn()?[['Беременность','да: срок '+weeks(pregInfo().w)+' '+days(pregInfo().d)+', ПДР '+dmy(pregInfo().edd)+', ПДМ '+dmy(S.preg.lmp)]]:[])]});
+ const c=M.cur;
+ if(c){const P_=plan(c,t),D=P_.D,a=P_.cov;const pos=Object.keys(E).filter(d=>d>=c.start&&(E[d].preg==='pos'||E[d].preg==='faint')).sort();const neg=Object.keys(E).filter(d=>d>=c.start&&E[d].preg==='neg').sort();
+  X.push({h:'Текущий цикл',rows:[['Первый день месячных',dmy(c.start)],['День цикла',String(cday(c,t))],
+   ['Предполагаемая овуляция',`${dmy(P_.est)} (${cday(c,P_.est)}-й день)${D.confirmed?' — подтверждена':' — не подтверждена'}`],['Источник оценки',`${D.src}; надёжность ${D.conf}`],
+   ['Возможные даты овуляции',`${dmy(P_.range.from)} – ${dmy(P_.range.to)}`],['Основное фертильное окно',`${dmy(P_.main.from)} – ${dmy(P_.main.to)}`],['Лучшие дни',`${dmy(P_.best.from)} – ${dmy(P_.best.to)}`],
+   ['Расширенный диапазон',`${dmy(P_.ext.from)} – ${dmy(P_.ext.to)}`],
+   ...(P_.doc?[['Рекомендация врача (близость)',`${dmy(P_.doc.from)} – ${dmy(P_.doc.to)}`]]:[]),
+   ['Половые акты без защиты',a.sx.length?a.sx.map(d=>`${dmy(d)} (${cday(c,d)}-й д.)`).join(', '):'не отмечены'],
+   ['Покрытие фертильного окна',`${cap(COV[a.lvl][0])}${a.sx.length?`; лучшие дни покрыты для ${a.nBest} из ${a.n} возможных дат овуляции`:''}`],
+   ...(P_.dpo?[['ДПО на сегодня',P_.dpo]]:[]),['Ожидаемые месячные',dmy(M.nextPred)],['Тест на беременность',`чувствительный с ${dmy(P_.test.early)}, обычный с ${dmy(P_.test.rel)}`],
+   ...(pos.length?[['Положительный тест',pos.map(dmy).join(', ')]]:neg.length?[['Отрицательный тест',neg.map(dmy).join(', ')]]:[])],
+   text:D.why});
+ }
+ // УЗИ
+ const usD=Object.keys(E).filter(d=>E[d].us&&(E[d].us.mm||E[d].us.rupt||E[d].us.from)).sort().reverse().slice(0,20);
+ if(usD.length)X.push({h:'УЗИ-мониторинг',table:{head:['Дата','День цикла','Яичник','Фолликул','Заключение'],rows:usD.map(d=>{const u=E[d].us,cc=cycOf(d);return[dmy(d),cc?cday(cc,d)+'-й':'—',u.side==='l'?'левый':u.side==='r'?'правый':'—',u.mm?u.mm+' мм':'—',[u.rupt?'фолликул лопнул':'',u.from&&u.to?`близость ${dmy(u.from)}–${dmy(u.to)} (врач)`:''].filter(Boolean).join('; ')||'—']})}});
+ // маркеры текущего и прошлого цикла
+ const from=M.cyc.length>1?M.cyc[M.cyc.length-2].start:(c?c.start:'');
+ const ds=Object.keys(E).filter(d=>d>=from).sort();
+ const lh=ds.filter(d=>E[d].lh||E[d].lht).map(d=>{const e=E[d];const v=(e.lht||[]).map(x=>`${x.t} — ${LHV[x.v][1].toLowerCase()}`).join(', ');return[dmy(d),e.lh==='pos'?'положительный':'отрицательный',v||'—']});
+ if(lh.length)X.push({h:'ЛГ-тесты (2 последних цикла)',table:{head:['Дата','Результат','Полоски'],rows:lh}});
+ const tp=ds.filter(d=>E[d].temp);
+ if(tp.length)X.push({h:'Базальная температура (2 последних цикла)',text:tp.map(d=>`${dmy(d).slice(0,5)} — ${String(E[d].temp).replace('.',',')}`).join('; ')});
+ const mu=ds.filter(d=>E[d].mucus);
+ if(mu.length)X.push({h:'Цервикальная слизь (2 последних цикла)',text:mu.map(d=>`${dmy(d).slice(0,5)} — ${(OPT.mucus.find(x=>x[0]===E[d].mucus)||[,''])[1].toLowerCase()}`).join('; ')});
+ // статистика
+ const L_=M.lens;X.push({h:'Статистика цикла',rows:[['Завершённых циклов',String(M.cyc.filter(x=>x.len).length)],['Средняя длина',L_.length?`${nf(Math.round(M.avgLen*10)/10)} дн.`:'—'],
+  ['Разброс',L_.length>=3?`±${nf(Math.round(M.lenSd*10)/10)} дн.`:'—'],['Самый короткий / длинный',L_.length?`${Math.min(...L_)} / ${Math.max(...L_)} дн.`:'—'],
+  ['Месячные в среднем',`~${M.avgPer} дн.`],['Лютеиновая фаза в расчёте',`${M.lut} дн.`],['Овуляция по календарю',`~${Math.round(M.avgLen)-M.lut}-й день`]]});
+ // история циклов
+ const hc=M.cyc.slice(-10).reverse();
+ X.push({h:'Циклы',table:{head:['Начало','Длина','Мес.','Предп. овуляция','Источник','Близость','Покрытие'],rows:hc.map(x=>{const A=attempt(x);return[dmy(x.start),x.len?x.len+' дн.':'идёт',x.per+' дн.',`${x.dist.confirmed?'':'≈ '}${cday(x,x.dist.est)}-й д. (${dmy(x.dist.est).slice(0,5)}), возм. ${dmy(x.dist.range.from).slice(0,5)}–${dmy(x.dist.range.to).slice(0,5)}`,x.dist.src,A.sx.length?A.sx.map(d=>dmy(d).slice(0,5)).join(', '):'—',A.sx.length?A.st[0]:A.open?'идёт':'нет отметок']})}});
+ // анализы — вся история значений
+ const lr=allLab().map(x=>{const v=labVals(x[0]);if(!v.length)return null;const l=v[v.length-1],st=stat(x[0],l.v),tr=trend(x[0],v);const rng=x[3]!=null&&x[4]!=null?nf(x[3])+'–'+nf(x[4]):x[3]!=null?'от '+nf(x[3]):x[4]!=null?'до '+nf(x[4]):'—';
+  return[x[1]+(x[5]==='him'?' (муж)':''),v.map(p=>`${nf(p.v)} (${dmy(p.d)})`).join('; ')+' '+x[2],rng,st[0]+(tr?', '+tr[0]:'')]}).filter(Boolean);
+ if(lr.length)X.push({h:'Анализы',table:{head:['Показатель','Значения','Норма','Оценка'],rows:lr}});
+ const F=S.seed&&S.seed.factors||FACTORS;if(F.rows&&F.rows.length)X.push({h:'Медицинские факторы',rows:F.rows.map(r=>[r[0],r[1]]),text:'Приложение не применяет к расчётам поправок по анализам.'});
+ const sn=sconcNote();if(sn&&sn.why)X.push({h:'Партнёр',text:sn.why});
+ const ex=examsAll();if(ex.length)X.push({h:'Обследования',rows:[].concat(...ex.map(([w,l])=>l.map(([k,n,d,tx])=>[`${w}: ${n} (${d})`,tx])))});
+ // симптомы и витамины за 3 цикла
+ const f3=M.cyc.length>2?M.cyc[M.cyc.length-3].start:(M.cyc[0]?.start||'');const cnt={},vit={};
+ Object.keys(E).filter(d=>d>=f3).forEach(d=>{(E[d].sym||[]).forEach(s=>cnt[s]=(cnt[s]||0)+1);(E[d].vit||[]).forEach(s=>vit[s]=(vit[s]||0)+1)});
+ const sy=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${OPT.sym.find(x=>x[0]===k)?.[1]||k} — ${v} дн.`);
+ const vi=Object.entries(vit).map(([k,v])=>`${OPT.vit.find(x=>x[0]===k)?.[1]||k} — ${v} дн.`);
+ if(sy.length||vi.length)X.push({h:'Самочувствие (3 последних цикла)',rows:[...(sy.length?[['Симптомы',sy.join(', ')]]:[]),...(vi.length?[['Витамины',vi.join(', ')]]:[])],text:'Симптомы в расчётах не используются.'});
+ X.push({h:'Как приложение считает',text:'Овуляция оценивается по лучшему доступному признаку: разрыв фолликула на УЗИ (подтверждение) > положительный ЛГ-тест > подъём базальной температуры > пик цервикальной слизи > размер фолликула (ориентир 18–24 мм при скорости роста ~1,5 мм/сут) > календарь (лютеиновая фаза до следующих месячных). Основное фертильное окно — 5 дней до предполагаемой овуляции и день после; лучшие дни — 2 дня до неё и её день (Wilcox и соавт., 1995). Покрытие окна оценивает своевременность половых актов для всех возможных дат овуляции, а не вероятность беременности. Расчёты — ориентир, не диагноз.'});
+ return X}
+function cycOf(d){let r=null;for(const c of M.cyc)if(c.start<=d)r=c;return r}
+function docHTML(){const td='padding:5px 8px;border-bottom:1px solid #eee;vertical-align:top';
+ return`<h1 style="font-size:26px;margin:0 0 4px">Сводка для врача</h1><div style="color:#666;margin-bottom:12px">${dmy(today())} · приложение «Мой цикл»</div>`+
+ docData().map(s=>`<h2 style="font-size:17px;margin:20px 0 6px">${s.h}</h2>`+
+  (s.rows?`<table style="width:100%;border-collapse:collapse">${s.rows.map(([a,b])=>`<tr><td style="${td};color:#555;width:38%">${a}</td><td style="${td}">${b}</td></tr>`).join('')}</table>`:'')+
+  (s.table?`<table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="color:#666">${s.table.head.map(h=>`<td style="padding:5px 8px;border-bottom:1px solid #ccc">${h}</td>`).join('')}</tr>${s.table.rows.map(r=>`<tr>${r.map(v=>`<td style="${td}">${v}</td>`).join('')}</tr>`).join('')}</table>`:'')+
+  (s.text?`<p style="margin:6px 0 0;color:#444;font-size:13px">${s.text}</p>`:'')).join('')}
+function docSummary(){const L=['Сводка для врача — '+dmy(today())];
+ docData().forEach(s=>{L.push('',s.h.toUpperCase());(s.rows||[]).forEach(([a,b])=>L.push(`${a}: ${b}`));if(s.table)s.table.rows.forEach(r=>L.push('- '+r.map((v,i)=>i?`${s.table.head[i].toLowerCase()} ${v}`:v).join('; ')));if(s.text)L.push(s.text)});
+ return L.join('\n')}
 /* ---------- код-пароль: запрашивается при открытии и после 5 минут в фоне ---------- */
 const PIN_LEN=4;
 async function pinHash(p){const b=new TextEncoder().encode('moy-cikl:'+p);
