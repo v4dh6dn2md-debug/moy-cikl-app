@@ -335,9 +335,11 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
 .pb{overflow:auto;padding:4px 16px calc(40px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch;flex:1}
 .panel.short .pb{flex:none}
 .daynav{display:flex;align-items:center;gap:4px;justify-content:center}
-.daynav button{width:36px;height:36px;border-radius:50%;background:var(--solid);color:var(--ink)!important;padding:0;font-size:20px}
+.daynav button,.nav .xbtn{flex:none;width:38px;height:38px;min-height:38px!important;border-radius:50%;background:var(--solid);color:var(--ink)!important;padding:0!important;display:grid;place-items:center}
+.nav .xbtn{background:var(--card2)}
 .daynav button:disabled{opacity:.3}
-.daynav .lbl{text-align:center;flex:1}
+.daynav .lbl{text-align:center;flex:1;min-width:0}
+.daynav .lbl b,.daynav .lbl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .daynav .lbl b{display:block;font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--solid);padding:8px 14px;font-size:15px}
@@ -360,7 +362,7 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
 </style>
 <div class="sheet" id="logSheet" hidden><div class="panel" role="dialog" aria-label="Отметки за день">
   <div class="grab"></div>
-  <div class="nav" style="display:flex;gap:6px"><div class="daynav" style="flex:1;justify-content:flex-start"><button id="prevD" aria-label="Предыдущий день">‹</button><div class="lbl"><b id="dLabel"></b><span class="small" id="dSub"></span></div><button id="nextD" aria-label="Следующий день">›</button></div><button class="r" data-close>Готово</button></div>
+  <div class="nav" style="display:flex;gap:8px"><button class="xbtn" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="daynav" style="flex:1;min-width:0"><button id="prevD" aria-label="Предыдущий день"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="lbl"><b id="dLabel"></b><span class="small" id="dSub"></span></div><button id="nextD" aria-label="Следующий день"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><button class="r" data-close>Готово</button></div>
   <div class="pb" id="logBody">
   <div class="card" id="dayChance"></div>
   <div class="card" id="s-flow"><h3>Месячные</h3><div class="chips" id="c-flow"></div></div>
@@ -393,7 +395,7 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
 
 <div class="sheet" id="startSheet" hidden><div class="panel short" role="dialog" aria-label="Начало цикла">
   <div class="grab"></div>
-  <div class="nav"><button class="l" data-close>Отмена</button><b>Начало цикла</b><button class="r" id="stOk">Готово</button></div>
+  <div class="nav"><button class="l xbtn" data-close aria-label="Отмена"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Начало цикла</b><button class="r" id="stOk">Готово</button></div>
   <div class="pb">
     <p class="mute" style="margin:4px 4px 10px">Когда начались месячные?</p>
     <div class="card opts" id="stOpts" style="padding-block:0"></div>
@@ -404,12 +406,12 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
 
 <div class="sheet" id="perSheet" hidden><div class="panel" role="dialog" aria-label="Даты месячных">
   <div class="grab"></div>
-  <div class="nav"><button class="l" data-close>Отмена</button><b>Месячные</b><button class="r" id="perSave">Сохранить</button></div>
+  <div class="nav"><button class="l xbtn" data-close aria-label="Отмена"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Месячные</b><button class="r" id="perSave">Сохранить</button></div>
   <div class="pb" id="perBody"></div>
 </div></div>
 <div class="sheet" id="labSheet" hidden><div class="panel" role="dialog" aria-label="Анализ">
   <div class="grab"></div>
-  <div class="nav"><button class="l" data-close>Закрыть</button><b id="labTitle"></b><span></span></div>
+  <div class="nav"><button class="l xbtn" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="labTitle"></b><span></span></div>
   <div class="pb">
     <div class="card" id="labHead"></div>
     <div class="card" style="padding:12px 8px"><svg id="labChart" style="width:100%;height:180px;display:block" aria-label="График значений"></svg></div>
@@ -429,7 +431,7 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
 </div></div>
 <div class="sheet" id="addLabSheet" hidden><div class="panel" role="dialog" aria-label="Добавить анализ">
   <div class="grab"></div>
-  <div class="nav"><button class="l" data-close>Закрыть</button><b id="addLabTitle">Добавить анализ</b><span></span></div>
+  <div class="nav"><button class="l xbtn" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="addLabTitle">Добавить анализ</b><span></span></div>
   <div class="pb">
     <input type="text" id="addLabQ" placeholder="Поиск: ферритин, ТТГ, АМГ…" autocomplete="off" aria-label="Поиск анализа" style="width:100%;margin-bottom:12px">
     <div class="card"><div class="plist" id="addLabList"></div></div>
@@ -441,7 +443,7 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
 </div></div>
 <div class="sheet" id="examSheet" hidden><div class="panel" role="dialog" aria-label="Добавить обследование">
   <div class="grab"></div>
-  <div class="nav"><button class="l" data-close>Закрыть</button><b>Обследование</b><span></span></div>
+  <div class="nav"><button class="l xbtn" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Обследование</b><span></span></div>
   <div class="pb">
     <div class="card"><h3>Чьё</h3><div class="chips" id="exWho"><button class="chip" data-k="Вы" aria-pressed="true">Моё</button><button class="chip" data-k="Муж" aria-pressed="false">Мужа</button></div></div>
     <div class="card"><h3>Что и когда</h3>
