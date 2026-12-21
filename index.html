@@ -68,8 +68,12 @@ h2:has(+ :empty){display:none}
 <style>
 .top{position:relative;z-index:1;background:transparent;padding:calc(8px + env(safe-area-inset-top)) 0 6px}
 .top .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
-.top h1{font-size:clamp(26px,8.3vw,34px);white-space:nowrap;font-weight:300;letter-spacing:-.04em}
-.sync{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:5px;padding-bottom:6px}
+.top h1{font-size:clamp(25px,7.4vw,34px);white-space:nowrap;min-width:0;font-weight:300;letter-spacing:-.04em}
+.sync{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:5px}
+.topR{display:flex;align-items:center;gap:10px;padding-bottom:4px}
+@media (max-width:430px){.top .sync>span{display:none}}
+.gear{width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--card);color:var(--ink);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 .5px var(--line)}
+.gear[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .sync i{width:7px;height:7px;border-radius:50%;background:var(--mute)}
 .sync.ok i{background:#34c759}.sync.err i{background:#ff9500}
 nav.tabs{position:fixed;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;max-width:520px;margin:0 auto;background:light-dark(rgba(255,255,255,.6),rgba(36,28,48,.6));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--glass);box-shadow:0 10px 30px rgba(60,30,90,.15);border-radius:999px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px;gap:4px}
@@ -95,7 +99,7 @@ section.view{display:none}section.view.on{display:block}
 .toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-20px);z-index:40;background:var(--ink);color:light-dark(#fff,#010101);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 6px 30px rgba(0,0,0,.18);padding:12px 18px;border-radius:16px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
-<header class="top"><div class="wrap"><h1 id="title">Сегодня</h1><span class="sync" id="sync"><i></i><span>загрузка</span></span></div></header>
+<header class="top"><div class="wrap"><h1 id="title">Сегодня</h1><div class="topR"><span class="sync" id="sync"><i></i><span>загрузка</span></span><button class="gear" id="gearBtn" type="button" aria-label="Настройки"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div></header>
 <nav class="tabs" role="tablist">
   <button role="tab" data-v="today" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>Сегодня</button>
   <button role="tab" data-v="cal" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Календарь</button>
@@ -283,9 +287,12 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
   <div class="card"><div id="exams"></div><button class="btn" id="exAddBtn" style="width:100%;margin-top:10px">+ Добавить обследование</button></div>
   <h2>Для врача</h2>
   <div class="card"><p class="mute" style="margin-top:0">Циклы, анализы с динамикой и обследования — одним файлом.</p><button class="btn pri" id="pdfBtn" style="width:100%">Скачать PDF для врача</button><button class="btn" id="copyDoc" style="width:100%;margin-top:8px">Скопировать сводку текстом</button></div>
+  <p class="small" style="margin:0 4px">Расчёты — ориентир по средним данным. Приложение не ставит диагнозы и не заменяет врача.</p>
+</section>
+<section class="view" id="v-set">
   <div id="notifWrap" hidden><h2>Уведомления</h2>
   <div class="card" id="notifCard"></div></div>
-  <h2>Настройки</h2>
+  <h2>Цикл и оформление</h2>
   <div class="card">
     <div style="padding:4px 0 12px;border-bottom:.5px solid var(--line)"><div style="margin-bottom:8px">Оформление</div><div class="chips" id="themeCh"><button class="chip" data-k="auto">Как в iPhone</button><button class="chip" data-k="light">Светлое</button><button class="chip" data-k="dark">Тёмное</button></div></div>
     <label class="sw" style="border-bottom:.5px solid var(--line)"><span>Режим беременности</span><input type="checkbox" id="pregSw"><i></i></label>
@@ -309,7 +316,6 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
     <div class="row"><button class="btn" id="copyAll">Скопировать все данные</button><button class="btn" id="showImp">Восстановить из копии</button></div>
     <div id="impBox" hidden style="margin-top:10px"><textarea class="code" id="impText" rows="5" placeholder="Вставьте сюда скопированные данные"></textarea><button class="btn pri" id="doImp" style="margin-top:8px;width:100%">Восстановить</button></div>
   </div>
-  <p class="small" style="margin:0 4px">Расчёты — ориентир по средним данным. Приложение не ставит диагнозы и не заменяет врача.</p>
 </section>
 </main>
 
@@ -468,7 +474,7 @@ const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTi
 
 /* ---------- state ---------- */
 let E={};
-let S={len:28,per:5,lut:14,age:27,tryStart:'',check:{}};
+let S={len:28,per:5,lut:14,age:'',tryStart:'',check:{}};
 let sel=today(),tab='today',mOff=0;
 let db=null,base=null;
 
@@ -666,7 +672,7 @@ function curRun(){const t=today();return periods().find(p=>p.start<=t&&p.end>=t)
 
 /* ---------- sheets ---------- */
 function openSheet(id){$(id).hidden=false;document.body.style.overflow='hidden';$('fab').hidden=true}
-function closeSheet(id){$(id).hidden=true;if(!document.querySelector('.sheet:not([hidden])')){document.body.style.overflow='';$('fab').hidden=tab==='plan'}render()}
+function closeSheet(id){$(id).hidden=true;if(!document.querySelector('.sheet:not([hidden])')){document.body.style.overflow='';$('fab').hidden=tab==='plan'||tab==='set'}render()}
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))closeSheet(s.id)}));
 function openLog(d,sec){sel=d&&d<=today()?d:today();renderToday();openSheet('logSheet');const b=$('logBody');b.scrollTop=sec?Math.max(0,$(sec).offsetTop-12):0;if(sec==='s-temp')setTimeout(()=>$('temp').focus(),300)}
 
@@ -1326,7 +1332,7 @@ function renderPlan(){renderExams();
   <p class="mute">Засчитанный цикл — тот, где была близость без защиты в пиковые дни перед овуляцией. Если близость была рядом, но мимо пика, цикл засчитывается частично. Если в окно её не было, он не считается.</p>
   <div class="plist">${[['засчитаны полностью',Q.full],['частично',Q.done.filter(x=>x.eff>=.3&&x.eff<.7).length],['не в зачёт',Q.done.filter(x=>x.eff<.3).length]].map(([a,b])=>`<div class="r"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
   <div class="hint">${mo>=lim?`Прошло ${mo} мес. — по общим рекомендациям пора обследоваться у врача вместе с партнёром.`:`Обычно к врачу советуют идти, если беременность не наступила за ${lim} мес.${+S.age>=35?' (после 35 срок короче)':''}.`} Врачи считают календарные месяцы при регулярной близости. Если засчитанных циклов мало, это стоит упомянуть на приёме, но откладывать визит из-за этого не нужно — особенно при нерегулярном цикле или если не получается попасть в окно.${+S.age?'':' Укажите возраст в настройках.'}</div>`}
- else $('tryCard').innerHTML='<p class="mute">Укажите в настройках дату, когда начали пытаться, — здесь появится счётчик.</p>';
+ else $('tryCard').innerHTML='<p class="mute">Укажите в <a href="#" data-goset style="color:var(--fert)">настройках</a> дату, когда начали пытаться, — здесь появится счётчик.</p>';
 
  for(const[id,k]of[['sLen','len'],['sPer','per'],['sLut','lut'],['sAge','age'],['sTry','tryStart']])if(document.activeElement!==$(id))$(id).value=S[k]??'';
  if(document.activeElement!==$('sGrow'))$('sGrow').value=S.grow?String(S.grow).replace('.',','):'';
@@ -1487,9 +1493,12 @@ function applyTheme(){const t=S.theme||'auto';if(t==='auto')delete document.docu
 $('themeCh').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;S.theme=c.dataset.k;saveSet();applyTheme()};
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);
 applyTheme();
-const TITLES={today:'Сегодня',cal:'Календарь',stats:'Аналитика',plan:'Планирование'};
-function go(v){tab=v;if(v==='today')requestAnimationFrame(phScroll);$('title').textContent=TITLES[v];document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$('fab').hidden=v==='plan';window.scrollTo({top:0});if(v==='stats')drawBBT()}
+
+document.addEventListener('click',e=>{const a=e.target.closest('[data-goset]');if(a){e.preventDefault();go('set')}});
+const TITLES={today:'Сегодня',cal:'Календарь',stats:'Аналитика',plan:'Планирование',set:'Настройки'};let prevTab='today';
+function go(v){if(v!=='set')prevTab=v;tab=v;$('gearBtn').setAttribute('aria-pressed',v==='set');if(v==='today')requestAnimationFrame(phScroll);$('title').textContent=TITLES[v];document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$('fab').hidden=v==='plan'||v==='set';window.scrollTo({top:0});if(v==='stats')drawBBT()}
 document.querySelector('nav.tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+$('gearBtn').onclick=()=>go(tab==='set'?prevTab:'set');
 const start=d=>{if(d?.tab&&TITLES[d.tab])tab=d.tab;connect();go(tab)};
 window.claude?.hot?.snapshot?.(()=>({tab}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
