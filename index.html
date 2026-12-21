@@ -130,7 +130,7 @@ section.view{display:none}section.view.on{display:block}
 .tagline{font:italic 500 21px/1.2 "Cormorant Garamond",Georgia,serif;text-align:center;margin:2px 0 14px;max-width:320px;color:var(--ink);opacity:.85}
 .status{width:100%;padding:20px}
 .status .d{font-size:13px;color:var(--mute)}
-.status .row1{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:4px}
+.status .row1{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:4px}#hBig{white-space:nowrap}.row1 .ch{max-width:100%}
 .status .t{font-size:15px;font-weight:500;color:var(--mute)}
 .status .n{font-size:44px;font-weight:300;line-height:1;letter-spacing:-.04em}
 .status .s{font-size:14px;color:var(--mute);margin-top:6px}
@@ -699,7 +699,7 @@ function dayInfo(d){
  return{tier:'low'}
 }
 // качественная оценка дня вместо процентов
-const TIER={best:['лучшие дни','наиболее благоприятные дни для зачатия','#ff6f91'],win:['основное фертильное окно','дни вокруг предполагаемой даты овуляции','#b39dff'],ext:['возможная фертильность при смещении овуляции','зачатие возможно, если овуляция окажется раньше или позже предполагаемой даты','#d9ccff','возможная фертильность'],low:['вне окна по прогнозу','зачатие маловероятно, если овуляция не сместится сильнее ожидаемого','#cdbce7']};
+const TIER={best:['лучшие дни','наиболее благоприятные дни для зачатия','#ff6f91'],win:['основное фертильное окно','дни вокруг предполагаемой даты овуляции','#b39dff'],ext:['возможная фертильность при смещении овуляции','зачатие возможно, если овуляция окажется раньше или позже предполагаемой даты','#d9ccff','расширенный диапазон'],low:['вне окна по прогнозу','зачатие маловероятно, если овуляция не сместится сильнее ожидаемого','#cdbce7']};
 const level=t=>TIER[t||'low'];
 
 /* ---------- render ---------- */
@@ -782,7 +782,7 @@ function renderHero(){
  ORB.L=L;ORB.cd=cd;ORB.days=Array.from({length:L},(_,i)=>dayType(add(c.start,i)));ORB.ovDay=diff(c.start,c.dist.est)+1;
  $('orbN').textContent=cd;$('orbL').textContent='день цикла';
  const inf=dayInfo(t),lv=level(inf.tier),ov=c.dist.est,R=c.dist.range,late=diff(M.nextStart,t),toP=diff(t,M.nextPred),est=c.dist.confirmed?'':'вероятно ';
- $('hDate').textContent=`${D.getDate()} ${MONG[D.getMonth()]} · ${phase(t)||'цикл'}`;
+ $('hDate').textContent=`${D.getDate()} ${MONG[D.getMonth()]} · ${inf.ext&&!inf.ov?'расширенный диапазон':phase(t)||'цикл'}`;
  let T,B,Sb='',act='start',bl='Начало цикла';
  if(isFlow(t)){const run=curRun();const fut=run?diff(t,run.end):0;T='Месячные';B=`${cd}-й день`;Sb=fut>0?`По прогнозу ещё ${days(fut)}.`:'По прогнозу последний день.';act=fut>0?'end':'more';bl=fut>0?'Закончились':'Ещё идут'}
  else if(late>=1){T='Задержка';B=days(late);Sb='Тест на беременность уже покажет результат.'}
@@ -798,7 +798,7 @@ function renderHero(){
  const run=periods().find(p=>p.start===c.start);const pEnd=run?run.end:add(c.start,Math.round(M.avgPer)-1);const nxt=add(M.nextPred,-1);
  const Wc=c.dist.main;
  const PH=[['period','Месячные',c.start,pEnd,'Слой эндометрия обновляется'],['foll','Фолликулярная',add(pEnd,1),add(Wc.from,-1),'Растёт фолликул, поднимается эстроген'],['ov','Фертильное окно',Wc.from,Wc.to,`Лучшие дни ${fmtR(c.dist.best.from,c.dist.best.to)}`],['lut','Лютеиновая',add(Wc.to,1),nxt,'Прогестерон готовит эндометрий']];
- const cur=ph==='period'?'period':ph==='foll'?'foll':ph==='fert'||ph==='ov'?'ov':'lut';
+ const cur=ph==='period'?'period':t<Wc.from?'foll':t<=Wc.to?'ov':'lut';
  $('phases').innerHTML=PH.filter(x=>x[3]>=x[2]).map(([k,n,a,b,tx])=>`<div class="ph${k===cur?' now':''}" style="--c1:${PAL[k].a};--c2:${PAL[k].b}">${k===cur?'<em>сейчас</em>':''}<div class="mo"></div><b>${n}</b><div class="dt">${fmtR(a,b)}</div><p>${tx}</p></div>`).join('');
  requestAnimationFrame(phScroll);
  const inN=n=>n<=0?'сегодня':'через '+days(n);
