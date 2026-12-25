@@ -650,13 +650,13 @@ function fmtDays(ds){if(!ds.length)return'';const g=[];for(const d of ds){const 
 function fmtSpans(ds){const r=[];for(const d of ds){const l=r[r.length-1];if(l&&diff(l[1],d)===1)l[1]=d;else r.push([d,d])}return r.map(([a,b])=>fmtR(a,b)).join(', ')}
 // ДПО — от самой поздней и самой ранней возможной овуляции
 function dpoOf(c,t){const R=c.dist.range,n=diff(c.dist.est,t);if(n<=0)return null;if(c.dist.confirmed)return String(n);
- if(t<=R.to)return'≈ '+n; // овуляция могла быть и позже — тогда ДПО меньше
- const a=diff(R.to,t),b=diff(R.from,t);return a===b?String(a):a+'–'+b}
+ return'≈ '+n} // от предполагаемой даты; разброс — в dpoSpan
+function dpoSpan(c,t){const R=c.dist.range;return[Math.max(0,diff(R.to,t)),diff(R.from,t)]}
 // подробная подпись ДПО для первого экрана
 function dpoText(c,t){const d=dpoOf(c,t);if(!d)return'';const R=c.dist.range,n=diff(c.dist.est,t);
  if(c.dist.confirmed)return`${n}-й день после овуляции (${n} ДПО).`;
  if(t<=R.to)return`≈ ${n} ДПО — ${n}-й день после предполагаемой овуляции ${fmt(c.dist.est)}. Она не подтверждена: если была позже (до ${fmt(R.to)}), ДПО меньше.`;
- return`${d} ДПО — ${n}-й день после предполагаемой овуляции ${fmt(c.dist.est)}. Овуляция не подтверждена, поэтому указан диапазон.`}
+ const[lo,hi]=dpoSpan(c,t);return`≈ ${n} ДПО — ${n}-й день после предполагаемой овуляции ${fmt(c.dist.est)}. Она не подтверждена: если была в другой из возможных дней (${fmtR(R.from,R.to)}), то от ${lo} до ${hi} ДПО.`}
 // тест на беременность — от самой поздней возможной даты овуляции
 function testOf(c){const o=c.dist.range.to;return{early:add(o,10),rel:add(o,14),from:o}}
 // единая сводка цикла: её используют «Сегодня», «Календарь», «Аналитика» и «Планирование»
@@ -1347,7 +1347,7 @@ function renderStats(){
   const fol=D.fol;
   const how=[['Возможные даты овуляции',fmtR(R.from,R.to)],['Расширенный диапазон',fmtR(P.ext.from,P.ext.to)],['Источник прогноза',D.src],['Неопределённость',`${D.conf}${D.confirmed?'':`, ±${Math.max(diff(R.from,P.est),diff(P.est,R.to))} дн.`}`]]
    .concat(fol?[['Фолликул на УЗИ',`${fmtN(fol.mm)} мм, ${fmt(fol.d)}`],['Скорость роста',`≈ ${fmtN(fol.g)} мм в сутки (предположение)`]]:[])
-   .concat([['Лучшие дни покрыты',`для ${a.nBest} из ${a.n} возможных дат овуляции`]]).concat(P.dpo&&!D.confirmed?[['ДПО по возможным датам',(t>R.from?Math.max(0,diff(R.to,t))+'–'+diff(R.from,t):'—')+' ДПО']]:[]);
+   .concat([['Лучшие дни покрыты',`для ${a.nBest} из ${a.n} возможных дат овуляции`]]).concat(P.dpo&&!D.confirmed?[['ДПО по возможным датам',(()=>{const[lo,hi]=dpoSpan(c,t);return `от ${lo} до ${hi} ДПО`})()]]:[]);
   $('pCur').innerHTML=`<h3>Текущий цикл</h3><div class="plist">${rows.map(([k,v])=>`<div class="r"><span class="mute">${k}</span><b style="font-weight:600;text-align:end">${v}</b></div>`).join('')}
   <div class="r"><span class="mute">Покрытие окна</span>${lv?`<span style="background:${lv[1]};color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap">${cap(lv[0])} покрытие</span>`:'<b style="font-weight:600">пока нет отметок</b>'}</div></div>
   ${D.confirmed?'':'<p class="small" style="margin:6px 0 0">Овуляция не подтверждена — это оценка.</p>'}
@@ -1455,7 +1455,7 @@ function docData(){const t=today(),X=[];const age=ageNow();
    ...(P_.doc?[['Рекомендация врача (близость)',`${dmy(P_.doc.from)} – ${dmy(P_.doc.to)}`]]:[]),
    ['Половые акты без защиты',a.sx.length?a.sx.map(d=>`${dmy(d)} (${cday(c,d)}-й д.)`).join(', '):'не отмечены'],
    ['Покрытие фертильного окна',`${cap(COV[a.lvl][0])}${a.sx.length?`; лучшие дни покрыты для ${a.nBest} из ${a.n} возможных дат овуляции`:''}`],
-   ...(P_.dpo?[['ДПО на сегодня',P_.dpo]]:[]),['Ожидаемые месячные',dmy(M.nextPred)],['Тест на беременность',`чувствительный с ${dmy(P_.test.early)}, обычный с ${dmy(P_.test.rel)}`],
+   ...(P_.dpo?[['ДПО на сегодня',P_.dpo+(D.confirmed?'':` (по возможным датам овуляции — от ${dpoSpan(c,t)[0]} до ${dpoSpan(c,t)[1]})`)]]:[]),['Ожидаемые месячные',dmy(M.nextPred)],['Тест на беременность',`чувствительный с ${dmy(P_.test.early)}, обычный с ${dmy(P_.test.rel)}`],
    ...(pos.length?[['Положительный тест',pos.map(dmy).join(', ')]]:neg.length?[['Отрицательный тест',neg.map(dmy).join(', ')]]:[])],
    text:D.why});
  }
