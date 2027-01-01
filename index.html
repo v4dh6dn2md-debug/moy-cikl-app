@@ -1539,7 +1539,7 @@ function docSummary(){const L=['Сводка для врача — '+dmy(today()
  const h=$('title');const deco=()=>{if(h&&!h.querySelector('.ny')){const n=document.createElement('span');n.className='ny';n.textContent='❄︎';n.setAttribute('aria-hidden','true');h.appendChild(n)}};deco();
  if(h)new MutationObserver(deco).observe(h,{childList:true});
  const k='ny2-'+yr;let seen=false;try{seen=localStorage.getItem(k)}catch(e){}
- if(!seen){setTimeout(()=>{toast(`🎅 Яйцеклетка надела шапку и празднует! С Новым ${yr} годом ✨`);clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),4500)},1200);try{localStorage.setItem(k,'1')}catch(e){}}
+ if(!seen){setTimeout(()=>{toast(`С Новым ${yr} годом! ✨ Пусть он будет тёплым и спокойным`);clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),4500)},1200);try{localStorage.setItem(k,'1')}catch(e){}}
 })();
 /* ---------- код-пароль: запрашивается при открытии и после 5 минут в фоне ---------- */
 const PIN_LEN=4;
