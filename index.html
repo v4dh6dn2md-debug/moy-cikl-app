@@ -37,7 +37,7 @@ button{cursor:pointer}
 .btn{min-height:46px;border-radius:999px;border:0;background:var(--card2);color:var(--ink);padding:10px 16px;font-weight:600;font-size:calc(17px*var(--ts,1))}
 .btn.pri{background:var(--ink);color:light-dark(#fff,#010101)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-input[type=number],input[type=text],input[type=date],input[type=time],textarea,select{font-size:calc(17px*var(--ts,1));min-height:44px;border-radius:10px;border:0;background:var(--card2);padding:8px 12px}
+input[type=number],input[type=text],input[type=date],input[type=time],textarea,select{font-size:calc(17px*var(--ts,1));line-height:1.25;min-height:44px;border-radius:10px;border:0;background:var(--card2);padding:8px 12px}
 .plist .r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:.5px solid var(--line)}
 .plist .r:last-child{border:0}
 .plist .r>:first-child{min-width:0}
@@ -292,7 +292,7 @@ textarea.code{width:100%;font:calc(13px*var(--ts,1))/1.4 ui-monospace,monospace}
   <p class="small" style="margin:-4px 4px 0">Нажмите на анализ, чтобы увидеть график, внести новый результат и настроить напоминание.</p>
   <h2>Другие обследования</h2>
   <h2>Лекарства по назначению</h2>
-  <div class="card" id="medCard"><div id="medList"></div><button class="btn" id="medAddBtn" style="width:100%;margin-top:10px">+ Добавить лекарство</button><p class="small" style="margin:8px 0 0">Вносите то, что назначил врач. Приложение не подбирает и не считает дозы — только напоминает, в какие дни приём, и отмечает, что принято.</p></div>
+  <div class="card" id="medCard"><div id="medList"></div><button class="btn" id="medAddBtn" style="width:100%;margin-top:10px">+ Добавить лекарство</button><button class="btn" id="medIcs" style="width:100%;margin-top:8px" hidden>Напоминания в Календарь iPhone</button><p class="small" style="margin:8px 0 0">Вносите то, что назначил врач. Приложение не подбирает и не считает дозы — только напоминает, в какие дни приём, и отмечает, что принято.</p></div>
   <div class="card"><div id="exams"></div><button class="btn" id="exAddBtn" style="width:100%;margin-top:10px">+ Добавить обследование</button></div>
   <h2>Для врача</h2>
   <div class="card"><p class="mute" style="margin-top:0">Циклы, анализы с динамикой и обследования — одним файлом.</p><button class="btn pri" id="pdfBtn" style="width:100%">Скачать PDF для врача</button><button class="btn" id="copyDoc" style="width:100%;margin-top:8px">Скопировать сводку текстом</button></div>
@@ -337,7 +337,7 @@ textarea.code{width:100%;font:calc(13px*var(--ts,1))/1.4 ui-monospace,monospace}
 <style>
 .sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}
 .sheet[hidden]{display:none}
-.panel{background:light-dark(#f5f0fa,#15111a);width:100%;max-width:680px;height:94vh;height:94dvh;border-radius:28px 28px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.panel{background:light-dark(#f5f0fa,#15111a);width:100%;max-width:680px;height:94vh;height:94dvh;max-height:calc(100% - 6px);border-radius:28px 28px 0 0;display:flex;flex-direction:column;overflow:hidden}
 .panel.short{height:auto;max-height:94dvh}
 .grab{width:36px;height:5px;border-radius:3px;background:var(--line);margin:6px auto 0;flex:none}
 .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:4px 8px 8px;flex:none}
@@ -475,11 +475,12 @@ textarea.code{width:100%;font:calc(13px*var(--ts,1))/1.4 ui-monospace,monospace}
   <div class="nav"><button class="l xbtn" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Лекарство</b><span></span></div>
   <div class="pb">
     <div class="card"><h3>Что назначено</h3>
-      <input type="text" id="medName" placeholder="Например: Дюфастон, фолиевая кислота" autocomplete="off" aria-label="Название" style="width:100%;margin-bottom:8px">
-      <input type="text" id="medDose" placeholder="Как принимать — как написал врач" autocomplete="off" aria-label="Как принимать" style="width:100%"></div>
+      <input type="text" id="medName" name="medname" placeholder="Например: Дюфастон, фолиевая кислота" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Название" style="width:100%;margin-bottom:8px">
+      <input type="text" id="medDose" name="meddose" placeholder="Как принимать — как написал врач" autocomplete="off" aria-label="Как принимать" style="width:100%"></div>
     <div class="card"><h3>Когда</h3><div class="chips" id="medMode"><button class="chip" data-k="cd" aria-pressed="true">По дням цикла</button><button class="chip" data-k="dates" aria-pressed="false">По датам</button><button class="chip" data-k="daily" aria-pressed="false">Каждый день</button></div>
       <div id="medCd" class="usd" style="margin-top:10px"><span>с дня</span><input type="number" id="medCdFrom" min="1" max="60" inputmode="numeric" aria-label="С дня цикла"><span>по день</span><input type="number" id="medCdTo" min="1" max="60" inputmode="numeric" aria-label="По день цикла"></div>
       <div id="medDt" class="usd" style="margin-top:10px" hidden><span>с</span><input type="date" id="medFrom" aria-label="С даты"><span>по</span><input type="date" id="medTo" aria-label="По дату"></div></div>
+    <div class="card"><h3>Напоминание</h3><div class="usd"><span>в</span><input type="time" id="medT1" aria-label="Время приёма"><span>и в</span><input type="time" id="medT2" aria-label="Второе время приёма, если нужно"></div><p class="small" style="margin:8px 0 0">Второе время — если приём два раза в день. Напоминания ставятся в Календарь iPhone кнопкой в разделе «Лекарства».</p></div>
     <button class="btn pri" id="medSave" style="width:100%">Сохранить</button>
   </div>
 </div></div>
@@ -791,6 +792,12 @@ function startCycle(d,replace){
 function curRun(){const t=today();return periods().find(p=>p.start<=t&&p.end>=t)}
 
 /* ---------- sheets ---------- */
+/* клавиатура iPhone: панель держится в видимой части экрана, иначе Safari сдвигает страницу и курсор рисуется ниже поля */
+const VV=window.visualViewport;
+function fitSheets(){if(!VV)return;const kb=window.innerHeight-VV.height>80;document.querySelectorAll('.sheet').forEach(s=>{if(s.hidden||!kb){s.style.top='';s.style.height='';return}s.style.top=VV.offsetTop+'px';s.style.height=VV.height+'px';s.style.bottom='auto'})}
+if(VV){VV.addEventListener('resize',fitSheets);VV.addEventListener('scroll',fitSheets)}
+document.addEventListener('focusin',e=>{const t=e.target;if(!t.matches?.('input,textarea,select')||!t.closest('.sheet'))return;setTimeout(()=>{fitSheets();const pb=t.closest('.pb');if(pb){const r=t.getBoundingClientRect(),q=pb.getBoundingClientRect();pb.scrollTop+=r.top-q.top-q.height/3}},320)});
+document.addEventListener('focusout',()=>setTimeout(fitSheets,120));
 function openSheet(id){$(id).hidden=false;document.body.style.overflow='hidden';$('fab').hidden=true}
 function closeSheet(id){$(id).hidden=true;if(!document.querySelector('.sheet:not([hidden])')){document.body.style.overflow='';$('fab').hidden=tab==='plan'||tab==='set'}render()}
 document.querySelectorAll('.sheet').forEach(s=>s.addEventListener('click',e=>{if(e.target===s||e.target.closest('[data-close]'))closeSheet(s.id)}));
@@ -1216,7 +1223,8 @@ async function openIcsInCalendar(text){
  const url=new URL('napominaniya.ics',location.href).href;
  const c=await caches.open('moy-cikl-ics');await c.put(url,new Response(text,{headers:{'Content-Type':'text/calendar; charset=utf-8'}}));
  location.href=url;return true}
-async function saveIcs(items,name){const text=ics(items);
+async function saveIcs(items,name){return saveIcsText(ics(items),name)}
+async function saveIcsText(text,name){
  try{if(await openIcsInCalendar(text))return}catch(e){}
  try{if(!await saveFile(name,new Blob([text],{type:'text/calendar'})))throw 0;toast('Откройте файл — iPhone предложит добавить в Календарь')}catch(e){toast('Не получилось сохранить файл')}}
 $('labIcs').onclick=()=>{const d=$('labRem').value||dueDate(labK);if(!d)return toast('Сначала выберите дату напоминания');const L=labDef(labK);saveIcs([[`Пересдать: ${L[1]}`,d<today()?today():d,`Напоминание из приложения «Мой цикл». Норма: ${L[3]??''}–${L[4]??''} ${L[2]}`]],'napominanie.ics')};
@@ -1584,7 +1592,8 @@ function medStat(m){const t=today();let c=M.cur;const span=cc=>{const a=cc.start
  return{plan:ds.length,took:ds.filter(d=>medTaken(m,d)).length}}
 function toggleMed(id,d){const e=E[d]||(E[d]={});const a=e.med||[];e.med=a.includes(id)?a.filter(x=>x!==id):[...a,id];if(!e.med.length)e.med=null;saveDay(d);render()}
 function renderMeds(){const L=MEDS();
- $('medList').innerHTML=L.length?`<div class="plist">${L.map(m=>{const st=medStat(m);return`<div class="r" style="align-items:flex-start"><span><b style="font-weight:600">${esc(m.name)}</b><span class="small" style="display:block">${medSched(m)}${m.dose?' · '+esc(m.dose):''}${st.plan?` · принято ${st.took} из ${st.plan} дн.`:''}</span></span><button class="chip" data-medel="${m.id}" style="flex:none">удалить</button></div>`}).join('')}</div>`:'<p class="small" style="margin:0">Например, «Дюфастон с 16-го по 25-й день цикла» или «Фолиевая кислота каждый день».</p>';
+ $('medList').innerHTML=L.length?`<div class="plist">${L.map(m=>{const st=medStat(m);return`<div class="r" style="align-items:flex-start"><button class="lnk" data-medit="${m.id}" style="all:unset;cursor:pointer;display:block;flex:1;min-width:0" aria-label="Изменить: ${esc(m.name)}"><b style="font-weight:600">${esc(m.name)}</b><span class="small" style="display:block">${medSched(m)} · в ${medTimes(m).join(' и ')}${m.dose?' · '+esc(m.dose):''}${st.plan?` · принято ${st.took} из ${st.plan} дн.`:''}</span></button><button class="chip" data-medel="${m.id}" style="flex:none">удалить</button></div>`}).join('')}</div>`:'<p class="small" style="margin:0">Например, «Дюфастон с 16-го по 25-й день цикла» или «Фолиевая кислота каждый день».</p>';
+ $('medIcs').hidden=!L.length;
  const td=medsFor(today());
  $('medToday').innerHTML=td.length?`<div class="card"><h3>Сегодня по назначению</h3><div class="plist">${td.map(m=>{const on=medTaken(m,today());return`<div class="r"><span><b style="font-weight:600">${esc(m.name)}</b>${m.dose?`<span class="small" style="display:block">${esc(m.dose)}</span>`:''}</span><button class="chip" data-medtoday="${m.id}" aria-pressed="${on}" aria-label="${esc(m.name)}: ${on?'принято':'не принято'}">${on?'✓ Принято':'Принять'}</button></div>`}).join('')}</div></div>`:'';
 }
@@ -1593,15 +1602,31 @@ function renderMedDay(){const L=medsFor(sel);$('s-med').hidden=!L.length;const b
  box.onclick=ev=>{const b=ev.target.closest('.chip');if(b)toggleMed(b.dataset.k,sel)}}
 let medMode='cd';
 const setMedMode=k=>{medMode=k;$('medMode').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===k)));$('medCd').hidden=k!=='cd';$('medDt').hidden=k==='cd';$('medTo').parentNode.querySelectorAll('span')[1].hidden=$('medTo').hidden=k==='daily'};
-$('medAddBtn').onclick=()=>{$('medName').value='';$('medDose').value='';$('medCdFrom').value='';$('medCdTo').value='';$('medFrom').value=today();$('medTo').value='';setMedMode('cd');openSheet('medSheet')};
+let medEdit=null;
+$('medAddBtn').onclick=()=>{medEdit=null;$('medName').value='';$('medDose').value='';$('medCdFrom').value='';$('medCdTo').value='';$('medFrom').value=today();$('medTo').value='';$('medT1').value='09:00';$('medT2').value='';setMedMode('cd');openSheet('medSheet')};
+function openMedEdit(id){const m=MEDS().find(x=>x.id===id);if(!m)return;medEdit=id;$('medName').value=m.name;$('medDose').value=m.dose||'';setMedMode(m.mode);$('medCdFrom').value=m.mode==='cd'?m.from:'';$('medCdTo').value=m.mode==='cd'?m.to:'';$('medFrom').value=m.mode!=='cd'?m.from||today():today();$('medTo').value=m.mode==='dates'?m.to:'';const T=medTimes(m);$('medT1').value=T[0]||'';$('medT2').value=T[1]||'';openSheet('medSheet')}
+const medTimes=m=>m.times&&m.times.length?m.times:['09:00'];
 $('medMode').onclick=e=>{const c=e.target.closest('.chip');if(c)setMedMode(c.dataset.k)};
 $('medSave').onclick=()=>{const name=$('medName').value.trim();if(!name)return toast('Напишите название');const m={id:'m'+Date.now().toString(36),name,dose:$('medDose').value.trim(),mode:medMode};
  if(medMode==='cd'){const a=parseInt($('medCdFrom').value),b=parseInt($('medCdTo').value);if(!(a>=1&&b>=a&&b<=60))return toast('Укажите дни цикла: с какого по какой');m.from=a;m.to=b}
  else if(medMode==='dates'){const a=$('medFrom').value,b=$('medTo').value;if(!a||!b||b<a)return toast('Укажите даты начала и конца');m.from=a;m.to=b}
  else m.from=$('medFrom').value||today();
- S.meds=[...MEDS(),m];saveSet();closeSheet('medSheet');toast('Лекарство добавлено')};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-medel]');if(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='удалить?';return}S.meds=MEDS().filter(m=>m.id!==b.dataset.medel);saveSet();render();return}
+ m.times=[$('medT1').value,$('medT2').value].filter(Boolean);if(medEdit){m.id=medEdit;S.meds=MEDS().map(x=>x.id===medEdit?m:x)}else S.meds=[...MEDS(),m];saveSet();closeSheet('medSheet');toast(medEdit?'Сохранено':'Лекарство добавлено');medEdit=null};
+document.addEventListener('click',e=>{const ed=e.target.closest('[data-medit]');if(ed){openMedEdit(ed.dataset.medit);return}const b=e.target.closest('[data-medel]');if(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='удалить?';return}S.meds=MEDS().filter(m=>m.id!==b.dataset.medel);saveSet();render();return}
  const t=e.target.closest('[data-medtoday]');if(t)toggleMed(t.dataset.medtoday,today())});
+
+// напоминания о приёме — события с уведомлением в Календаре iPhone (без сервера)
+function medIcs(){const st=d=>d.replace(/-/g,''),now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',t=today(),ev=[];
+ const push=(m,tm,start,rrule,key)=>{const[h,mi]=tm.split(':');const dt=`${st(start)}T${h}${mi}00`,en=`${st(start)}T${h}${String(+mi+10).padStart(2,'0').slice(0,2)}00`;
+  ev.push(['BEGIN:VEVENT',`UID:med-${m.id}-${key}-${tm.replace(':','')}@moi-cikl`,`DTSTAMP:${now}`,`DTSTART:${dt}`,`DURATION:PT10M`,rrule,`SUMMARY:💊 ${m.name}`,`DESCRIPTION:Приём по назначению врача${m.dose?': '+m.dose.replace(/[,;\\]/g,' '):''}. Из приложения «Мой цикл».`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${m.name}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT'].filter(Boolean).join('\r\n'))};
+ let cyc=0;
+ MEDS().forEach(m=>medTimes(m).forEach(tm=>{
+  if(m.mode==='daily'){const s0=m.from&&m.from>t?m.from:t;push(m,tm,s0,`RRULE:FREQ=DAILY;UNTIL=${st(add(s0,365))}T235959`,'d')}
+  else if(m.mode==='dates'){if(m.to<t)return;const s0=m.from>t?m.from:t;push(m,tm,s0,`RRULE:FREQ=DAILY;UNTIL=${st(m.to)}T235959`,'r')}
+  else{cyc=1;const L=Math.round(M.avgLen)||28,starts=[];if(M.cur)starts.push(M.cur.start);if(M.nextStart)for(let k=0;k<3;k++)starts.push(add(M.nextStart,k*L));
+   [...new Set(starts)].forEach(cs=>{const a=add(cs,+m.from-1),b=add(cs,+m.to-1);if(b<t)return;const s0=a>t?a:t;push(m,tm,s0,`RRULE:FREQ=DAILY;COUNT=${diff(s0,b)+1}`,st(cs))})}}));
+ return{text:['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Moi cikl//RU','CALSCALE:GREGORIAN',...ev,'END:VCALENDAR'].join('\r\n'),n:ev.length,cyc}}
+$('medIcs').onclick=()=>{const r=medIcs();if(!r.n)return toast('Нет будущих приёмов для напоминаний');if(r.cyc)toast('Дни по циклу — по прогнозу. Когда начнутся месячные, добавьте напоминания ещё раз');setTimeout(()=>saveIcsText(r.text,'lekarstva.ics'),r.cyc?1600:0)};
 /* ---------- подробная сводка для врача: одни данные — и для PDF, и для текста ---------- */
 const dmy=d=>d?d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4):'—';
 const cday=(c,d)=>diff(c.start,d)+1;
