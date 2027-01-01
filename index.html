@@ -24,41 +24,41 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html{overflow-x:clip}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);min-height:100vh;color:var(--ink);font:16px/1.45 Manrope,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);min-height:100vh;color:var(--ink);font:calc(16px*var(--ts,1))/1.45 Manrope,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
-h2{font-size:24px;font-weight:300;letter-spacing:-.02em;margin:26px 4px 10px}h3{font-size:17px;font-weight:700;margin:0 0 10px}
+h2{font-size:calc(24px*var(--ts,1));font-weight:300;letter-spacing:-.02em;margin:26px 4px 10px}h3{font-size:calc(17px*var(--ts,1));font-weight:700;margin:0 0 10px}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--fert);outline-offset:2px}
 .wrap{max-width:680px;margin:0 auto;padding:0 16px}
 .card{background:var(--card);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--glass);box-shadow:inset 0 1px 0 var(--glass),0 10px 30px rgba(80,40,120,.06);border-radius:28px;padding:18px;margin-bottom:12px}
-.mute{color:var(--mute);font-size:15px}
-.small{font-size:13px;color:var(--mute)}
-.btn{min-height:46px;border-radius:999px;border:0;background:var(--card2);color:var(--ink);padding:10px 16px;font-weight:600;font-size:17px}
+.mute{color:var(--mute);font-size:calc(15px*var(--ts,1))}
+.small{font-size:calc(13px*var(--ts,1));color:var(--mute)}
+.btn{min-height:46px;border-radius:999px;border:0;background:var(--card2);color:var(--ink);padding:10px 16px;font-weight:600;font-size:calc(17px*var(--ts,1))}
 .btn.pri{background:var(--ink);color:light-dark(#fff,#010101)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-input[type=number],input[type=text],input[type=date],input[type=time],textarea,select{font-size:17px;min-height:44px;border-radius:10px;border:0;background:var(--card2);padding:8px 12px}
+input[type=number],input[type=text],input[type=date],input[type=time],textarea,select{font-size:calc(17px*var(--ts,1));min-height:44px;border-radius:10px;border:0;background:var(--card2);padding:8px 12px}
 .plist .r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0;border-bottom:.5px solid var(--line)}
 .plist .r:last-child{border:0}
 .plist .r>:first-child{min-width:0}
 [hidden]{display:none!important}
 #pinOv{position:fixed;inset:0;z-index:200;display:grid;place-items:center;color:var(--ink);background:light-dark(linear-gradient(160deg,#efe6ff,#ffe3ef 55%,#e3ebff),linear-gradient(160deg,#1d1330,#2a1426 55%,#141a2e));padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom)}
-.pinIn{width:min(320px,100%);text-align:center}.pinT{font-size:22px;font-weight:600;margin-bottom:22px}
+.pinIn{width:min(320px,100%);text-align:center}.pinT{font-size:calc(22px*var(--ts,1));font-weight:600;margin-bottom:22px}
 .pinD{display:flex;gap:16px;justify-content:center;margin-bottom:10px}.pinD i{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink)}.pinD i.on{background:var(--ink)}
 .pinD.bad{animation:pinShake .35s}@keyframes pinShake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.pinE{min-height:22px;color:#c0264f;font-size:15px;margin-bottom:14px}
+.pinE{min-height:22px;color:#c0264f;font-size:calc(15px*var(--ts,1));margin-bottom:14px}
 .pinK{display:grid;grid-template-columns:repeat(3,76px);gap:16px 24px;justify-content:center}
 .pinK button{width:76px;height:76px;border-radius:50%;border:0;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.1));font:500 28px/1 inherit;color:var(--ink);-webkit-tap-highlight-color:transparent}
-.pinK button:active{background:light-dark(#fff,rgba(255,255,255,.25))}.pinK .pinX{background:none;font-size:15px}
-.pinBio{display:block;margin:0 auto 18px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 16px inherit;padding:12px 22px}
-.pinF{margin-top:22px;border:0;background:none;color:light-dark(#5b3fb8,#c9b8ff);font:500 15px inherit}.pinF.bad{color:#c0264f}
+.pinK button:active{background:light-dark(#fff,rgba(255,255,255,.25))}.pinK .pinX{background:none;font-size:min(15px,calc(15px*var(--ts,1)))}
+.pinBio{display:block;margin:0 auto 18px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 calc(16px*var(--ts,1)) inherit;padding:12px 22px}
+.pinF{margin-top:22px;border:0;background:none;color:light-dark(#5b3fb8,#c9b8ff);font:500 calc(15px*var(--ts,1)) inherit}.pinF.bad{color:#c0264f}
 h2:has(+ :empty){display:none}
 .plist .r>:last-child:not(:first-child){flex-shrink:0}
-.hint{background:var(--fertSoft);border-radius:16px;padding:10px 12px;margin-top:10px;font-size:15px}
+.hint{background:var(--fertSoft);border-radius:16px;padding:10px 12px;margin-top:10px;font-size:calc(15px*var(--ts,1))}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .tile{background:var(--card);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--glass);border-radius:24px;padding:14px 16px}
 .tile b{display:block;font-size:28px;font-weight:300;letter-spacing:-.03em}
-.tile span{font-size:13px;color:var(--mute)}
+.tile span{font-size:calc(13px*var(--ts,1));color:var(--mute)}
 .chance{display:flex;align-items:center;gap:14px}
 .chance .big{flex:none;font-size:32px;font-weight:700;color:var(--fert);letter-spacing:-.02em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -70,7 +70,7 @@ h2:has(+ :empty){display:none}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px}
 @media (display-mode:standalone){.top{padding-top:calc(24px + env(safe-area-inset-top))}}
 .top h1{font-size:clamp(25px,7.4vw,34px);white-space:nowrap;min-width:0;font-weight:300;letter-spacing:-.04em}
-.sync{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:5px}
+.sync{font-size:calc(12px*var(--ts,1));color:var(--mute);display:flex;align-items:center;gap:5px}
 .topR{display:flex;align-items:center;gap:10px}
 @media (max-width:430px){.top .sync>span{display:none}}
 .gear{width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--card);color:var(--ink);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 .5px var(--line)}
@@ -78,7 +78,7 @@ h2:has(+ :empty){display:none}
 .sync i{width:7px;height:7px;border-radius:50%;background:var(--mute)}
 .sync.ok i{background:#34c759}.sync.err i{background:#ff9500}
 nav.tabs{position:fixed;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;max-width:520px;margin:0 auto;background:light-dark(rgba(255,255,255,.6),rgba(36,28,48,.6));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--glass);box-shadow:0 10px 30px rgba(60,30,90,.15);border-radius:999px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:6px;gap:4px}
-nav.tabs button{border:0;background:none;min-height:50px;border-radius:999px;font-size:11px;letter-spacing:-.01em;white-space:nowrap;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0}
+nav.tabs button{border:0;background:none;min-height:50px;border-radius:999px;font-size:calc(11px*var(--ts,1));letter-spacing:-.01em;white-space:nowrap;font-weight:600;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0}
 nav.tabs button[aria-selected=true]{background:var(--ink);color:light-dark(#fff,#010101)}
 nav.tabs svg{width:22px;height:22px}
 .fab{position:fixed;right:20px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:6;width:58px;height:58px;border-radius:50%;border:0;background:var(--ink);color:light-dark(#fff,#010101);box-shadow:0 8px 24px rgba(40,10,60,.35);display:grid;place-items:center}
@@ -87,17 +87,17 @@ nav.tabs svg{width:22px;height:22px}
 section.view{display:none}section.view.on{display:block}
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:0;background:none;padding:11px 0;border-bottom:.5px solid var(--line);text-align:start;color:var(--ink)}
 .lrow:last-child{border:0}
-.lrow .ln{display:flex;flex-direction:column;min-width:0}.lrow .ln b{font-weight:600;font-size:15px}
-.lrow .lv{display:flex;align-items:center;gap:8px;text-align:end;flex:none}.lrow .lt{display:block;font-size:12px;font-weight:700}
-.x{width:30px;height:30px;border-radius:50%;border:0;background:var(--card2);color:var(--mute);font-size:17px;padding:0}
-.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:.5px solid var(--line);font-size:15px}
+.lrow .ln{display:flex;flex-direction:column;min-width:0}.lrow .ln b{font-weight:600;font-size:calc(15px*var(--ts,1))}
+.lrow .lv{display:flex;align-items:center;gap:8px;text-align:end;flex:none}.lrow .lt{display:block;font-size:calc(12px*var(--ts,1));font-weight:700}
+.x{width:30px;height:30px;border-radius:50%;border:0;background:var(--card2);color:var(--mute);font-size:calc(17px*var(--ts,1));padding:0}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:.5px solid var(--line);font-size:calc(15px*var(--ts,1))}
 .sw input{position:absolute;opacity:0;width:1px;height:1px}
 .sw i{flex:none;width:51px;height:31px;border-radius:16px;background:var(--card2);position:relative;transition:background .2s}
 .sw i::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .2s}
 .sw input:checked+i{background:#34c759}.sw input:checked+i::after{transform:translateX(20px)}
 .sw input:focus-visible+i{outline:3px solid var(--fert);outline-offset:2px}
 .lhbar{display:inline-block;width:60px;height:8px;border-radius:4px;background:var(--card2);overflow:hidden}.lhbar i{display:block;height:100%;border-radius:4px}
-.toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-20px);z-index:40;background:var(--ink);color:light-dark(#fff,#010101);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 6px 30px rgba(0,0,0,.18);padding:12px 18px;border-radius:16px;font-size:15px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-20px);z-index:40;background:var(--ink);color:light-dark(#fff,#010101);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 6px 30px rgba(0,0,0,.18);padding:12px 18px;border-radius:16px;font-size:calc(15px*var(--ts,1));font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <header class="top"><div class="wrap"><h1 id="title">Сегодня</h1><div class="topR"><span class="sync" id="sync"><i></i><span>загрузка</span></span><button class="gear" id="gearBtn" type="button" aria-label="Настройки"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div></header>
@@ -105,7 +105,7 @@ section.view{display:none}section.view.on{display:block}
   <button role="tab" data-v="today" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>Сегодня</button>
   <button role="tab" data-v="cal" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Календарь</button>
   <button role="tab" data-v="stats" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20v-7M10 20V5M15 20v-9M20 20v-5"/></svg>Аналитика</button>
-  <button role="tab" data-v="plan" aria-selected="false"><span style="position:relative;display:inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.7-7.5-10.2A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.5c0 5.5-7.5 10.2-7.5 10.2z"/></svg><span id="dueCount" hidden style="position:absolute;top:-4px;right:-9px;min-width:16px;height:16px;border-radius:8px;background:#ff6f91;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px"></span></span>Планирование</button>
+  <button role="tab" data-v="plan" aria-selected="false"><span style="position:relative;display:inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20.5s-7.5-4.7-7.5-10.2A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.5c0 5.5-7.5 10.2-7.5 10.2z"/></svg><span id="dueCount" hidden style="position:absolute;top:-4px;right:-9px;min-width:16px;height:16px;border-radius:8px;background:#ff6f91;color:#fff;font-size:calc(10px*var(--ts,1));font-weight:800;display:grid;place-items:center;padding:0 4px"></span></span>Планирование</button>
 </nav>
 <button class="fab" id="fab" aria-label="Добавить отметки за день"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 
@@ -126,42 +126,42 @@ section.view{display:none}section.view.on{display:block}
 #orb{position:absolute;inset:0;width:100%;height:100%}
 .orbtxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;color:#1a1024}
 .orbtxt b{font-size:clamp(56px,17vw,84px);font-weight:200;line-height:.95;letter-spacing:-.05em}
-.orbtxt span{font-size:13px;font-weight:500;opacity:.7;margin-top:2px}
-.tagline{font:italic 500 21px/1.2 "Cormorant Garamond",Georgia,serif;text-align:center;margin:2px 0 14px;max-width:320px;color:var(--ink);opacity:.85}
+.orbtxt span{font-size:calc(13px*var(--ts,1));font-weight:500;opacity:.7;margin-top:2px}
+.tagline{font:italic 500 calc(21px*var(--ts,1))/1.2 "Cormorant Garamond",Georgia,serif;text-align:center;margin:2px 0 14px;max-width:320px;color:var(--ink);opacity:.85}
 .status{width:100%;padding:20px}
-.status .d{font-size:13px;color:var(--mute)}
+.status .d{font-size:calc(13px*var(--ts,1));color:var(--mute)}
 .status .row1{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:4px}#hBig{white-space:nowrap}.row1 .ch{max-width:100%}
-.status .t{font-size:15px;font-weight:500;color:var(--mute)}
+.status .t{font-size:calc(15px*var(--ts,1));font-weight:500;color:var(--mute)}
 .status .n{font-size:44px;font-weight:300;line-height:1;letter-spacing:-.04em}
-.status .s{font-size:14px;color:var(--mute);margin-top:6px}
-.ch{border:1px solid var(--glass);background:var(--solid);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.status .s{font-size:calc(14px*var(--ts,1));color:var(--mute);margin-top:6px}
+.ch{border:1px solid var(--glass);background:var(--solid);border-radius:999px;padding:8px 14px;font-size:calc(13px*var(--ts,1));font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:6px}
 .ch i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 .acts{display:flex;gap:8px;margin-top:16px}
-.pill{flex:1;min-height:50px;border-radius:999px;border:0;background:var(--ink);color:light-dark(#fff,#140d1c);font-weight:700;font-size:16px;padding:0 18px}
+.pill{flex:1;min-height:50px;border-radius:999px;border:0;background:var(--ink);color:light-dark(#fff,#140d1c);font-weight:700;font-size:calc(16px*var(--ts,1));padding:0 18px}
 .pill.alt{background:var(--solid);color:var(--ink);border:1px solid var(--line)}
 .phases{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 12px;padding:6px 16px 10px;scroll-padding-inline:16px;scrollbar-width:none}
 .phases::-webkit-scrollbar{display:none}
 .ph{flex:0 0 72%;max-width:280px;scroll-snap-align:start;padding:16px;border-radius:26px;background:var(--card);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--glass);position:relative}
 .ph.now{box-shadow:0 0 0 2px var(--ink)}
 .ph .mo{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0,var(--c1) 38%,var(--c2) 100%);box-shadow:0 6px 18px color-mix(in srgb,var(--c2) 45%,transparent)}
-.ph b{display:block;font-size:17px;margin-top:12px}
-.ph .dt{font-size:13px;color:var(--mute)}
-.ph p{font:italic 500 17px/1.25 "Cormorant Garamond",Georgia,serif;margin:8px 0 0}
-.ph em{position:absolute;top:16px;right:16px;font-style:normal;font-size:12px;font-weight:700;background:var(--ink);color:light-dark(#fff,#140d1c);border-radius:999px;padding:3px 9px}
+.ph b{display:block;font-size:calc(17px*var(--ts,1));margin-top:12px}
+.ph .dt{font-size:calc(13px*var(--ts,1));color:var(--mute)}
+.ph p{font:italic 500 calc(17px*var(--ts,1))/1.25 "Cormorant Garamond",Georgia,serif;margin:8px 0 0}
+.ph em{position:absolute;top:16px;right:16px;font-style:normal;font-size:calc(12px*var(--ts,1));font-weight:700;background:var(--ink);color:light-dark(#fff,#140d1c);border-radius:999px;padding:3px 9px}
 .nextc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .nextc div{background:var(--card);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--glass);border-radius:24px;padding:14px 8px;text-align:center}
-.nextc b{display:block;font-size:15px;line-height:1.25;text-wrap:balance}
-.nextc span{display:block;font-size:12px;line-height:1.3;color:var(--mute);margin-top:2px}
-.nextc em{display:inline-block;font-style:normal;font-size:11px;font-weight:700;margin-top:8px;padding:3px 8px;border-radius:999px;background:var(--card2)}
+.nextc b{display:block;font-size:calc(15px*var(--ts,1));line-height:1.25;text-wrap:balance}
+.nextc span{display:block;font-size:calc(12px*var(--ts,1));line-height:1.3;color:var(--mute);margin-top:2px}
+.nextc em{display:inline-block;font-style:normal;font-size:calc(11px*var(--ts,1));font-weight:700;margin-top:8px;padding:3px 8px;border-radius:999px;background:var(--card2)}
 .nextc em.now{background:var(--ink);color:light-dark(#fff,#140d1c)}
 .nextc i{display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 8px;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 70%)}
 .quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:2px 0 14px}
-.quick button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--ink);padding:0}
+.quick button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:calc(12px*var(--ts,1));color:var(--ink);padding:0}
 .quick span.ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--solid);border:1px solid var(--line);color:var(--c)}
 .quick button[aria-pressed=true] span.ic{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 55%,#fff),var(--c));color:#fff;border-color:transparent;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 40%,transparent)}
 .quick svg{width:25px;height:25px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:14px;background:var(--card2);border-radius:999px;padding:5px 11px}
+.tag{font-size:calc(14px*var(--ts,1));background:var(--card2);border-radius:999px;padding:5px 11px}
 </style>
 <div class="aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
 <section class="view on" id="v-today">
@@ -188,6 +188,7 @@ section.view{display:none}section.view.on{display:block}
     <div class="quick" id="quick"></div>
     <div class="tags" id="todayTags"></div>
   </div>
+  <div id="medToday"></div>
   <div id="hintCard"></div>
   <div id="pregWeek"></div>
   <div id="dueHome"></div>
@@ -197,21 +198,21 @@ section.view{display:none}section.view.on{display:block}
 
 <style>
 .calhead{display:flex;align-items:center;gap:6px;margin:4px 0 8px}
-.calhead b{font-size:21px;font-weight:300;letter-spacing:-.02em;flex:1}
-.calhead .nb{width:36px;height:36px;border-radius:50%;border:1px solid var(--glass);background:var(--card);color:var(--ink);font-size:22px;display:grid;place-items:center;padding:0}
-.calhead .tb{border:0;background:var(--card);border-radius:999px;padding:8px 14px!important;color:var(--ink);font-weight:600;font-size:16px;padding:8px}
+.calhead b{font-size:calc(21px*var(--ts,1));font-weight:300;letter-spacing:-.02em;flex:1}
+.calhead .nb{width:36px;height:36px;border-radius:50%;border:1px solid var(--glass);background:var(--card);color:var(--ink);font-size:calc(22px*var(--ts,1));display:grid;place-items:center;padding:0}
+.calhead .tb{border:0;background:var(--card);border-radius:999px;padding:8px 14px!important;color:var(--ink);font-weight:600;font-size:calc(16px*var(--ts,1));padding:8px}
 .calbox{background:var(--card);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--glass);border-radius:22px;padding:8px 4px 8px}
 .wdrow,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.wdrow div{font-size:11px;color:var(--mute);text-align:center;padding:2px 0 4px}
+.wdrow div{font-size:calc(11px*var(--ts,1));color:var(--mute);text-align:center;padding:2px 0 4px}
 .grid{row-gap:2px}
-.cell{position:relative;height:40px;border:0;background:none;padding:0;color:var(--ink);font-size:17px}
+.cell{position:relative;height:40px;border:0;background:none;padding:0;color:var(--ink);font-size:calc(17px*var(--ts,1))}
 .cell .bar{position:absolute;top:5px;bottom:5px;left:2px;right:2px;border-radius:15px}
 .cell .bar.jl{left:0;border-top-left-radius:0;border-bottom-left-radius:0}
 .cell .bar.jr{right:0;border-top-right-radius:0;border-bottom-right-radius:0}
 .cell .bar.per{background:linear-gradient(90deg,#ff6f91,#ff9a8b)}.cell .bar.pp{background:var(--roseSoft)}.cell .bar.fer{background:linear-gradient(90deg,#b39dff,#d99cf0)}.cell .bar.fer.best{background:linear-gradient(90deg,#7f5ce0,#b26fd9)}.cell .bar.fer.ext{background:rgba(179,157,255,.26)}
 .tierDot{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 6px color-mix(in srgb,currentColor 0%,transparent)}
 .cell.w{color:#fff}
-.cell .num{position:relative;z-index:1;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:15px}
+.cell .num{position:relative;z-index:1;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:calc(15px*var(--ts,1))}
 .cell .num.td{box-shadow:inset 0 0 0 2px currentColor}
 .cell .num.sl{background:rgba(0,0,0,.14)}
 .cell.out{opacity:.32}
@@ -219,13 +220,13 @@ section.view{display:none}section.view.on{display:block}
 .cell .mk{position:absolute;z-index:2;left:0;right:0;bottom:1px;display:flex;justify-content:center;gap:2px;height:9px}
 .cell .mk svg{width:9px;height:9px}
 .cell .mk i{width:5px;height:5px;border-radius:50%;background:currentColor;margin-top:2px}
-.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 4px 12px;font-size:12px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 4px 12px;font-size:calc(12px*var(--ts,1));color:var(--mute)}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend span::before{content:"";width:16px;height:10px;border-radius:5px;background:var(--c)}
 .legend span.lx{flex-basis:100%}
 #pCur .plist .r{gap:14px;align-items:baseline}#pCur .plist .r>span{flex:0 1 auto;min-width:0}#pCur .plist .r>b{flex:0 1 58%;min-width:0;overflow-wrap:anywhere}
 .legend span.o::before{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f4a259)}
-.cellrow{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--glass);background:var(--card);border-radius:22px;padding:15px 18px;margin-bottom:12px;color:var(--ink);font-size:17px;text-align:start}
+.cellrow{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--glass);background:var(--card);border-radius:22px;padding:15px 18px;margin-bottom:12px;color:var(--ink);font-size:calc(17px*var(--ts,1));text-align:start}
 .cellrow svg{width:22px;height:22px;flex:none;color:var(--rose)}
 .cellrow span{flex:1}
 .cellrow::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg)}
@@ -242,7 +243,7 @@ section.view{display:none}section.view.on{display:block}
 </section>
 
 <style>
-.bars .r{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;gap:8px;align-items:center;margin:8px 0;font-size:14px}
+.bars .r{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;gap:8px;align-items:center;margin:8px 0;font-size:calc(14px*var(--ts,1))}
 .bars .t{height:12px;border-radius:6px;background:var(--card2);position:relative;overflow:hidden}
 .bars .t i{position:absolute;inset:0 auto 0 0;border-radius:6px}
 #bbt{width:100%;height:220px;display:block}
@@ -252,6 +253,7 @@ section.view{display:none}section.view.on{display:block}
   <div class="tiles" id="tiles"></div>
   <h2>Овуляция и окно</h2>
   <div class="card" id="pCur"></div>
+  <div class="card" id="pAcc" hidden></div>
   <div class="card" id="factors"></div>
   <div class="card" id="pHist"></div>
   <h2>Базальная температура</h2>
@@ -275,7 +277,7 @@ section.view{display:none}section.view.on{display:block}
 .set:last-of-type{border:0}
 .set input{text-align:end;width:88px}
 .set input[type=date]{width:150px}
-textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
+textarea.code{width:100%;font:calc(13px*var(--ts,1))/1.4 ui-monospace,monospace}
 </style>
 <section class="view" id="v-plan">
   <h2>Когда делать тест</h2>
@@ -289,6 +291,8 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
   <div class="card"><h3>Муж</h3><div id="labsHim"></div></div>
   <p class="small" style="margin:-4px 4px 0">Нажмите на анализ, чтобы увидеть график, внести новый результат и настроить напоминание.</p>
   <h2>Другие обследования</h2>
+  <h2>Лекарства по назначению</h2>
+  <div class="card" id="medCard"><div id="medList"></div><button class="btn" id="medAddBtn" style="width:100%;margin-top:10px">+ Добавить лекарство</button><p class="small" style="margin:8px 0 0">Вносите то, что назначил врач. Приложение не подбирает и не считает дозы — только напоминает, в какие дни приём, и отмечает, что принято.</p></div>
   <div class="card"><div id="exams"></div><button class="btn" id="exAddBtn" style="width:100%;margin-top:10px">+ Добавить обследование</button></div>
   <h2>Для врача</h2>
   <div class="card"><p class="mute" style="margin-top:0">Циклы, анализы с динамикой и обследования — одним файлом.</p><button class="btn pri" id="pdfBtn" style="width:100%">Скачать PDF для врача</button><button class="btn" id="copyDoc" style="width:100%;margin-top:8px">Скопировать сводку текстом</button></div>
@@ -299,6 +303,7 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
   <div class="card" id="notifCard"></div></div>
   <h2>Цикл и оформление</h2>
   <div class="card">
+    <div style="padding:4px 0 12px;border-bottom:.5px solid var(--line)"><div style="margin-bottom:8px">Размер текста</div><div class="chips" id="tsCh"><button class="chip" data-k="auto">Как в iPhone</button><button class="chip" data-k="1">Обычный</button><button class="chip" data-k="1.15">Крупный</button><button class="chip" data-k="1.3">Очень крупный</button></div><p class="small" style="margin:8px 0 0">«Как в iPhone» берёт размер из Настроек → Экран и яркость → Размер текста.</p></div>
     <div style="padding:4px 0 12px;border-bottom:.5px solid var(--line)"><div style="margin-bottom:8px">Календарь</div><div class="chips" id="extCh"><button class="chip" data-k="0">Основной прогноз</button><button class="chip" data-k="1">С расширенным диапазоном</button></div><p class="small" style="margin:8px 0 0">Расширенный диапазон — светлые дни, фертильные только при смещении овуляции.</p></div>
     <div style="padding:4px 0 12px;border-bottom:.5px solid var(--line)"><div style="margin-bottom:8px">Оформление</div><div class="chips" id="themeCh"><button class="chip" data-k="auto">Как в iPhone</button><button class="chip" data-k="light">Светлое</button><button class="chip" data-k="dark">Тёмное</button></div></div>
     <label class="sw" style="border-bottom:.5px solid var(--line)"><span>Режим беременности</span><input type="checkbox" id="pregSw"><i></i></label>
@@ -336,8 +341,8 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
 .panel.short{height:auto;max-height:94dvh}
 .grab{width:36px;height:5px;border-radius:3px;background:var(--line);margin:6px auto 0;flex:none}
 .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:4px 8px 8px;flex:none}
-.nav b{font-size:17px;font-weight:600;text-align:center}
-.nav button{border:0;background:none;color:var(--ink);font-size:17px;min-height:44px;padding:0 8px}
+.nav b{font-size:calc(17px*var(--ts,1));font-weight:600;text-align:center}
+.nav button{border:0;background:none;color:var(--ink);font-size:calc(17px*var(--ts,1));min-height:44px;padding:0 8px}
 .nav .r{justify-self:end;font-weight:700;background:var(--ink)!important;color:light-dark(#fff,#010101)!important;border-radius:999px;padding:0 16px!important;min-height:38px!important}
 .nav .l{justify-self:start}
 .pb{overflow:auto;padding:4px 16px calc(40px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch;flex:1}
@@ -348,23 +353,23 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
 .daynav button:disabled{opacity:.3}
 .daynav .lbl{text-align:center;flex:1;min-width:0}
 .daynav .lbl b,.daynav .lbl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.daynav .lbl b{display:block;font-size:16px}
+.daynav .lbl b{display:block;font-size:calc(16px*var(--ts,1))}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--solid);padding:8px 14px;font-size:15px}
+.chip{min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--solid);padding:8px 14px;font-size:calc(15px*var(--ts,1))}
 .chip[aria-pressed=true]{background:var(--rose);color:#fff}
 .card.f .chip[aria-pressed=true]{background:var(--fert)}
 .mon{background:var(--solid);border-radius:24px;padding:12px 8px;margin-bottom:12px}
 .mon h3{margin:0 8px 8px}
 .pg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px;justify-items:center}
-.pg .w{font-size:12px;color:var(--mute)}
-.pc{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:none;font-size:16px;padding:0;color:var(--ink);display:grid;place-items:center}
+.pg .w{font-size:calc(12px*var(--ts,1));color:var(--mute)}
+.pc{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:none;font-size:calc(16px*var(--ts,1));padding:0;color:var(--ink);display:grid;place-items:center}
 .pc.on{background:var(--rose);border-color:var(--rose);color:#fff}
 .pc.pre{border:1.5px dashed var(--rose)}
 .pc:disabled{opacity:.25}
 .pc.t{font-weight:800;color:var(--rose)}.pc.on.t{color:#fff}
 .usg{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center}.usg input{text-align:end}
 .usd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center}.usd input{width:100%;min-width:0;box-sizing:border-box}
-.opts .o{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:13px 0;border-bottom:.5px solid var(--line);font-size:17px;text-align:start}
+.opts .o{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:13px 0;border-bottom:.5px solid var(--line);font-size:calc(17px*var(--ts,1));text-align:start}
 .opts .o:last-child{border:0}
 .opts .o[aria-checked=true]::after{content:"";width:6px;height:12px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-inline-end:6px}
 </style>
@@ -380,6 +385,7 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
     <div class="usg" style="grid-template-columns:minmax(0,1fr) 120px;margin-bottom:8px"><label for="lhtT" class="mute">Время теста<span class="small" style="display:block">по умолчанию — сейчас</span></label><input type="time" id="lhtT"></div>
     <p class="small" style="margin:0 0 6px">Тестовая линия по сравнению с контрольной:</p>
     <div class="chips" id="lhtV"></div>
+    <button class="btn" id="lhPhotoBtn" style="width:100%;margin-top:10px">Распознать по фото</button><input type="file" id="lhPhoto" accept="image/*" hidden>
     <details style="margin-top:12px"><summary class="small">Просто отметить результат дня</summary><div class="chips" id="c-lh" style="margin-top:8px"></div></details></div>
   <div class="card f" id="s-us"><h3>УЗИ · фолликулометрия</h3>
     <div class="usg">
@@ -398,6 +404,7 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
   <div class="card" id="s-preg"><h3>Тест на беременность</h3><div class="chips" id="c-preg"></div></div>
   <div class="card" id="s-sym"><h3>Самочувствие</h3><div class="chips" id="c-sym"></div></div>
   <div class="card" id="s-vit"><h3>Витамины</h3><div class="chips" id="c-vit"></div></div>
+  <div class="card" id="s-med" hidden><h3>Лекарства по назначению</h3><div class="chips" id="c-med"></div><p class="small" style="margin:8px 0 0">Отметьте, что приняли.</p></div>
   <div class="card" id="s-note"><h3>Заметка</h3><textarea id="note" rows="3" style="width:100%" placeholder="Что угодно о дне"></textarea></div>
   </div>
 </div></div>
@@ -461,6 +468,29 @@ textarea.code{width:100%;font:13px/1.4 ui-monospace,monospace}
       <textarea id="exText" rows="3" placeholder="Результат или заключение врача" aria-label="Результат" style="width:100%"></textarea></div>
     <div class="card"><h3>Итог</h3><div class="chips" id="exMark"><button class="chip" data-k="ok" aria-pressed="true">Норма</button><button class="chip" data-k="warn" aria-pressed="false">Обсудить с врачом</button><button class="chip" data-k="info" aria-pressed="false">На контроле</button></div></div>
     <button class="btn pri" id="exSave" style="width:100%">Сохранить</button>
+  </div>
+</div></div>
+<div class="sheet" id="medSheet" hidden><div class="panel" role="dialog" aria-label="Лекарство по назначению">
+  <div class="grab"></div>
+  <div class="nav"><button class="l xbtn" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>Лекарство</b><span></span></div>
+  <div class="pb">
+    <div class="card"><h3>Что назначено</h3>
+      <input type="text" id="medName" placeholder="Например: Дюфастон, фолиевая кислота" autocomplete="off" aria-label="Название" style="width:100%;margin-bottom:8px">
+      <input type="text" id="medDose" placeholder="Как принимать — как написал врач" autocomplete="off" aria-label="Как принимать" style="width:100%"></div>
+    <div class="card"><h3>Когда</h3><div class="chips" id="medMode"><button class="chip" data-k="cd" aria-pressed="true">По дням цикла</button><button class="chip" data-k="dates" aria-pressed="false">По датам</button><button class="chip" data-k="daily" aria-pressed="false">Каждый день</button></div>
+      <div id="medCd" class="usd" style="margin-top:10px"><span>с дня</span><input type="number" id="medCdFrom" min="1" max="60" inputmode="numeric" aria-label="С дня цикла"><span>по день</span><input type="number" id="medCdTo" min="1" max="60" inputmode="numeric" aria-label="По день цикла"></div>
+      <div id="medDt" class="usd" style="margin-top:10px" hidden><span>с</span><input type="date" id="medFrom" aria-label="С даты"><span>по</span><input type="date" id="medTo" aria-label="По дату"></div></div>
+    <button class="btn pri" id="medSave" style="width:100%">Сохранить</button>
+  </div>
+</div></div>
+<div class="sheet" id="lhSheet" hidden><div class="panel" role="dialog" aria-label="ЛГ-тест по фото">
+  <div class="grab"></div>
+  <div class="nav"><button class="l xbtn" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>ЛГ-тест по фото</b><span></span></div>
+  <div class="pb">
+    <div class="card"><p id="lhStep" style="margin:0 0 10px;font-weight:600"></p><canvas id="lhCv" style="width:100%;display:block;border-radius:14px;touch-action:manipulation" aria-label="Фото теста: нажмите на тестовую, затем на контрольную линию"></canvas>
+      <div id="lhRes" style="margin-top:12px"></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn" id="lhAgain">Заново</button><button class="btn pri" id="lhSaveP" disabled>Сохранить</button></div>
+    <p class="small" style="margin:10px 4px 0">Фото разбирается прямо на телефоне, никуда не отправляется и не сохраняется. Снимайте при дневном свете, без вспышки, полоску — крупно и ровно. Это ориентир: свет и камера влияют на результат. Положительный ли тест — смотрите по инструкции к нему.</p>
   </div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -557,26 +587,49 @@ const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 const sd=a=>{if(a.length<2)return 0;const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))};
 
 let M=null;
+const median=a=>{const b=a.slice().sort((x,y)=>x-y),n=b.length;return n?(n%2?b[(n-1)/2]:(b[n/2-1]+b[n/2])/2):0};
+// самонастройка прогноза: несколько способов посчитать длину следующего цикла проверяются на ваших прошлых циклах,
+// выбирается тот, что ошибался меньше всего, и учитывается его систематический сдвиг (если прогноз стабильно раньше или позже)
+const METH={m3:['среднее последних 3 циклов',a=>mean(a.slice(-3))],m6:['среднее последних 6 циклов',a=>mean(a.slice(-6))],m8:['среднее последних 8 циклов',a=>mean(a.slice(-8))],
+ med:['медиана последних 6 циклов',a=>median(a.slice(-6))],ew:['взвешенное среднее — свежие циклы важнее',a=>{let w=0,t=0;const b=a.slice(-8);b.forEach((x,i)=>{const k=Math.pow(.6,b.length-1-i);w+=k;t+=k*x});return t/w}]};
+function selfTune(L){const R={method:null,evals:0};if(L.length<6)return R; // нужно хотя бы 6 циклов: 3 для расчёта и 3 для проверки
+ const err={};for(const k in METH){err[k]=[];for(let i=3;i<L.length;i++)err[k].push(L[i]-METH[k][1](L.slice(0,i)))}
+ const mae=k=>mean(err[k].slice(-8).map(Math.abs));
+ let best='m8';for(const k in METH)if(mae(k)<mae(best)-.05)best=k;
+ const e=err[best].slice(-6),bias=mean(e),corr=Math.abs(bias)>=.5&&e.filter(x=>Math.sign(x)===Math.sign(bias)).length>=e.length*.66?bias*.5:0;
+ return{method:best,name:METH[best][0],mae:mae(best),maeBase:mae('m8'),bias:corr,evals:err[best].length,pred:METH[best][1](L)+corr,all:Object.keys(METH).map(k=>[k,METH[k][0],mae(k)])}}
+// что прогноз показывал на самом деле: последняя дата следующих месячных до их начала
+function predFor(c){return S.pl&&S.pl[c.start]||null}
+function logPred(){if(!M||!M.cur||!M.nextStart)return;S.pl=S.pl||{};if(S.pl[M.cur.start]!==M.nextStart){S.pl[M.cur.start]=M.nextStart;const ks=Object.keys(S.pl).sort();while(ks.length>24)delete S.pl[ks.shift()];saveSet()}}
+// точность: для завершённых циклов — прогноз против факта
+function accuracy(){const out=[];const L=[];M.cyc.forEach((c,i)=>{if(!c.next)return;let pred=predFor(c),real=!!pred;
+  if(!pred){const prev=M.cyc.slice(0,i).filter(x=>x.len&&x.len>=15&&x.len<=60).map(x=>x.len);if(prev.length>=2)pred=add(c.start,Math.round(mean(prev.slice(-8))))}
+  if(pred)out.push({c,pred,real,err:diff(pred,c.next)})});return out}
 function model(){
  const days=Object.keys(E).sort();
  const starts=days.filter(d=>isFlow(d)&&!isFlow(add(d,-1))&&!isFlow(add(d,-2)));
  const cyc=starts.map((s,i)=>{const nx=starts[i+1]||null;return{start:s,next:nx,len:nx?diff(s,nx):null}});
  cyc.forEach(c=>{let n=0,d=c.start,gap=0;while(gap<2&&n<15){if(isFlow(d)){n+=1+gap;gap=0}else gap++;d=add(d,1)}c.per=n});
- const lens=cyc.filter(c=>c.len&&c.len>=15&&c.len<=60).slice(-8).map(c=>c.len);
- const avgLen=lens.length>=2?mean(lens):(lens.length===1?(lens[0]+ +S.len)/2:+S.len||28);
- const lenSd=lens.length>=3?sd(lens):2;
+ const allLens=cyc.filter(c=>c.len&&c.len>=15&&c.len<=60).map(c=>c.len);
+ const lens=allLens.slice(-8);
+ const tune=selfTune(allLens);
+ let avgLen=lens.length>=2?mean(lens):(lens.length===1?(lens[0]+ +S.len)/2:+S.len||28);
+ if(tune.method)avgLen=tune.pred;
+ const lenSd=lens.length>=3?Math.max(sd(lens),tune.mae||0):2;
  const pers=cyc.filter(c=>c.len).map(c=>c.per).slice(-6);
  const avgPer=pers.length?Math.round(mean(pers)):(+S.per||5);
  // ovulation markers
  cyc.forEach(c=>{const end=c.next?add(c.next,-1):add(c.start,70);c.marks=markers(c.start,end)});
  const luts=cyc.filter(c=>c.next&&c.marks.ov).map(c=>diff(c.marks.ov,c.next)).filter(x=>x>=9&&x<=18);
- const lut=+S.lut||14; // как считают гинекологи: при цикле 28 дней овуляция на 14-й день
+ // своя лютеиновая фаза — по циклам, где овуляцию видно по ЛГ-тесту, температуре, слизи или УЗИ; иначе 14 дней, как считают гинекологи
+ const lutP=luts.length>=2?Math.min(16,Math.max(10,Math.round(median(luts)))):null;
+ const lut=+S.lut||lutP||14;tune.lutP=lutP;tune.luts=luts;
  cyc.forEach(c=>{c.dist=ovDist(c,avgLen,lenSd,lut)});
  const cur=cyc[cyc.length-1]||null;
  let nextStart=cur?add(cur.start,Math.round(avgLen)):null;
  if(cur&&cur.dist.how!=='календарь'){const byOv=add(cur.dist.est,lut+1);if(byOv>add(cur.start,14))nextStart=byOv}
  const t0=iso(new Date());const nextPred=nextStart&&nextStart>t0?nextStart:(nextStart?add(t0,1):null);
- M={cyc,avgLen,lenSd,lens,avgPer,lut,luts,cur,nextStart,nextPred};
+ M={cyc,avgLen,lenSd,lens,avgPer,lut,luts,cur,nextStart,nextPred,tune};
  return M;
 }
 function markers(a,b){
@@ -711,7 +764,7 @@ const level=t=>TIER[t||'low'];
 
 /* ---------- render ---------- */
 
-function render(){if(!S.seed&&Object.keys(LABSEED).length){S.seed={labs:LABSEED,exams:EXAMS,factors:FACTORS,sconc:SCONC};saveSet()}model();renderHist();$('pregCard').innerHTML=pregPrompt();renderHero();renderToday();renderCal();renderDayCard();renderStats();renderPlan();renderLabs();renderNotif();drawLHCurve();renderPregSet();if(typeof renderBackup==='function')renderBackup();if(typeof renderOnb==='function')renderOnb();if(typeof applyTheme==='function')applyTheme();if(!pregOn())$('pregWeek').innerHTML='';if(!$('labSheet').hidden)renderLabSheet()}
+function render(){if(!S.seed&&Object.keys(LABSEED).length){S.seed={labs:LABSEED,exams:EXAMS,factors:FACTORS,sconc:SCONC};saveSet()}model();logPred();renderHist();$('pregCard').innerHTML=pregPrompt();renderHero();renderToday();renderCal();renderDayCard();renderStats();renderPlan();renderLabs();if(typeof renderMeds==='function')renderMeds();renderNotif();drawLHCurve();renderPregSet();if(typeof renderBackup==='function')renderBackup();if(typeof renderOnb==='function')renderOnb();if(typeof applyTheme==='function')applyTheme();if(!pregOn())$('pregWeek').innerHTML='';if(!$('labSheet').hidden)renderLabSheet()}
 
 /* ---------- helpers ---------- */
 const ICON={drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',heart:'<path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/>',lh:'<rect x="9" y="3" width="6" height="18" rx="2"/><path d="M9 9h6M9 13h6"/>',temp:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>',sym:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14s1.2 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9.5 10h.01M14.5 10h.01"/>'};
@@ -791,7 +844,7 @@ function renderHero(){
  const inf=dayInfo(t),lv=level(inf.tier),ov=c.dist.est,R=c.dist.range,late=diff(M.nextStart,t),toP=diff(t,M.nextPred),est=c.dist.confirmed?'':'вероятно ';
  $('hDate').textContent=`${D.getDate()} ${MONG[D.getMonth()]} · ${inf.ext&&!inf.ov?(S.showExt?'расширенный диапазон':t<ov?'фолликулярная фаза':'лютеиновая фаза'):phase(t)||'цикл'}`;
  let T,B,Sb='',act='start',bl='Начало цикла';
- if(isFlow(t)){const run=curRun();const fut=run?diff(t,run.end):0;T='Месячные';B=`${cd}-й день`;Sb=fut>0?`По прогнозу ещё ${days(fut)}.`:'По прогнозу последний день.';act=fut>0?'end':'more';bl=fut>0?'Закончились':'Ещё идут'}
+ if(isFlow(t)){const run=curRun();const fut=run?diff(t,run.end):0;T='Месячные';B=`${cd}-й день`;Sb=(fut>0?`По прогнозу ещё ${days(fut)}.`:'По прогнозу последний день.')+predNote(cd);act=fut>0?'end':'more';bl=fut>0?'Закончились':'Ещё идут'}
  else if(late>=1){T='Задержка';B=days(late);Sb='Тест на беременность уже покажет результат.'}
  else if(t<ov){T='До овуляции';B='≈ '+days(diff(t,ov));Sb=`Предполагаемая овуляция ${fmt(ov)}. Основное фертильное окно ${fmtR(c.dist.main.from,c.dist.main.to)}, лучшие дни ${fmtR(c.dist.best.from,c.dist.best.to)}.`}
  else if(t===ov){T=c.dist.confirmed?'Овуляция':'Предполагаемая овуляция';B='сегодня';Sb=`${c.dist.confirmed?'Подтверждена: '+c.dist.src+'.':'Овуляция не подтверждена — это оценка.'}${t<=c.dist.doc?.to?' Врач рекомендовал близость до '+fmt(c.dist.doc.to)+'.':''}`}
@@ -841,6 +894,8 @@ function egg(x,y,e,t,a=1){ // яйцеклетка: жемчужина с луч
  sphere(x+e*.18,y+e*.1,e*.32,'#ffd2b8','#f4a27e','#fff4ea',.9*a);
  if(NYON)nyHat(x,y,e,t,a);
 }
+// как сбылся прогноз этих месячных — первые 3 дня цикла
+function predNote(cd){if(cd>3||M.cyc.length<2)return'';const p=M.cyc[M.cyc.length-2],pr=predFor(p);if(!pr)return'';const e=diff(pr,M.cur.start),n=Math.abs(e);return e===0?' Пришли точно в день прогноза.':` Пришли на ${days(n)} ${e>0?'позже':'раньше'} прогноза — он это учтёт.`}
 // новогодний режим (20 декабря – 10 января): шапка на яйцеклетке и ёлочки у циферблата
 const NYON=(md=>md>='12-20'||md<='01-10')(today().slice(5));
 const NYTAG={period:'Даже в праздники — строго по расписанию',foll:'Фолликул растёт, как сугроб',fert:'Окно открыто — как подарки под ёлкой',ov:'Яйцеклетка вышла на праздник — живёт 12–24 часа',lut:'Жёлтое тело водит хоровод'};
@@ -940,7 +995,7 @@ function renderToday(){
  else if(inf.ext)hint='Этот день фертилен, только если овуляция сместится относительно предполагаемой даты. Это расширенный диапазон — погрешность прогноза, а не основное окно.';
  $('dayChance').innerHTML=`<div class="chance"><i class="tierDot" style="background:${lv[2]}"></i><div><b>${cap(lv[0])}</b><div class="mute">${lv[1]}</div></div></div>${hint?`<div class="hint">${hint}</div>`:''}`;
  chips('c-flow','flow',OPT.flow);chips('c-sex','sex',OPT.sex,true);chips('c-lh','lh',OPT.lh);chips('c-mucus','mucus',OPT.mucus);chips('c-preg','preg',OPT.preg);chips('c-sym','sym',OPT.sym,true);chips('c-vit','vit',OPT.vit,true);
- renderUS();renderLHT();
+ renderUS();renderLHT();if(typeof renderMedDay==='function')renderMedDay();
  if(document.activeElement!==$('temp'))$('temp').value=e.temp||'';
  if(document.activeElement!==$('note'))$('note').value=e.note||'';
 }
@@ -986,7 +1041,7 @@ function renderCal(){
 }
 function renderDayCard(){const d=calSel,t=today(),inf=dayInfo(d),D=P(d);const tg=tagHtml(E[d]);
  const W=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
- $('dayCard').innerHTML=`<div class="small">${d===t?'Сегодня':W[D.getDay()]}, ${fmt(d)}${inf.cd?` · ${inf.cd}-й день цикла`:''}</div><h3 style="font-size:22px;font-weight:800;margin:4px 0 4px">${phase(d)||'—'}</h3>
+ $('dayCard').innerHTML=`<div class="small">${d===t?'Сегодня':W[D.getDay()]}, ${fmt(d)}${inf.cd?` · ${inf.cd}-й день цикла`:''}</div><h3 style="font-size:calc(22px*var(--ts,1));font-weight:800;margin:4px 0 4px">${phase(d)||'—'}</h3>
  <p class="mute" style="margin:0 0 12px">${cap(level(inf.tier)[1])}</p>
  ${tg?`<div class="tags" style="margin-bottom:12px">${tg}</div>`:''}
  ${d<=t?`<button class="btn pri" data-act="log" data-d="${d}" style="width:100%">${tg?'Изменить отметки':'Добавить отметки'}</button>`:'<p class="small" style="margin:0">Это прогноз. Отмечать можно сегодня и прошедшие дни.</p>'}`}
@@ -1187,7 +1242,7 @@ const SUG=[
 ];
 function renderSug(){const t=today();const hid=new Set(S.sugHid||[]);
  const list=SUG.filter(s=>!hid.has(s.k)&&s.when()&&!dueDate(s.k)&&s.base()).map(s=>({...s,date:addM(s.base(),s.m)}));
- $('sugCard').innerHTML=list.length?`<div class="card"><h3>Рекомендуемые пересдачи</h3><p class="small" style="margin:-4px 0 6px">Только там, где были отклонения. Сроки — общепринятые, окончательно их назначает врач.</p>${list.map(s=>`<div style="padding:12px 0;border-top:.5px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><b>${s.title}</b><span class="small" style="white-space:nowrap">${s.date<=t?'уже можно':'с '+fmt(s.date)}</span></div><p class="mute" style="margin:4px 0 10px;font-size:14px">${s.why}</p><div class="row"><button class="btn pri" data-sug="${s.k}" style="flex:1">Напомнить${s.date>t?' '+fmt(s.date):''}</button><button class="btn" data-sughide="${s.k}">Скрыть</button></div></div>`).join('')}</div>`:'';
+ $('sugCard').innerHTML=list.length?`<div class="card"><h3>Рекомендуемые пересдачи</h3><p class="small" style="margin:-4px 0 6px">Только там, где были отклонения. Сроки — общепринятые, окончательно их назначает врач.</p>${list.map(s=>`<div style="padding:12px 0;border-top:.5px solid var(--line)"><div style="display:flex;justify-content:space-between;gap:8px"><b>${s.title}</b><span class="small" style="white-space:nowrap">${s.date<=t?'уже можно':'с '+fmt(s.date)}</span></div><p class="mute" style="margin:4px 0 10px;font-size:calc(14px*var(--ts,1))">${s.why}</p><div class="row"><button class="btn pri" data-sug="${s.k}" style="flex:1">Напомнить${s.date>t?' '+fmt(s.date):''}</button><button class="btn" data-sughide="${s.k}">Скрыть</button></div></div>`).join('')}</div>`:'';
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('[data-sug]');if(a){const s=SUG.find(x=>x.k===a.dataset.sug);const d=addM(s.base(),s.m),t=today();S.rem={...(S.rem||{}),[s.k]:d<t?t:d};saveSet();renderLabs();toast('Напоминание поставлено: '+fmt(S.rem[s.k]))}
@@ -1272,29 +1327,74 @@ document.addEventListener('click',e=>{
 /* ---------- таблица ЛГ-тестов ---------- */
 const LHV=[[0,'Нет линии'],[1,'Слабая'],[2,'Светлее контроля'],[3,'Как контроль'],[4,'Ярче — пик']];
 function renderLHT(){const e=E[sel]||{},a=e.lht||[];
- $('lhtList').innerHTML=a.length?a.slice().sort((x,y)=>x.t<y.t?-1:1).map((x,i)=>`<div class="r"><span>${esc(x.t||'—')}</span><span style="display:flex;align-items:center;gap:10px"><span class="lhbar"><i style="width:${x.v/4*100}%;background:${x.v>=3?'#ff6f91':'#b39dff'}"></i></span><b style="min-width:120px;text-align:end;font-weight:600">${LHV[x.v][1]}</b><button class="x" data-lhdel="${x.id}" aria-label="Удалить тест">×</button></span></div>`).join(''):'<p class="small" style="margin:0">Можно добавить несколько тестов за день — приложение построит кривую ЛГ.</p>';
+ $('lhtList').innerHTML=a.length?a.slice().sort((x,y)=>x.t<y.t?-1:1).map((x,i)=>`<div class="r"><span>${esc(x.t||'—')}</span><span style="display:flex;align-items:center;gap:10px"><span class="lhbar"><i style="width:${x.v/4*100}%;background:${x.v>=3?'#ff6f91':'#b39dff'}"></i></span><b style="min-width:120px;text-align:end;font-weight:600">${LHV[x.v][1]}${x.p!=null?`<span class="small" style="display:block;font-weight:400">по фото: T ≈ ${Math.round(x.p*100)}% от C</span>`:''}</b><button class="x" data-lhdel="${x.id}" aria-label="Удалить тест">×</button></span></div>`).join(''):'<p class="small" style="margin:0">Можно добавить несколько тестов за день — приложение построит кривую ЛГ.</p>';
  if(!$('lhtV').children.length)$('lhtV').innerHTML=LHV.map(([v,l])=>`<button class="chip" data-v="${v}">${l}</button>`).join('');
 }
+/* ---------- ЛГ-тест по фото: яркость тестовой линии относительно контрольной, считается на телефоне ---------- */
+const LHP={img:null,pts:[],res:null};
+$('lhPhotoBtn').onclick=()=>{$('lhPhoto').value='';$('lhPhoto').click()};
+$('lhPhoto').onchange=async()=>{const f=$('lhPhoto').files[0];if(!f)return;const url=URL.createObjectURL(f);const im=new Image();
+ im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),cv=$('lhCv');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);const c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+  LHP.img=c.getImageData(0,0,cv.width,cv.height);LHP.pts=[];LHP.res=null;lhpDraw();openSheet('lhSheet')};
+ im.onerror=()=>{URL.revokeObjectURL(url);toast('Не получилось открыть фото')};im.src=url};
+function lhpDraw(){const cv=$('lhCv'),c=cv.getContext('2d');c.putImageData(LHP.img,0,0);const s=Math.max(cv.width,cv.height)/400;
+ LHP.pts.forEach((p,i)=>{c.strokeStyle=i?'#7f5ce0':'#ff3b6b';c.lineWidth=3*s;c.beginPath();c.arc(p.x,p.y,p.w*1.6,0,7);c.stroke();c.fillStyle=c.strokeStyle;c.font=`600 ${16*s}px sans-serif`;c.fillText(i?'C':'T',p.x+p.w*2,p.y-p.w*1.2)});
+ $('lhStep').textContent=LHP.pts.length===0?'1. Нажмите на тестовую линию (T)':LHP.pts.length===1?'2. Теперь на контрольную линию (C)':'Готово. Если точки не на линиях — нажмите «Заново».';
+ const r=LHP.res;$('lhSaveP').disabled=!(r&&r.ok);
+ $('lhRes').innerHTML=!r?'':!r.ok?`<div class="hint">${r.msg}</div>`:`<div class="plist"><div class="r"><span class="mute">Тестовая линия</span><b style="font-weight:600">≈ ${Math.round(r.p*100)}% от контрольной</b></div><div class="r"><span class="mute">Результат</span><b style="font-weight:600;color:${r.v>=3?'#ff6f91':'var(--ink)'}">${LHV[r.v][1]}</b></div></div>`}
+// тёмность линии: ищем самый тёмный участок рядом с касанием (по зелёному каналу — розовые линии его поглощают) и сравниваем с фоном полоски
+function lhpMeasure(x0,y0){const{width:W,height:H,data:D}=LHP.img,w=Math.max(3,Math.round(Math.min(W,H)*.012)),R=w*3;
+ const G=(x,y)=>D[(y*W+x)*4+1];let best=1e9,bx=x0,by=y0;
+ for(let y=Math.max(w,y0-R);y<=Math.min(H-w-1,y0+R);y+=2)for(let x=Math.max(w,x0-R);x<=Math.min(W-w-1,x0+R);x+=2){let t=0,n=0;for(let j=-w;j<=w;j+=2)for(let i=-w;i<=w;i+=2){t+=G(x+i,y+j);n++}const m=t/n;if(m<best){best=m;bx=x;by=y}}
+ const vals=[];const B=w*7;for(let y=Math.max(0,by-B);y<=Math.min(H-1,by+B);y+=3)for(let x=Math.max(0,bx-B);x<=Math.min(W-1,bx+B);x+=3)vals.push(G(x,y));vals.sort((a,b)=>a-b);
+ const bg=vals[Math.floor(vals.length*.8)]||255;return{x:bx,y:by,w,s:Math.max(0,(bg-best)/Math.max(1,bg))}}
+$('lhCv').onclick=e=>{if(!LHP.img||LHP.pts.length>=2)return;const cv=$('lhCv'),r=cv.getBoundingClientRect();const x=Math.round((e.clientX-r.left)/r.width*cv.width),y=Math.round((e.clientY-r.top)/r.height*cv.height);
+ LHP.pts.push(lhpMeasure(x,y));
+ if(LHP.pts.length===2){const[T,C]=LHP.pts;
+  if(C.s<.06)LHP.res={ok:false,msg:'Контрольная линия почти не видна. Нажмите точнее на линию C или сфотографируйте при хорошем свете. Если контрольной линии нет — тест недействителен.'};
+  else{const p=Math.min(2,T.s/C.s),v=p<.1?0:p<.45?1:p<.9?2:p<=1.1?3:4;LHP.res={ok:true,p,v}}}
+ lhpDraw()};
+$('lhAgain').onclick=()=>{LHP.pts=[];LHP.res=null;lhpDraw()};
+$('lhSaveP').onclick=()=>{const r=LHP.res;if(!r||!r.ok)return;const now=new Date();const t=$('lhtT').value||`${pad(now.getHours())}:${pad(now.getMinutes())}`;
+ const a=[...((E[sel]||{}).lht||[]),{t,v:r.v,p:Math.round(r.p*100)/100,id:Date.now().toString(36)}];LHP.img=null;const c=$('lhCv');c.width=c.height=1;closeSheet('lhSheet');lhtSave(a);toast(`ЛГ-тест ${t}: ${LHV[r.v][1].toLowerCase()}, T ≈ ${Math.round(r.p*100)}% от C`)};
 function lhtSave(a){const e=E[sel]||(E[sel]={});e.lht=a.length?a:null;if(a.length)e.lh=a.some(x=>x.v>=3)?'pos':'neg';saveDay(sel);render()}
 $('lhtV').onclick=ev=>{const b=ev.target.closest('[data-v]');if(!b)return;const now=new Date();const t=$('lhtT').value||`${pad(now.getHours())}:${pad(now.getMinutes())}`;
  const a=[...((E[sel]||{}).lht||[]),{t,v:+b.dataset.v,id:Date.now().toString(36)}];lhtSave(a);toast(`ЛГ-тест ${t}: ${LHV[+b.dataset.v][1].toLowerCase()}`)};
 $('lhtList').onclick=ev=>{const b=ev.target.closest('[data-lhdel]');if(!b)return;lhtSave(((E[sel]||{}).lht||[]).filter(x=>x.id!==b.dataset.lhdel))};
 function drawLHCurve(){const svg=$('lhChart'),c=M.cur;if(!c){$('lhNote').textContent='Кривая появится, когда будет отмечен цикл и ЛГ-тесты.';svg.style.display='none';return}
- const end=today();const pts=Object.keys(E).filter(d=>d>=c.start&&d<=end&&(E[d].lht||E[d].lh)).sort().map(d=>{const e=E[d];const v=e.lht?Math.max(...e.lht.map(x=>x.v)):e.lh==='pos'?3:0;return{x:diff(c.start,d)+1,v,d}});
- if(!pts.length){svg.style.display='none';$('lhNote').textContent='Отмечайте ЛГ-тесты в дни перед овуляцией — здесь появится кривая.';return}
- svg.style.display='';const W=Math.max(280,(svg.parentNode.clientWidth||0)-36),H=150,L=Math.max(Math.round(M.avgLen),pts[pts.length-1].x);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- const X=x=>16+(x-1)/(L-1)*(W-32),Y=v=>H-20-v/4*(H-36);
- let g=[0,1,2,3,4].map(v=>`<line x1="10" x2="${W-6}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".07"/>`).join('');
- g+=`<line x1="10" x2="${W-6}" y1="${Y(3)}" y2="${Y(3)}" stroke="#ff6f91" stroke-dasharray="4 4" opacity=".6"/><text x="${W-8}" y="${Y(3)-4}" text-anchor="end" font-size="10" fill="#ff6f91">положительный</text>`;
+ // все тесты цикла, включая несколько за день (по времени)
+ const ptsOf=cc=>{const end=cc.next?add(cc.next,-1):today();const o=[];Object.keys(E).filter(d=>d>=cc.start&&d<=end&&(E[d].lht||E[d].lh)).sort().forEach(d=>{const e=E[d],x0=diff(cc.start,d)+1;
+  if(e.lht&&e.lht.length)e.lht.slice().sort((a,b)=>a.t<b.t?-1:1).forEach(q=>{const[h,m]=(q.t||'12:00').split(':').map(Number);o.push({x:x0+((h||12)+(m||0)/60-12)/24,v:q.p!=null?Math.min(4,q.p*3):q.v,d,t:q.t,p:q.p})});
+  else o.push({x:x0,v:e.lh==='pos'?3:0,d})});return o};
+ const pts=ptsOf(c);const prev=M.cyc.length>1?ptsOf(M.cyc[M.cyc.length-2]):[];
+ if(!pts.length){svg.style.display='none';$('lhNote').textContent=prev.length?'В этом цикле ЛГ-тестов пока нет. Начинайте за 2–3 дня до основного фертильного окна, лучше 2 раза в день.':'Отмечайте ЛГ-тесты в дни перед овуляцией — здесь появится кривая.';return}
+ svg.style.display='';svg.style.height='190px';
+ const W=Math.max(280,(svg.parentNode.clientWidth||0)-36),H=190,D=c.dist,xOf=d=>diff(c.start,d)+1;
+ const lo=Math.max(1,Math.min(xOf(D.main.from)-3,Math.floor(pts[0].x)-1)),hi=Math.max(xOf(D.main.to)+2,Math.ceil(pts[pts.length-1].x)+1);
+ const PL=56,X=x=>PL+(x-lo)/(hi-lo)*(W-PL-8),Y=v=>H-26-v/4*(H-58);
+ const LB=['нет','слабая','светлее','= контроль','ярче'];
+ let g=`<rect x="${X(xOf(D.main.from)-.5)}" y="24" width="${X(xOf(D.main.to)+.5)-X(xOf(D.main.from)-.5)}" height="${H-50}" fill="#b39dff" opacity=".13" rx="6"/>`+
+  `<rect x="${X(xOf(D.best.from)-.5)}" y="24" width="${X(xOf(D.best.to)+.5)-X(xOf(D.best.from)-.5)}" height="${H-50}" fill="#7f5ce0" opacity=".16" rx="6"/>`;
+ g+=[0,1,2,3,4].map(v=>`<line x1="${PL}" x2="${W-6}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity="${v===3?0:.08}"/><text x="${PL-6}" y="${Y(v)+3}" text-anchor="end" font-size="10" fill="currentColor" opacity=".55">${LB[v]}</text>`).join('');
+ g+=`<line x1="${PL}" x2="${W-6}" y1="${Y(3)}" y2="${Y(3)}" stroke="#ff6f91" stroke-dasharray="4 4" opacity=".7"/>`;
+ const ex=X(xOf(D.est));g+=`<line x1="${ex}" x2="${ex}" y1="20" y2="${H-26}" stroke="#f4a259" stroke-width="1.5" stroke-dasharray="3 3"/><text x="${ex}" y="13" text-anchor="middle" font-size="10" fill="#c97a2c">${D.confirmed?'овуляция':'≈ овуляция'}</text>`;
+ const tx=xOf(today());if(!c.next&&tx>=lo&&tx<=hi)g+=`<line x1="${X(tx)}" x2="${X(tx)}" y1="24" y2="${H-26}" stroke="currentColor" opacity=".25"/>`;
+ const pv=prev.filter(p=>p.x>=lo&&p.x<=hi);if(pv.length>1)g+=`<polyline fill="none" stroke="currentColor" opacity=".22" stroke-width="1.5" stroke-dasharray="2 3" points="${pv.map(p=>X(p.x)+','+Y(p.v)).join(' ')}"/>`;
  if(pts.length>1)g+=`<polyline fill="none" stroke="#b39dff" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p=>X(p.x)+','+Y(p.v)).join(' ')}"/>`;
- g+=pts.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.v)}" r="4.5" fill="${p.v>=3?'#ff6f91':'#b39dff'}" stroke="#fff" stroke-width="1.5"/><text x="${X(p.x)}" y="${H-5}" text-anchor="middle" font-size="9" fill="currentColor" opacity=".5">${p.x}</text>`).join('');
- svg.innerHTML=g;const pk=pts.find(p=>p.v>=3);$('lhNote').textContent=pk?`Первый положительный тест — ${fmt(pk.d)}: овуляция обычно в ближайшие 12–36 часов.`:'Положительного теста в этом цикле пока нет. Внизу — день цикла.'}
+ g+=pts.map(p=>`<circle cx="${X(p.x)}" cy="${Y(p.v)}" r="4.5" fill="${p.v>=2.95?'#ff6f91':'#b39dff'}" stroke="#fff" stroke-width="1.5"/>`).join('');
+ for(let x=lo;x<=hi;x++)if((x-lo)%2===0)g+=`<text x="${X(x)}" y="${H-10}" text-anchor="middle" font-size="9" fill="currentColor" opacity=".5">${x}</text>`;
+ svg.innerHTML=g;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const pk=pts.find(p=>p.v>=2.95),mx=Math.max(...pts.map(p=>p.v)),last=pts[pts.length-1];
+ $('lhNote').innerHTML=(pk?`Пик ЛГ — ${fmt(pk.d)}${pk.t?' в '+pk.t:''}: полоска ${pk.p!=null?`≈ ${Math.round(pk.p*100)}% от контрольной`:pk.v>=4?'ярче контрольной':'такая же, как контрольная'}. Овуляция обычно через 12–36 часов.`:
+  mx>=2?`Полоска темнеет (${last.p!=null?'≈ '+Math.round(last.p*100)+'% от контрольной':LB[Math.round(last.v)]}) — пик, вероятно, близко. Тестируйте 2 раза в день, например в 10:00 и 20:00.`:
+  `Положительного теста пока нет. Основное окно — ${fmtR(D.main.from,D.main.to)}, тестируйте в эти дни, лучше 2 раза в день.`)+
+  `<br><span class="small">Внизу — дни цикла. Фиолетовая полоса — основное фертильное окно, темнее — лучшие дни, оранжевая линия — предполагаемая овуляция${pv.length>1?', пунктир — прошлый цикл':''}.</span>`}
 
 /* ---------- PDF для врача ---------- */
 function loadJS(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
 async function makePDF(){const btn=$('pdfBtn');btn.disabled=true;btn.textContent='Готовлю PDF…';
  try{await loadJS('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
-  const r=document.createElement('div');r.style.cssText='position:fixed;left:-10000px;top:0;width:794px;padding:40px;background:#fff;color:#111;font:14px/1.45 Manrope,Arial,sans-serif';
+  const r=document.createElement('div');r.style.cssText='--ts:1;position:fixed;left:-10000px;top:0;width:794px;padding:40px;background:#fff;color:#111;font:calc(14px*var(--ts,1))/1.45 Manrope,Arial,sans-serif';
   r.innerHTML=docHTML();
   document.body.appendChild(r);
   const k0=r.getBoundingClientRect().top,cuts=[...r.querySelectorAll('tr,h2,p,h1,div')].map(e=>Math.round((e.getBoundingClientRect().bottom-k0)*2)).sort((a,b)=>a-b);
@@ -1368,17 +1468,18 @@ function renderStats(){
    .concat(fol?[['Фолликул на УЗИ',`${fmtN(fol.mm)} мм, ${fmt(fol.d)}`],['Скорость роста',`≈ ${fmtN(fol.g)} мм в сутки (предположение)`]]:[])
    .concat([['Лучшие дни покрыты',`для ${a.nBest} из ${a.n} возможных дат овуляции`]]).concat(P.dpo&&!D.confirmed?[['ДПО по возможным датам',(()=>{const[lo,hi]=dpoSpan(c,t);return `от ${lo} до ${hi} ДПО`})()]]:[]);
   $('pCur').innerHTML=`<h3>Текущий цикл</h3><div class="plist">${rows.map(([k,v])=>`<div class="r"><span class="mute">${k}</span><b style="font-weight:600;text-align:end">${v}</b></div>`).join('')}
-  <div class="r"><span class="mute">Покрытие окна</span>${lv?`<span style="background:${lv[1]};color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap">${cap(lv[0])} покрытие</span>`:'<b style="font-weight:600">пока нет отметок</b>'}</div></div>
+  <div class="r"><span class="mute">Покрытие окна</span>${lv?`<span style="background:${lv[1]};color:#fff;border-radius:999px;padding:2px 10px;font-size:calc(13px*var(--ts,1));font-weight:600;white-space:nowrap">${cap(lv[0])} покрытие</span>`:'<b style="font-weight:600">пока нет отметок</b>'}</div></div>
   ${D.confirmed?'':'<p class="small" style="margin:6px 0 0">Овуляция не подтверждена — это оценка.</p>'}
   <div class="hint" style="margin-top:12px"><b>Вывод.</b> ${verdict(P,t)}</div>
   <details class="how" style="margin-top:12px"><summary>Как рассчитано</summary><div class="plist" style="margin-top:8px">${how.map(([k,v])=>`<div class="r"><span class="mute">${k}</span><b style="font-weight:600;text-align:end">${v}</b></div>`).join('')}</div><p class="small">${D.why}</p>
   <p class="small">Основное фертильное окно — 5 дней до предполагаемой овуляции и день после неё: сперматозоиды живут до 5 суток, яйцеклетка — около 12–24 часов. Лучшие дни — 2 дня до предполагаемой овуляции и её день. Расширенный диапазон — то же окно для самой ранней и самой поздней возможной даты овуляции; он учитывает погрешность прогноза и не является основным окном.${P.doc?' Даты врача показаны отдельно как план близости и не меняют оценку овуляции.':''}</p>
   <p class="small">Покрытие оценивает своевременность близости: для каждой возможной даты овуляции проверяется, была ли близость в её лучшие дни (с учётом того, насколько дата вероятна). Очень хорошее — почти при любой дате, хорошее — при большинстве, умеренное — при части дат или в менее благоприятные дни окна, недостаточное — лучшие дни почти не покрыты. Это не вероятность беременности.</p></details>`}
  else $('pCur').innerHTML='<p class="mute">Нужна хотя бы одна отметка месячных.</p>';
+ renderAcc();
  const Q=quality();
  if(Q.list.length){
   $('pHist').innerHTML=`<h3>Покрытие окна по циклам</h3><p class="mute" style="margin-top:0">Шкала — дни вокруг предполагаемой овуляции: яркие — лучшие дни, бледные — остальное основное окно. Сердечки — близость без защиты.</p>`+
-  Q.list.slice(-8).reverse().map(x=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b>Цикл с ${fmt(x.c.start)}</b><span style="background:${x.st[1]};color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600">${cap(x.st[0])}</span></div>${strip(x.c,x)}<div class="small">предполагаемая овуляция ${x.c.dist.confirmed?'':'≈ '}${fmt(x.c.dist.est)} · ${x.c.dist.src}</div><p class="small" style="margin:4px 0 0">${x.why}</p></div>`).join('')+
+  Q.list.slice(-8).reverse().map(x=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b>Цикл с ${fmt(x.c.start)}</b><span style="background:${x.st[1]};color:#fff;border-radius:999px;padding:2px 10px;font-size:calc(13px*var(--ts,1));font-weight:600">${cap(x.st[0])}</span></div>${strip(x.c,x)}<div class="small">предполагаемая овуляция ${x.c.dist.confirmed?'':'≈ '}${fmt(x.c.dist.est)} · ${x.c.dist.src}</div><p class="small" style="margin:4px 0 0">${x.why}</p></div>`).join('')+
   `<div class="hint">Из ${Q.done.length} завершённ${Q.done.length===1?'ого цикла':'ых циклов'}: очень хорошее покрытие — ${Q.vgood}, хорошее — ${Q.good1}, умеренное — ${Q.mod}, недостаточное — ${Q.low}.</div>`}
  else $('pHist').innerHTML='<p class="mute">История появится после первого цикла с отметками.</p>';
  // lengths
@@ -1445,7 +1546,7 @@ function examsAll(){const G={'Вы':[],'Муж':[]};
  return Object.entries(G).filter(([,l])=>l.length)}
 function renderExams(){const EX=examsAll();
  $('exams').innerHTML=EX.length?'':'<p class="small" style="margin:0">Сюда можно записать УЗИ, ЭхоГСГ, мазки, консультации — у себя и у мужа.</p>';
- $('exams').innerHTML+=EX.map(([who,list],gi)=>`<h3 style="margin:${gi?16:0}px 0 6px">${who}</h3><div class="plist">${list.map(([k,n,d,t,id])=>`<div class="r" style="align-items:flex-start"><span style="display:flex;gap:10px"><i style="flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:${MARK[k][0]}"></i><span><b style="font-weight:600">${esc(n)}</b><span class="small" style="display:block">${esc(t)}</span></span></span><span class="small" style="white-space:nowrap;text-align:end">${d}${id?`<button class="chip" data-exdel="${id}" style="display:block;margin:6px 0 0 auto;min-height:30px;padding:4px 10px;font-size:13px" aria-label="Удалить ${esc(n)}">×</button>`:''}</span></div>`).join('')}</div>`).join('');
+ $('exams').innerHTML+=EX.map(([who,list],gi)=>`<h3 style="margin:${gi?16:0}px 0 6px">${who}</h3><div class="plist">${list.map(([k,n,d,t,id])=>`<div class="r" style="align-items:flex-start"><span style="display:flex;gap:10px"><i style="flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:${MARK[k][0]}"></i><span><b style="font-weight:600">${esc(n)}</b><span class="small" style="display:block">${esc(t)}</span></span></span><span class="small" style="white-space:nowrap;text-align:end">${d}${id?`<button class="chip" data-exdel="${id}" style="display:block;margin:6px 0 0 auto;min-height:30px;padding:4px 10px;font-size:calc(13px*var(--ts,1))" aria-label="Удалить ${esc(n)}">×</button>`:''}</span></div>`).join('')}</div>`).join('');
  const F=S.seed&&S.seed.factors||FACTORS;
  $('factors').hidden=!F.rows.length;
  $('factors').innerHTML=F.rows.length?`<h3>Медицинские факторы</h3><div class="plist">${F.rows.map(([a,b])=>`<div class="r"><span><b style="font-weight:600">${a}</b><span class="small" style="display:block">${b}</span></span></div>`).join('')}</div>
@@ -1458,6 +1559,49 @@ $('showImp').onclick=()=>{$('impBox').hidden=!$('impBox').hidden};
 function importData(txt){const o=JSON.parse(txt);if(!o||!o.E)throw 0;for(const k in o.E){E[k]=o.E[k];saveDay(k)}S={...S,...(o.S||{})};saveSet();render()}
 $('doImp').onclick=()=>{try{importData($('impText').value);$('impText').value='';$('impBox').hidden=true;toast('Данные восстановлены')}catch(e){toast('Не получилось прочитать данные')}};
 
+
+/* ---------- точность прогноза и самонастройка ---------- */
+function renderAcc(){const A=accuracy().slice(-6).reverse(),T=M.tune||{},el=$('pAcc');
+ if(!A.length){el.hidden=true;return}el.hidden=false;
+ const abs=A.map(x=>Math.abs(x.err)),av=mean(abs),hit=abs.filter(x=>x<=1).length;
+ const w=e=>e===0?'точно в срок':`на ${Math.abs(e)} ${Math.abs(e)===1?'день':Math.abs(e)<5?'дня':'дней'} ${e>0?'позже':'раньше'}`;
+ el.innerHTML=`<h3>Точность прогноза</h3>
+ <div class="plist">${A.map(x=>`<div class="r"><span class="mute">${fmt(x.c.next)}${x.real?'':' <span class="small">(проверка задним числом)</span>'}</span><b style="font-weight:600;color:${Math.abs(x.err)<=1?'var(--fert)':Math.abs(x.err)<=3?'var(--gold)':'var(--rose)'}">${w(x.err)}</b></div>`).join('')}</div>
+ <p class="small" style="margin:8px 0 0">Месячные пришли в пределах ±1 дня от прогноза в ${hit} из ${A.length} циклов, средняя ошибка — ${nf(Math.round(av*10)/10)} дн.</p>
+ <div class="hint" style="margin-top:10px">${T.method?`<b>Прогноз подстраивается под вас.</b> Приложение проверило разные способы расчёта на ваших ${T.evals+3} циклах и выбрало самый точный — ${T.name} (ошибка в среднем ${nf(Math.round(T.mae*10)/10)} дн.${T.method!=='m8'&&T.maeBase-T.mae>=.1?`, против ${nf(Math.round(T.maeBase*10)/10)} у обычного среднего`:''}).${T.bias?` Прогноз стабильно ${T.bias>0?'опаздывал':'спешил'}, поэтому он сдвинут на ${nf(Math.round(Math.abs(T.bias)*10)/10)} дн. ${T.bias>0?'позже':'раньше'}.`:''}`:'<b>Прогноз будет подстраиваться под вас.</b> После 6 отмеченных циклов приложение начнёт проверять разные способы расчёта на вашей истории и выбирать самый точный.'}
+ ${T.lutP?` Ваша лютеиновая фаза по ЛГ-тестам и температуре — ${T.lutP} дн. (по ${T.luts.length} циклам), поэтому овуляция по календарю считается за ${T.lutP} дн. до месячных, а не за стандартные 14.`:' Когда будут ЛГ-тесты или температура хотя бы в 2 циклах, приложение узнает длину вашей лютеиновой фазы и уточнит дату овуляции по календарю.'}</div>`}
+/* ---------- лекарства по назначению врача: только расписание и отметки, без расчёта доз ---------- */
+const MEDS=()=>S.meds||[];
+function medOn(m,d){if(m.mode==='daily')return d>=(m.from||'0000');if(m.mode==='dates')return d>=m.from&&d<=m.to;
+ const c=cycleOf(d)||(M.cur&&d>=M.cur.start?M.cur:null);if(!c)return false;const n=diff(c.start,d)+1;return n>=+m.from&&n<=+m.to}
+const medsFor=d=>MEDS().filter(m=>medOn(m,d));
+const medSched=m=>m.mode==='daily'?`каждый день${m.from?' с '+fmt(m.from):''}`:m.mode==='dates'?`${fmtR(m.from,m.to)}`:`с ${m.from}-го по ${m.to}-й день цикла`;
+const medTaken=(m,d)=>(E[d]?.med||[]).includes(m.id);
+// сколько дней по плану и сколько отмечено — в текущем или последнем цикле с приёмом
+function medStat(m){const t=today();let c=M.cur;const span=cc=>{const a=cc.start,b=cc.next?add(cc.next,-1):t;const ds=[];for(let d=a;d<=b&&d<=t;d=add(d,1))if(medOn(m,d))ds.push(d);return ds};
+ let ds=c?span(c):[];if(!ds.length&&M.cyc.length>1){c=M.cyc[M.cyc.length-2];ds=span(c)}
+ if(m.mode!=='cd'){ds=[];const a=m.mode==='daily'?add(t,-29)>(m.from||'')?add(t,-29):(m.from||add(t,-29)):m.from,b=m.mode==='dates'&&m.to<t?m.to:t;for(let d=a;d<=b;d=add(d,1))if(medOn(m,d))ds.push(d)}
+ return{plan:ds.length,took:ds.filter(d=>medTaken(m,d)).length}}
+function toggleMed(id,d){const e=E[d]||(E[d]={});const a=e.med||[];e.med=a.includes(id)?a.filter(x=>x!==id):[...a,id];if(!e.med.length)e.med=null;saveDay(d);render()}
+function renderMeds(){const L=MEDS();
+ $('medList').innerHTML=L.length?`<div class="plist">${L.map(m=>{const st=medStat(m);return`<div class="r" style="align-items:flex-start"><span><b style="font-weight:600">${esc(m.name)}</b><span class="small" style="display:block">${medSched(m)}${m.dose?' · '+esc(m.dose):''}${st.plan?` · принято ${st.took} из ${st.plan} дн.`:''}</span></span><button class="chip" data-medel="${m.id}" style="flex:none">удалить</button></div>`}).join('')}</div>`:'<p class="small" style="margin:0">Например, «Дюфастон с 16-го по 25-й день цикла» или «Фолиевая кислота каждый день».</p>';
+ const td=medsFor(today());
+ $('medToday').innerHTML=td.length?`<div class="card"><h3>Сегодня по назначению</h3><div class="plist">${td.map(m=>{const on=medTaken(m,today());return`<div class="r"><span><b style="font-weight:600">${esc(m.name)}</b>${m.dose?`<span class="small" style="display:block">${esc(m.dose)}</span>`:''}</span><button class="chip" data-medtoday="${m.id}" aria-pressed="${on}" aria-label="${esc(m.name)}: ${on?'принято':'не принято'}">${on?'✓ Принято':'Принять'}</button></div>`}).join('')}</div></div>`:'';
+}
+function renderMedDay(){const L=medsFor(sel);$('s-med').hidden=!L.length;const box=$('c-med');
+ box.innerHTML=L.map(m=>`<button class="chip" data-k="${m.id}" aria-pressed="${medTaken(m,sel)}">${esc(m.name)}</button>`).join('');
+ box.onclick=ev=>{const b=ev.target.closest('.chip');if(b)toggleMed(b.dataset.k,sel)}}
+let medMode='cd';
+const setMedMode=k=>{medMode=k;$('medMode').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===k)));$('medCd').hidden=k!=='cd';$('medDt').hidden=k==='cd';$('medTo').parentNode.querySelectorAll('span')[1].hidden=$('medTo').hidden=k==='daily'};
+$('medAddBtn').onclick=()=>{$('medName').value='';$('medDose').value='';$('medCdFrom').value='';$('medCdTo').value='';$('medFrom').value=today();$('medTo').value='';setMedMode('cd');openSheet('medSheet')};
+$('medMode').onclick=e=>{const c=e.target.closest('.chip');if(c)setMedMode(c.dataset.k)};
+$('medSave').onclick=()=>{const name=$('medName').value.trim();if(!name)return toast('Напишите название');const m={id:'m'+Date.now().toString(36),name,dose:$('medDose').value.trim(),mode:medMode};
+ if(medMode==='cd'){const a=parseInt($('medCdFrom').value),b=parseInt($('medCdTo').value);if(!(a>=1&&b>=a&&b<=60))return toast('Укажите дни цикла: с какого по какой');m.from=a;m.to=b}
+ else if(medMode==='dates'){const a=$('medFrom').value,b=$('medTo').value;if(!a||!b||b<a)return toast('Укажите даты начала и конца');m.from=a;m.to=b}
+ else m.from=$('medFrom').value||today();
+ S.meds=[...MEDS(),m];saveSet();closeSheet('medSheet');toast('Лекарство добавлено')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-medel]');if(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='удалить?';return}S.meds=MEDS().filter(m=>m.id!==b.dataset.medel);saveSet();render();return}
+ const t=e.target.closest('[data-medtoday]');if(t)toggleMed(t.dataset.medtoday,today())});
 /* ---------- подробная сводка для врача: одни данные — и для PDF, и для текста ---------- */
 const dmy=d=>d?d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4):'—';
 const cday=(c,d)=>diff(c.start,d)+1;
@@ -1478,6 +1622,7 @@ function docData(){const t=today(),X=[];const age=ageNow();
    ...(pos.length?[['Положительный тест',pos.map(dmy).join(', ')]]:neg.length?[['Отрицательный тест',neg.map(dmy).join(', ')]]:[])],
    text:D.why});
  }
+ const ML=MEDS();if(ML.length)X.push({h:'Лекарства по назначению',rows:ML.map(m=>{const st=medStat(m);return[m.name+(m.dose?' — '+m.dose:''),medSched(m)+(st.plan?`; отмечено как принятое ${st.took} из ${st.plan} дн.`:'')]})});
  // УЗИ
  const usD=Object.keys(E).filter(d=>E[d].us&&(E[d].us.mm||E[d].us.rupt||E[d].us.from)).sort().reverse().slice(0,20);
  if(usD.length)X.push({h:'УЗИ-мониторинг',table:{head:['Дата','День цикла','Яичник','Фолликул','Заключение'],rows:usD.map(d=>{const u=E[d].us,cc=cycOf(d);return[dmy(d),cc?cday(cc,d)+'-й':'—',u.side==='l'?'левый':u.side==='r'?'правый':'—',u.mm?u.mm+' мм':'—',[u.rupt?'фолликул лопнул':'',u.from&&u.to?`близость ${dmy(u.from)}–${dmy(u.to)} (врач)`:''].filter(Boolean).join('; ')||'—']})}});
@@ -1515,10 +1660,10 @@ function docData(){const t=today(),X=[];const age=ageNow();
 function cycOf(d){let r=null;for(const c of M.cyc)if(c.start<=d)r=c;return r}
 function docHTML(){const td='padding:5px 8px;border-bottom:1px solid #eee;vertical-align:top';
  return`<h1 style="font-size:26px;margin:0 0 4px">Сводка для врача</h1><div style="color:#666;margin-bottom:12px">${dmy(today())} · приложение «Мой цикл»</div>`+
- docData().map(s=>`<h2 style="font-size:17px;margin:20px 0 6px">${s.h}</h2>`+
+ docData().map(s=>`<h2 style="font-size:calc(17px*var(--ts,1));margin:20px 0 6px">${s.h}</h2>`+
   (s.rows?`<table style="width:100%;border-collapse:collapse">${s.rows.map(([a,b])=>`<tr><td style="${td};color:#555;width:38%">${a}</td><td style="${td}">${b}</td></tr>`).join('')}</table>`:'')+
-  (s.table?`<table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="color:#666">${s.table.head.map(h=>`<td style="padding:5px 8px;border-bottom:1px solid #ccc">${h}</td>`).join('')}</tr>${s.table.rows.map(r=>`<tr>${r.map(v=>`<td style="${td}">${v}</td>`).join('')}</tr>`).join('')}</table>`:'')+
-  (s.text?`<p style="margin:6px 0 0;color:#444;font-size:13px">${s.text}</p>`:'')).join('')}
+  (s.table?`<table style="width:100%;border-collapse:collapse;font-size:calc(13px*var(--ts,1))"><tr style="color:#666">${s.table.head.map(h=>`<td style="padding:5px 8px;border-bottom:1px solid #ccc">${h}</td>`).join('')}</tr>${s.table.rows.map(r=>`<tr>${r.map(v=>`<td style="${td}">${v}</td>`).join('')}</tr>`).join('')}</table>`:'')+
+  (s.text?`<p style="margin:6px 0 0;color:#444;font-size:calc(13px*var(--ts,1))">${s.text}</p>`:'')).join('')}
 function docSummary(){const L=['Сводка для врача — '+dmy(today())];
  docData().forEach(s=>{L.push('',s.h.toUpperCase());(s.rows||[]).forEach(([a,b])=>L.push(`${a}: ${b}`));if(s.table)s.table.rows.forEach(r=>L.push('- '+r.map((v,i)=>i?`${s.table.head[i].toLowerCase()} ${v}`:v).join('; ')));if(s.text)L.push(s.text)});
  return L.join('\n')}
@@ -1612,7 +1757,7 @@ const numIn=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x
 function renderAddLab(){const q=$('addLabQ').value.trim().toLowerCase();
  const list=allLab().filter(x=>x[5]===addWho&&x[0]!=='hcg'&&(!q||x[1].toLowerCase().includes(q)));
  $('addLabList').innerHTML=list.length?list.map(x=>{const n=labVals(x[0]).length;
-  return`<button class="lrow" data-pick="${x[0]}"><span class="ln"><b>${esc(x[1])}</b><span class="small">${esc(x[2])}${n?` · внесено: ${n}`:''}</span></span><span class="small" style="color:var(--fert);font-weight:600">${n?'открыть':'внести'}</span></button>`}).join('')
+  return`<button class="lrow" data-pick="${x[0]}"><span class="ln"><b>${esc(x[1])}</b><span class="small">${esc(x[2])}${n?` · внесено: ${n}`:''}</span></span><span class="small" style="color:var(--fert);font-weight:600;flex:none;white-space:nowrap">${n?'открыть':'внести'}</span></button>`}).join('')
   :'<p class="small" style="margin:0">Ничего не нашлось — создайте свой анализ ниже.</p>'}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-addlab]');if(!b)return;
  addWho=b.dataset.addlab;$('addLabTitle').textContent=addWho==='me'?'Мой анализ':'Анализ мужа';$('addLabQ').value='';
@@ -1695,6 +1840,12 @@ $('fbSend').onclick=async()=>{const t=$('fbText').value.trim();if(!t)return toas
 function applyExt(){$('extCh').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===(S.showExt?'1':'0'))))}
 $('extCh').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;S.showExt=c.dataset.k==='1';saveSet();applyExt();render()};
 applyExt();
+
+/* ---------- размер текста ---------- */
+function sysTS(){try{const d=document.createElement('div');d.style.cssText='position:absolute;visibility:hidden;font:-apple-system-body';document.body.appendChild(d);const px=parseFloat(getComputedStyle(d).fontSize);d.remove();const ok=CSS.supports('font','-apple-system-body');return ok&&px?Math.min(1.3,Math.max(1,px/17)):1}catch(e){return 1}}
+function applyTS(){const k=S.ts||'auto',v=k==='auto'?sysTS():+k;document.documentElement.style.setProperty('--ts',String(Math.round(v*100)/100));$('tsCh').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===k)))}
+$('tsCh').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;S.ts=c.dataset.k;saveSet();applyTS();render()};
+applyTS();window.addEventListener('pageshow',applyTS);document.addEventListener('visibilitychange',()=>{if(!document.hidden)applyTS()});
 const TITLES={today:'Сегодня',cal:'Календарь',stats:'Аналитика',plan:'Планирование',set:'Настройки'};let prevTab='today';
 function go(v){if(v!=='set')prevTab=v;tab=v;$('gearBtn').setAttribute('aria-pressed',v==='set');if(v==='today')requestAnimationFrame(phScroll);$('title').textContent=TITLES[v];document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$('fab').hidden=v==='plan'||v==='set';window.scrollTo({top:0});if(v==='stats')drawBBT()}
 document.querySelector('nav.tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
