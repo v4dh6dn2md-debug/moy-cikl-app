@@ -191,8 +191,7 @@ section.view{display:none}section.view.on{display:block}
   <div id="medToday"></div>
   <div id="hintCard"></div>
   <div id="pregWeek"></div>
-  <div id="dueHome"></div>
-  <div id="bkHome"></div>
+  <div class="card" id="remHome" hidden><h3>Напоминания</h3><div id="dueHome"></div><div id="bkHome"></div></div>
 </section>
 
 
@@ -244,28 +243,33 @@ section.view{display:none}section.view.on{display:block}
 
 <style>
 .bars .r{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;gap:8px;align-items:center;margin:8px 0;font-size:calc(14px*var(--ts,1))}
+details.fold>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:calc(17px*var(--ts,1));min-height:28px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .small{font-weight:400;margin-inline-start:auto;text-align:end}
+details.fold>summary::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.45;flex:none;margin:-4px 2px 0 0;transition:transform .2s}
+details.fold[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details.fold[open]>summary{margin-bottom:10px}
+.hrow{border-top:.5px solid var(--line)}
+.hrow>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:10px 0;cursor:pointer}
+.hrow>summary::-webkit-details-marker{display:none}
+.hrow .bd{flex:none;border-radius:999px;padding:2px 10px;font-size:calc(13px*var(--ts,1));font-weight:600;color:#fff;white-space:nowrap}
 .bars .t{height:12px;border-radius:6px;background:var(--card2);position:relative;overflow:hidden}
 .bars .t i{position:absolute;inset:0 auto 0 0;border-radius:6px}
 #bbt{width:100%;height:220px;display:block}
 </style>
 <section class="view" id="v-stats">
-  <h2>Циклы</h2>
-  <div class="tiles" id="tiles"></div>
   <h2>Овуляция и окно</h2>
   <div class="card" id="pCur"></div>
   <div class="card" id="pAcc" hidden></div>
-  <div class="card" id="factors"></div>
-  <div class="card" id="pHist"></div>
+  <h2>Циклы</h2>
+  <div class="tiles" id="tiles"></div>
   <h2>Базальная температура</h2>
   <div class="card"><svg id="bbt" aria-label="График базальной температуры текущего цикла"></svg><p class="small" id="bbtNote" style="margin:6px 0 0"></p></div>
   <h2>Кривая ЛГ</h2>
   <div class="card"><svg id="lhChart" style="width:100%;height:150px;display:block" aria-label="Кривая ЛГ-тестов текущего цикла"></svg><p class="small" id="lhNote" style="margin:6px 0 0"></p></div>
-  <h2>Длина циклов</h2>
-  <div class="card bars" id="lenBars"></div>
-  <h2>Овуляция по циклам</h2>
-  <div class="card plist" id="ovList"></div>
-  <h2>Частые симптомы</h2>
-  <div class="card bars" id="symBars"></div>
+  <h2>История циклов</h2>
+  <div class="card" id="pHist"></div>
+  <details class="card fold" id="symWrap"><summary>Частые симптомы<span class="small" id="symSum"></span></summary><div class="bars" id="symBars"></div></details>
   <p class="small" style="margin:0 4px">Даты овуляции — оценки, кроме подтверждённых на УЗИ. Фертильное окно учитывает, что сперматозоиды живут до 5 суток, а яйцеклетка — около 12–24 часов; лучшие дни — 2 дня до вероятной овуляции и её день (Wilcox и соавт., 1995). Приложение не считает личный процент беременности: для этого нужна медицинская модель и обследование. Это не диагноз — решения принимайте с врачом.</p>
 </section>
 
@@ -284,33 +288,37 @@ textarea.code{width:100%;font:calc(13px*var(--ts,1))/1.4 ui-monospace,monospace}
   <div class="card" id="testCard"></div>
   <h2>Лекарства по назначению</h2>
   <div class="card" id="medCard"><div id="medList"></div><button class="btn" id="medAddBtn" style="width:100%;margin-top:10px">+ Добавить лекарство</button><button class="btn" id="medIcs" style="width:100%;margin-top:8px" hidden>Напоминания в Календарь iPhone</button><p class="small" style="margin:8px 0 0">Вносите то, что назначил врач. Приложение не подбирает и не считает дозы — только напоминает, в какие дни приём, и отмечает, что принято.</p></div>
-  <h2>Сколько пытаемся</h2>
-  <div class="card" id="tryCard"></div>
   <h2>Анализы</h2>
   <div id="dueCard"></div>
   <div id="sugCard"></div>
-  <div class="card"><h3>Вы</h3><div id="labsMe"></div></div>
-  <div class="card"><h3>Муж</h3><div id="labsHim"></div></div>
+  <details class="card fold" id="labsMeW"><summary>Вы<span class="small" id="labsMeS"></span></summary><div id="labsMe"></div></details>
+  <details class="card fold" id="labsHimW"><summary>Муж<span class="small" id="labsHimS"></span></summary><div id="labsHim"></div></details>
+  <details class="card fold" id="factors" hidden></details>
   <p class="small" style="margin:-4px 4px 0">Нажмите на анализ, чтобы увидеть график, внести новый результат и настроить напоминание.</p>
   <h2>Другие обследования</h2>
-  <div class="card"><div id="exams"></div><button class="btn" id="exAddBtn" style="width:100%;margin-top:10px">+ Добавить обследование</button></div>
+  <div class="card"><details class="fold" id="exFold"><summary>Обследования<span class="small" id="exSum"></span></summary><div id="exams"></div></details><button class="btn" id="exAddBtn" style="width:100%;margin-top:10px">+ Добавить обследование</button></div>
   <h2>Для врача</h2>
   <div class="card"><p class="mute" style="margin-top:0">Циклы, анализы с динамикой и обследования — одним файлом.</p><button class="btn pri" id="pdfBtn" style="width:100%">Скачать PDF для врача</button><button class="btn" id="copyDoc" style="width:100%;margin-top:8px">Скопировать сводку текстом</button></div>
   <p class="small" style="margin:0 4px">Расчёты — ориентир по средним данным. Приложение не ставит диагнозы и не заменяет врача.</p>
+  <h2>Сколько пытаемся</h2>
+  <div class="card" id="tryCard"></div>
 </section>
 <section class="view" id="v-set">
   <div id="notifWrap" hidden><h2>Уведомления</h2>
   <div class="card" id="notifCard"></div></div>
-  <h2>Цикл и оформление</h2>
+  <h2>Оформление</h2>
   <div class="card">
     <div style="padding:4px 0 12px;border-bottom:.5px solid var(--line)"><div style="margin-bottom:8px">Размер текста</div><div class="chips" id="tsCh"><button class="chip" data-k="auto">Как в iPhone</button><button class="chip" data-k="1">Обычный</button><button class="chip" data-k="1.15">Крупный</button><button class="chip" data-k="1.3">Очень крупный</button></div><p class="small" style="margin:8px 0 0">«Как в iPhone» берёт размер из Настроек → Экран и яркость → Размер текста.</p></div>
     <div style="padding:4px 0 12px;border-bottom:.5px solid var(--line)"><div style="margin-bottom:8px">Календарь</div><div class="chips" id="extCh"><button class="chip" data-k="0">Основной прогноз</button><button class="chip" data-k="1">С расширенным диапазоном</button></div><p class="small" style="margin:8px 0 0">Расширенный диапазон — светлые дни, фертильные только при смещении овуляции.</p></div>
-    <div style="padding:4px 0 12px;border-bottom:.5px solid var(--line)"><div style="margin-bottom:8px">Оформление</div><div class="chips" id="themeCh"><button class="chip" data-k="auto">Как в iPhone</button><button class="chip" data-k="light">Светлое</button><button class="chip" data-k="dark">Тёмное</button></div></div>
+    <div style="padding:4px 0 4px"><div style="margin-bottom:8px">Тема</div><div class="chips" id="themeCh"><button class="chip" data-k="auto">Как в iPhone</button><button class="chip" data-k="light">Светлое</button><button class="chip" data-k="dark">Тёмное</button></div></div>
+  </div>
+  <h2>Цикл</h2>
+  <div class="card">
     <label class="sw" style="border-bottom:.5px solid var(--line)"><span>Режим беременности</span><input type="checkbox" id="pregSw"><i></i></label>
     <div class="set" id="pregLmpRow"><label for="pregLmp">Первый день последних месячных</label><input type="date" id="pregLmp"></div>
     <div class="set"><label for="sLen">Обычная длина цикла, дней</label><input type="number" id="sLen" min="18" max="60" inputmode="numeric"></div>
     <div class="set"><label for="sPer">Длительность месячных, дней</label><input type="number" id="sPer" min="1" max="12" inputmode="numeric"></div>
-    <div class="set"><label for="sLut">От овуляции до месячных, дней <span class="small" style="display:block">14 — стандарт: при цикле 28 дней овуляция на 14-й день</span></label><input type="number" id="sLut" min="9" max="18" inputmode="numeric"></div>
+    <div class="set"><label for="sLut">От овуляции до месячных, дней <span class="small" id="lutHint" style="display:block">14 — стандарт: при цикле 28 дней овуляция на 14-й день</span></label><input type="number" id="sLut" min="9" max="18" inputmode="numeric"></div>
     <div class="set"><label for="sGrow">Рост фолликула, мм в сутки <span class="small" style="display:block">для расчёта по УЗИ; обычно 1,5–2</span></label><input type="text" id="sGrow" inputmode="decimal" placeholder="1,5"></div>
     <div class="set"><label for="sBirth">Дата рождения<span class="small" id="ageNow" style="display:block">не указана</span></label><input type="date" id="sBirth"></div>
     <div class="set"><label for="sTry">Начали пытаться</label><input type="date" id="sTry"></div>
@@ -625,7 +633,7 @@ function model(){
  const luts=cyc.filter(c=>c.next&&c.marks.ov).map(c=>diff(c.marks.ov,c.next)).filter(x=>x>=9&&x<=18);
  // своя лютеиновая фаза — по циклам, где овуляцию видно по ЛГ-тесту, температуре, слизи или УЗИ; иначе 14 дней, как считают гинекологи
  const lutP=luts.length>=2?Math.min(16,Math.max(10,Math.round(median(luts)))):null;
- const lut=+S.lut||lutP||14;tune.lutP=lutP;tune.luts=luts;
+ const lut=(S.lutManual&&+S.lut)||lutP||+S.lut||14;tune.lutP=lutP;tune.luts=luts;
  cyc.forEach(c=>{c.dist=ovDist(c,avgLen,lenSd,lut)});
  const cur=cyc[cyc.length-1]||null;
  let nextStart=cur?add(cur.start,Math.round(avgLen)):null;
@@ -766,7 +774,7 @@ const level=t=>TIER[t||'low'];
 
 /* ---------- render ---------- */
 
-function render(){if(!S.seed&&Object.keys(LABSEED).length){S.seed={labs:LABSEED,exams:EXAMS,factors:FACTORS,sconc:SCONC};saveSet()}model();logPred();renderHist();$('pregCard').innerHTML=pregPrompt();renderHero();renderToday();renderCal();renderDayCard();renderStats();renderPlan();renderLabs();if(typeof renderMeds==='function')renderMeds();renderNotif();drawLHCurve();renderPregSet();if(typeof renderBackup==='function')renderBackup();if(typeof renderOnb==='function')renderOnb();if(typeof applyTheme==='function')applyTheme();if(!pregOn())$('pregWeek').innerHTML='';if(!$('labSheet').hidden)renderLabSheet()}
+function render(){if(!S.seed&&Object.keys(LABSEED).length){S.seed={labs:LABSEED,exams:EXAMS,factors:FACTORS,sconc:SCONC};saveSet()}model();logPred();renderHist();$('pregCard').innerHTML=pregPrompt();renderHero();renderToday();renderCal();renderDayCard();renderStats();renderPlan();renderLabs();if(typeof renderMeds==='function')renderMeds();renderNotif();drawLHCurve();renderPregSet();if(typeof renderBackup==='function')renderBackup();if(typeof updRem==='function')updRem();if(typeof renderOnb==='function')renderOnb();if(typeof applyTheme==='function')applyTheme();if(!pregOn())$('pregWeek').innerHTML='';if(!$('labSheet').hidden)renderLabSheet()}
 
 /* ---------- helpers ---------- */
 const ICON={drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',heart:'<path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z"/>',lh:'<rect x="9" y="3" width="6" height="18" rx="2"/><path d="M9 9h6M9 13h6"/>',temp:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>',sym:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14s1.2 1.8 3.5 1.8 3.5-1.8 3.5-1.8M9.5 10h.01M14.5 10h.01"/>'};
@@ -1172,9 +1180,11 @@ function renderLabs(){const t=today();
  const list=w=>{const h=allLab().filter(x=>x[5]===w).map(x=>row(x[0])).join('');
   return(h||`<p class="small" style="margin:0 0 10px">${w==='me'?'Добавьте свои анализы — приложение сравнит их с нормой и покажет, лучше стало или хуже.':'Сюда можно внести спермограмму и другие анализы мужа.'}</p>`)+`<button class="btn" data-addlab="${w}" style="width:100%;margin-top:${h?10:0}px">+ Добавить анализ</button>`};
  $('labsMe').innerHTML=list('me');$('labsHim').innerHTML=list('him');
+ for(const[w,id]of[['me','labsMe'],['him','labsHim']]){const L=allLab().filter(x=>x[5]===w).filter(x=>labVals(x[0]).length);const bad=L.filter(x=>{const v=labVals(x[0]);const st=stat(x[0],v[v.length-1].v);return st[0]!=='норма'&&st[0]!=='—'}).length;
+  $(id+'S').textContent=L.length?`${L.length} анализ${L.length%10===1&&L.length%100!==11?'':[2,3,4].includes(L.length%10)&&![12,13,14].includes(L.length%100)?'а':'ов'}${bad?` · вне нормы: ${bad}`:''}`:'пока нет';if(!L.length)$(id+'W').open=true}
  // пора обследоваться
  const all=allLab().map(x=>[x,dueDate(x[0])]).filter(([,d])=>d).sort((a,b)=>a[1]<b[1]?-1:1);const due=all.filter(([,d])=>d<=add(t,14));
- $('dueCard').innerHTML=all.length?`<div class="card"><h3>Напоминания</h3><p class="small" style="margin:-4px 0 4px">Ставятся сами там, где анализ был не в норме, по общепринятым срокам. Ненужное уберите крестиком.</p>${all.map(([x,d])=>{const s=(S.rem||{})[x[0]]?null:sugFor(x[0]);return`<div style="padding:11px 0;border-top:.5px solid var(--line)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-weight:600">${s?s.title:x[1]}${x[5]==='him'&&!s?' <span class="small">(муж)</span>':''}</b><span style="display:flex;align-items:center;gap:8px"><b style="color:${d<=t?'#ff6f91':'var(--ink)'};white-space:nowrap">${d<=t?'пора':fmt(d)}</b><button class="x" data-remoff="${x[0]}" aria-label="Убрать напоминание">×</button></span></div>${s?`<p class="small" style="margin:4px 0 0">${s.why}</p>`:''}</div>`}).join('')}<button class="btn" id="icsAll" style="width:100%;margin-top:10px">Добавить все в Календарь</button></div>`:'';
+ const dOpen=$('dueCard').querySelector('details')?.open;$('dueCard').innerHTML=all.length?`<details class="card fold"${dOpen?' open':''}><summary>Напоминания<span class="small">${due.length?`<b style="color:#ff6f91;font-weight:700">пора: ${due.length}</b> · `:''}всего ${all.length}</span></summary><p class="small" style="margin:-4px 0 4px">Ставятся сами там, где анализ был не в норме, по общепринятым срокам. Ненужное уберите крестиком.</p>${all.map(([x,d])=>{const s=(S.rem||{})[x[0]]?null:sugFor(x[0]);return`<div style="padding:11px 0;border-top:.5px solid var(--line)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="font-weight:600">${s?s.title:x[1]}${x[5]==='him'&&!s?' <span class="small">(муж)</span>':''}</b><span style="display:flex;align-items:center;gap:8px"><b style="color:${d<=t?'#ff6f91':'var(--ink)'};white-space:nowrap">${d<=t?'пора':fmt(d)}</b><button class="x" data-remoff="${x[0]}" aria-label="Убрать напоминание">×</button></span></div>${s?`<p class="small" style="margin:4px 0 0">${s.why}</p>`:''}</div>`}).join('')}<button class="btn" id="icsAll" style="width:100%;margin-top:10px">Добавить все в Календарь</button></details>`:'';
  $('dueHome').innerHTML=due.length?`<button class="cellrow" onclick="" data-go="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg><span>Пора обследоваться: ${due.map(([x])=>x[1]).slice(0,2).join(', ')}${due.length>2?' и ещё '+(due.length-2):''}</span></button>`:'';
  $('sugCard').innerHTML='';
  $('dueCount').textContent=due.length?`${due.length}`:'';$('dueCount').hidden=!due.length;
@@ -1495,21 +1505,11 @@ function renderStats(){
  else $('pCur').innerHTML='<p class="mute">Нужна хотя бы одна отметка месячных.</p>';
  renderAcc();
  const Q=quality();
- if(Q.list.length){
-  $('pHist').innerHTML=`<h3>Покрытие окна по циклам</h3><p class="mute" style="margin-top:0">Шкала — дни вокруг предполагаемой овуляции: яркие — лучшие дни, бледные — остальное основное окно. Сердечки — близость без защиты.</p>`+
-  Q.list.slice(-8).reverse().map(x=>`<div style="padding:12px 0;border-top:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b>Цикл с ${fmt(x.c.start)}</b><span style="background:${x.st[1]};color:#fff;border-radius:999px;padding:2px 10px;font-size:calc(13px*var(--ts,1));font-weight:600">${cap(x.st[0])}</span></div>${strip(x.c,x)}<div class="small">предполагаемая овуляция ${x.c.dist.confirmed?'':'≈ '}${fmt(x.c.dist.est)} · ${x.c.dist.src}</div><p class="small" style="margin:4px 0 0">${x.why}</p></div>`).join('')+
-  `<div class="hint">Из ${Q.done.length} завершённ${Q.done.length===1?'ого цикла':'ых циклов'}: очень хорошее покрытие — ${Q.vgood}, хорошее — ${Q.good1}, умеренное — ${Q.mod}, недостаточное — ${Q.low}.</div>`}
- else $('pHist').innerHTML='<p class="mute">История появится после первого цикла с отметками.</p>';
- // lengths
- const ls=closed.slice(-12);const mx=Math.max(40,...ls.map(c=>c.len));
- $('lenBars').innerHTML=ls.length?ls.map(c=>`<div class="r"><span>${fmt(c.start)}</span><div class="t"><i style="width:${c.len/mx*100}%;background:${Math.abs(c.len-M.avgLen)>5?'var(--gold)':'var(--rose)'}"></i></div><b>${c.len}</b></div>`).join(''):'<p class="mute">Появится после первого завершённого цикла.</p>';
- // ovulation list
- const ol=M.cyc.slice(-8).reverse();
- $('ovList').innerHTML=ol.length?ol.map(c=>{const D=c.dist;return`<div class="r"><span style="min-width:0">Цикл с ${fmt(c.start)}<span class="small" style="display:block">${D.src} · надёжность: ${D.conf}<br>возможно ${fmtR(D.range.from,D.range.to)}</span></span><b style="white-space:nowrap;font-weight:600">${D.confirmed?'':'≈ '}${diff(c.start,D.est)+1}-й день</b></div>`}).join(''):'<p class="mute">Появится после отметок месячных.</p>';
+ renderHistory(Q);
  // symptoms
  const cnt={};Object.values(E).forEach(e=>(e.sym||[]).forEach(s=>cnt[s]=(cnt[s]||0)+1));
  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6);const sm=top[0]?.[1]||1;
- $('symBars').innerHTML=top.length?top.map(([k,v])=>`<div class="r"><span>${OPT.sym.find(x=>x[0]===k)?.[1]||esc(k)}</span><div class="t"><i style="width:${v/sm*100}%;background:var(--fert)"></i></div><b>${v}</b></div>`).join(''):'<p class="mute">Пока ничего не отмечено.</p>';
+ $('symWrap').hidden=!top.length;$('symSum').textContent=top.length?top.slice(0,2).map(([k])=>(OPT.sym.find(x=>x[0]===k)?.[1]||k).toLowerCase()).join(', '):'';$('symBars').innerHTML=top.length?top.map(([k,v])=>`<div class="r"><span>${OPT.sym.find(x=>x[0]===k)?.[1]||esc(k)}</span><div class="t"><i style="width:${v/sm*100}%;background:var(--fert)"></i></div><b>${v}</b></div>`).join(''):'<p class="mute">Пока ничего не отмечено.</p>';
  drawBBT();
 }
 function drawBBT(){
@@ -1547,12 +1547,13 @@ function renderPlan(){renderExams();
  else $('tryCard').innerHTML='<p class="mute">Укажите в <a href="#" data-goset style="color:var(--fert)">настройках</a> дату, когда начали пытаться, — здесь появится счётчик.</p>';
 
  for(const[id,k]of[['sLen','len'],['sPer','per'],['sLut','lut'],['sTry','tryStart']])if(document.activeElement!==$(id))$(id).value=S[k]??'';
+ {const T=M.tune||{};$('lutHint').textContent=S.lutManual?'указано вручную — очистите поле, чтобы приложение считало само':T.lutP?`по вашим ЛГ-тестам и температуре — ${T.lutP} дн.; приложение использует это значение`:'14 — стандарт; по ЛГ-тестам или температуре приложение уточнит его само';if(!S.lutManual&&document.activeElement!==$('sLut'))$('sLut').value=M.lut}
  if(document.activeElement!==$('sBirth'))$('sBirth').value=S.birth||'';$('sBirth').max=t;{const a=ageNow();$('ageNow').textContent=a?`${a} ${plural(a,['год','года','лет'])}`:'не указана'}
  if(document.activeElement!==$('sGrow'))$('sGrow').value=S.grow?String(S.grow).replace('.',','):'';
 }
 $('sBirth').onchange=()=>{const v=$('sBirth').value;if(v&&v>today())return toast('Дата рождения не может быть в будущем');S.birth=v;if(v)delete ageNow();saveSet();render()};
 $('sGrow').onchange=()=>{const v=parseFloat($('sGrow').value.replace(',','.'));S.grow=v>0.5&&v<4?v:'';saveSet();render()};
-for(const[id,k,num]of[['sLen','len',1],['sPer','per',1],['sLut','lut',1],['sTry','tryStart',0]])$(id).onchange=()=>{const v=$(id).value;S[k]=num?(v===''?'':+v):v;saveSet();render()};
+for(const[id,k,num]of[['sLen','len',1],['sPer','per',1],['sLut','lut',1],['sTry','tryStart',0]])$(id).onchange=()=>{const v=$(id).value;S[k]=num?(v===''?'':+v):v;if(k==='lut')S.lutManual=v!=='';saveSet();render()};
 
 
 const EXAMS=[];
@@ -1563,12 +1564,13 @@ function examsAll(){const G={'Вы':[],'Муж':[]};
  (S.examsAdd||[]).slice().sort((a,b)=>a.d<b.d?1:-1).forEach(x=>(G[x.who]||(G[x.who]=[])).push([x.k,x.n,fmt(x.d)+' '+P(x.d).getFullYear(),x.t,x.id]));
  return Object.entries(G).filter(([,l])=>l.length)}
 function renderExams(){const EX=examsAll();
+ {const n=EX.reduce((t,[,l])=>t+l.length,0),w=EX.reduce((t,[,l])=>t+l.filter(x=>x[0]==='warn').length,0);$('exSum').textContent=n?`${n}${w?` · обсудить: ${w}`:''}`:'нет записей';if(!n)$('exFold').open=true}
  $('exams').innerHTML=EX.length?'':'<p class="small" style="margin:0">Сюда можно записать УЗИ, ЭхоГСГ, мазки, консультации — у себя и у мужа.</p>';
  $('exams').innerHTML+=EX.map(([who,list],gi)=>`<h3 style="margin:${gi?16:0}px 0 6px">${who}</h3><div class="plist">${list.map(([k,n,d,t,id])=>`<div class="r" style="align-items:flex-start"><span style="display:flex;gap:10px"><i style="flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:${MARK[k][0]}"></i><span><b style="font-weight:600">${esc(n)}</b><span class="small" style="display:block">${esc(t)}</span></span></span><span class="small" style="white-space:nowrap;text-align:end">${d}${id?`<button class="chip" data-exdel="${id}" style="display:block;margin:6px 0 0 auto;min-height:30px;padding:4px 10px;font-size:calc(13px*var(--ts,1))" aria-label="Удалить ${esc(n)}">×</button>`:''}</span></div>`).join('')}</div>`).join('');
  const F=S.seed&&S.seed.factors||FACTORS;
  $('factors').hidden=!F.rows.length;
- $('factors').innerHTML=F.rows.length?`<h3>Медицинские факторы</h3><div class="plist">${F.rows.map(([a,b])=>`<div class="r"><span><b style="font-weight:600">${a}</b><span class="small" style="display:block">${b}</span></span></div>`).join('')}</div>
-  <div class="hint">Эти обследования — для вас и врача. Приложение не умножает и не уменьшает оценки на поправки по анализам: даты и покрытие окна считаются только по отметкам цикла.</div>`:''}
+ const fo=$('factors').open;$('factors').innerHTML=F.rows.length?`<summary>Медицинские факторы<span class="small">${F.rows.length}</span></summary><div class="plist">${F.rows.map(([a,b])=>`<div class="r"><span><b style="font-weight:600">${a}</b><span class="small" style="display:block">${b}</span></span></div>`).join('')}</div>
+  <div class="hint">Эти обследования — для вас и врача. Приложение не умножает и не уменьшает оценки на поправки по анализам: даты и покрытие окна считаются только по отметкам цикла.</div>`:'';$('factors').open=fo}
 
 async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg)}catch(e){const b=$('copyBox');b.hidden=false;b.value=txt;b.focus();b.select();toast('Не получилось скопировать — выделите текст в поле ниже')}}
 $('copyDoc').onclick=()=>copy(docSummary(),'Сводка скопирована');
@@ -1591,6 +1593,19 @@ function renderAcc(){const A=accuracy().slice(-6).reverse(),T=M.tune||{},el=$('p
  <p class="small" style="margin:6px 2px 0">✓ — в день прогноза, +1 — позже на день, −1 — раньше.${anyBack?' * — проверка задним числом: как сработал бы прогноз.':''}</p>
  <details class="how" style="margin-top:10px"><summary>${T.method?'Прогноз подстраивается под вас':'Как прогноз подстроится'}</summary><p class="small" style="margin:8px 0 0">${T.method?`Приложение проверило разные способы расчёта на ваших ${T.evals+3} циклах и выбрало самый точный — ${T.name} (ошибка ${nf(Math.round(T.mae*10)/10)} дн.${T.method!=='m8'&&T.maeBase-T.mae>=.1?` против ${nf(Math.round(T.maeBase*10)/10)} у обычного среднего`:''}).${T.bias?` Прогноз стабильно ${T.bias>0?'опаздывал':'спешил'}, поэтому он сдвинут на ${nf(Math.round(Math.abs(T.bias)*10)/10)} дн. ${T.bias>0?'позже':'раньше'}.`:''}`:'После 6 отмеченных циклов приложение начнёт проверять разные способы расчёта на вашей истории и выбирать самый точный.'}
  ${T.lutP?` Ваша лютеиновая фаза — ${T.lutP} дн. (по ${T.luts.length} циклам с ЛГ-тестами или температурой), поэтому овуляция по календарю считается за ${T.lutP} дн. до месячных.`:' Когда ЛГ-тесты или температура будут хотя бы в 2 циклах, приложение узнает длину вашей лютеиновой фазы и уточнит дату овуляции.'}</p></details>`}
+
+/* ---------- история циклов: одна строка на цикл, подробности — по нажатию ---------- */
+function renderHistory(Q){const el=$('pHist');const cs=M.cyc.slice().reverse();
+ if(!cs.length){el.innerHTML='<p class="mute" style="margin:0">История появится после отметок месячных.</p>';return}
+ const MS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];const sd=d=>`${+d.slice(8)} ${MS[+d.slice(5,7)-1]}`;
+ const row=c=>{const A=attempt(c),D=c.dist,odd=c.len&&Math.abs(c.len-M.avgLen)>5;
+  const bd=A.sx.length?[cap(A.st[0]),A.st[1]]:!c.next?['идёт','rgba(127,127,127,.45)']:['нет отметок','rgba(127,127,127,.45)'];const src=D.how==='календарь'?'по календарю':D.how==='УЗИ, размер фолликула'?'по УЗИ':D.how==='УЗИ'?'УЗИ, подтверждена':'по '+({'ЛГ-тест':'ЛГ-тесту','температура':'температуре','слизь':'слизи'}[D.how]||D.how);
+  return`<details class="hrow"><summary><span style="flex:1;min-width:0"><b style="font-weight:600">${sd(c.start)}</b><span class="small"> · ${c.len?`<span style="${odd?'color:var(--gold);font-weight:600':''}">${c.len} дн.</span>`:'идёт'} · мес. ${c.per} дн.</span><span class="small" style="display:block">овуляция ${D.confirmed?'':'≈ '}${diff(c.start,D.est)+1}-й день · ${src}</span></span><span class="bd" style="background:${bd[1]}">${bd[0]}</span></summary>
+  <div style="padding:0 0 12px">${strip(c,A)}<p class="small" style="margin:6px 0 0">Источник: ${D.src}. Возможные даты овуляции ${fmtR(D.range.from,D.range.to)}, надёжность: ${D.conf}.${A.sx.length?' '+A.why:''}</p></div></details>`};
+ const first=cs.slice(0,6).map(row).join(''),rest=cs.slice(6);
+ el.innerHTML=`${Q.done.length?`<p class="small" style="margin:0 0 6px">Покрытие окна за ${Q.done.length} цикл${Q.done.length%10===1&&Q.done.length%100!==11?'':[2,3,4].includes(Q.done.length%10)&&![12,13,14].includes(Q.done.length%100)?'а':'ов'}: очень хорошее — ${Q.vgood}, хорошее — ${Q.good1}, умеренное — ${Q.mod}, недостаточное — ${Q.low}.</p>`:''}
+ <p class="small" style="margin:0 0 4px">Нажмите на цикл — покажу шкалу окна: яркие — лучшие дни, бледные — основное окно, сердечки — близость.</p>${first}
+ ${rest.length?`<details class="fold" style="border-top:.5px solid var(--line);padding-top:10px"><summary style="font-size:calc(15px*var(--ts,1))">Показать все<span class="small">ещё ${rest.length}</span></summary>${rest.map(row).join('')}</details>`:''}`}
 /* ---------- лекарства по назначению врача: только расписание и отметки, без расчёта доз ---------- */
 const MEDS=()=>S.meds||[];
 const MWD=['SU','MO','TU','WE','TH','FR','SA'],MWDN={MO:'пн',TU:'вт',WE:'ср',TH:'чт',FR:'пт',SA:'сб',SU:'вс'};const wdOf=d=>MWD[P(d).getDay()];
@@ -1838,7 +1853,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-exdel]');i
 const BK_DAYS=7;
 function bkDue(){const n=Object.keys(E).length;if(n<3)return false;const last=S.bkAt||0,snz=S.bkSnooze||0;return Date.now()-last>BK_DAYS*864e5&&Date.now()>snz}
 function renderBackup(){const w=$('bkWhen');if(w)w.textContent=S.bkAt?`Последняя копия: ${fmt(iso(new Date(S.bkAt)))}. Напомню сохранить снова через неделю.`:'Копия — это файл, который можно сохранить в «Файлы» или iCloud Drive. Из него всё восстанавливается одной кнопкой.';
- const h=$('bkHome');if(!h)return;h.innerHTML=bkDue()?`<div class="card"><h3>Пора сохранить копию</h3><p class="small" style="margin:-4px 0 10px">Раз в неделю сохраняйте данные в «Файлы» или iCloud — тогда они не пропадут, даже если забудете код или смените телефон.</p><div class="row"><button class="btn pri" data-bk="save">Сохранить</button><button class="btn" data-bk="later">Позже</button></div></div>`:''}
+ const h=$('bkHome');if(!h)return;h.innerHTML=bkDue()?`<div style="padding:10px 0 0;border-top:.5px solid var(--line);margin-top:6px"><b style="font-weight:600">Пора сохранить копию</b><p class="small" style="margin:2px 0 10px">Раз в неделю — в «Файлы» или iCloud, чтобы данные не пропали.</p><div class="row"><button class="btn pri" data-bk="save">Сохранить</button><button class="btn" data-bk="later">Позже</button></div></div>`:'';updRem()}
+function updRem(){const r=$('remHome');if(!r)return;const a=$('dueHome').innerHTML.trim(),b=$('bkHome').innerHTML.trim();r.hidden=!a&&!b;if(!a&&b)$('bkHome').firstElementChild?.style.setProperty('border-top','0')}
 async function bkSave(){const name=`moy-cikl-kopiya-${today()}.json`;const blob=new Blob([JSON.stringify({v:1,saved:new Date().toISOString(),E,S})],{type:'application/json'});
  try{if(!await saveFile(name,blob))throw 0;S.bkAt=Date.now();delete S.bkSnooze;saveSet();renderBackup();toast('Копия сохранена')}catch(e){if(e&&e.name==='AbortError')return;toast('Не получилось сохранить файл — скопируйте данные кнопкой ниже')}}
 $('bkSave').onclick=bkSave;
