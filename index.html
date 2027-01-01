@@ -1503,6 +1503,23 @@ function docHTML(){const td='padding:5px 8px;border-bottom:1px solid #eee;vertic
 function docSummary(){const L=['Сводка для врача — '+dmy(today())];
  docData().forEach(s=>{L.push('',s.h.toUpperCase());(s.rows||[]).forEach(([a,b])=>L.push(`${a}: ${b}`));if(s.table)s.table.rows.forEach(r=>L.push('- '+r.map((v,i)=>i?`${s.table.head[i].toLowerCase()} ${v}`:v).join('; ')));if(s.text)L.push(s.text)});
  return L.join('\n')}
+/* ---------- новогоднее оформление: только с 20 декабря по 10 января, потом выключается само ---------- */
+(function(){const t=today(),md=t.slice(5);if(!(md>='12-20'||md<='01-10'))return;
+ const yr=md>='12-20'?+t.slice(0,4)+1:+t.slice(0,4);
+ const st=document.createElement('style');st.textContent=`.aurora .sn{position:absolute;top:-4vh;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(150,120,225,.35),0 0 7px rgba(140,110,220,.6);animation:snowf linear infinite;will-change:transform}
+ @keyframes snowf{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),108vh,0)}}
+ @media (prefers-reduced-motion:reduce){.aurora .sn{display:none}}
+ #title .ny{display:inline-block;font-size:.5em;vertical-align:.9em;margin-inline-start:.15em;opacity:.8}`;
+ document.head.appendChild(st);
+ const a=document.querySelector('.aurora');if(a){const f=document.createDocumentFragment();
+  for(let i=0;i<22;i++){const s=document.createElement('b');s.className='sn';const z=4+Math.random()*5;
+   s.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;opacity:${.55+Math.random()*.4};animation-duration:${10+Math.random()*12}s;animation-delay:-${Math.random()*20}s;--dx:${(Math.random()*8-4).toFixed(1)}vw`;f.appendChild(s)}
+  a.appendChild(f)}
+ const h=$('title');const deco=()=>{if(h&&!h.querySelector('.ny')){const n=document.createElement('span');n.className='ny';n.textContent='❄︎';n.setAttribute('aria-hidden','true');h.appendChild(n)}};deco();
+ if(h)new MutationObserver(deco).observe(h,{childList:true});
+ const k='ny-'+yr;let seen=false;try{seen=localStorage.getItem(k)}catch(e){}
+ if(!seen){setTimeout(()=>{toast(`С Новым ${yr} годом! ✨ Пусть он будет тёплым и спокойным`);clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),4500)},1200);try{localStorage.setItem(k,'1')}catch(e){}}
+})();
 /* ---------- код-пароль: запрашивается при открытии и после 5 минут в фоне ---------- */
 const PIN_LEN=4;
 async function pinHash(p){const b=new TextEncoder().encode('moy-cikl:'+p);
