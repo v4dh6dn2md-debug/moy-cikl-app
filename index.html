@@ -282,6 +282,8 @@ textarea.code{width:100%;font:calc(13px*var(--ts,1))/1.4 ui-monospace,monospace}
 <section class="view" id="v-plan">
   <h2>Когда делать тест</h2>
   <div class="card" id="testCard"></div>
+  <h2>Лекарства по назначению</h2>
+  <div class="card" id="medCard"><div id="medList"></div><button class="btn" id="medAddBtn" style="width:100%;margin-top:10px">+ Добавить лекарство</button><button class="btn" id="medIcs" style="width:100%;margin-top:8px" hidden>Напоминания в Календарь iPhone</button><p class="small" style="margin:8px 0 0">Вносите то, что назначил врач. Приложение не подбирает и не считает дозы — только напоминает, в какие дни приём, и отмечает, что принято.</p></div>
   <h2>Сколько пытаемся</h2>
   <div class="card" id="tryCard"></div>
   <h2>Анализы</h2>
@@ -291,8 +293,6 @@ textarea.code{width:100%;font:calc(13px*var(--ts,1))/1.4 ui-monospace,monospace}
   <div class="card"><h3>Муж</h3><div id="labsHim"></div></div>
   <p class="small" style="margin:-4px 4px 0">Нажмите на анализ, чтобы увидеть график, внести новый результат и настроить напоминание.</p>
   <h2>Другие обследования</h2>
-  <h2>Лекарства по назначению</h2>
-  <div class="card" id="medCard"><div id="medList"></div><button class="btn" id="medAddBtn" style="width:100%;margin-top:10px">+ Добавить лекарство</button><button class="btn" id="medIcs" style="width:100%;margin-top:8px" hidden>Напоминания в Календарь iPhone</button><p class="small" style="margin:8px 0 0">Вносите то, что назначил врач. Приложение не подбирает и не считает дозы — только напоминает, в какие дни приём, и отмечает, что принято.</p></div>
   <div class="card"><div id="exams"></div><button class="btn" id="exAddBtn" style="width:100%;margin-top:10px">+ Добавить обследование</button></div>
   <h2>Для врача</h2>
   <div class="card"><p class="mute" style="margin-top:0">Циклы, анализы с динамикой и обследования — одним файлом.</p><button class="btn pri" id="pdfBtn" style="width:100%">Скачать PDF для врача</button><button class="btn" id="copyDoc" style="width:100%;margin-top:8px">Скопировать сводку текстом</button></div>
@@ -477,7 +477,8 @@ textarea.code{width:100%;font:calc(13px*var(--ts,1))/1.4 ui-monospace,monospace}
     <div class="card"><h3>Что назначено</h3>
       <input type="text" id="medName" name="medname" placeholder="Например: Дюфастон, фолиевая кислота" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Название" style="width:100%;margin-bottom:8px">
       <input type="text" id="medDose" name="meddose" placeholder="Как принимать — как написал врач" autocomplete="off" aria-label="Как принимать" style="width:100%"></div>
-    <div class="card"><h3>Когда</h3><div class="chips" id="medMode"><button class="chip" data-k="cd" aria-pressed="true">По дням цикла</button><button class="chip" data-k="dates" aria-pressed="false">По датам</button><button class="chip" data-k="daily" aria-pressed="false">Каждый день</button></div>
+    <div class="card"><h3>Когда</h3><div class="chips" id="medMode"><button class="chip" data-k="cd" aria-pressed="true">По дням цикла</button><button class="chip" data-k="dates" aria-pressed="false">По датам</button><button class="chip" data-k="daily" aria-pressed="false">Каждый день</button><button class="chip" data-k="weekly" aria-pressed="false">Раз в неделю</button></div>
+      <div id="medWk" hidden style="margin-top:10px"><div class="mute" style="margin-bottom:6px">В какие дни недели</div><div class="chips" id="medDays"><button class="chip" data-k="MO" aria-pressed="false" aria-label="понедельник">Пн</button><button class="chip" data-k="TU" aria-pressed="false" aria-label="вторник">Вт</button><button class="chip" data-k="WE" aria-pressed="false" aria-label="среда">Ср</button><button class="chip" data-k="TH" aria-pressed="false" aria-label="четверг">Чт</button><button class="chip" data-k="FR" aria-pressed="false" aria-label="пятница">Пт</button><button class="chip" data-k="SA" aria-pressed="false" aria-label="суббота">Сб</button><button class="chip" data-k="SU" aria-pressed="false" aria-label="воскресенье">Вс</button></div></div>
       <div id="medCd" class="usd" style="margin-top:10px"><span>с дня</span><input type="number" id="medCdFrom" min="1" max="60" inputmode="numeric" aria-label="С дня цикла"><span>по день</span><input type="number" id="medCdTo" min="1" max="60" inputmode="numeric" aria-label="По день цикла"></div>
       <div id="medDt" class="usd" style="margin-top:10px" hidden><span>с</span><input type="date" id="medFrom" aria-label="С даты"><span>по</span><input type="date" id="medTo" aria-label="По дату"></div></div>
     <div class="card"><h3>Напоминание</h3><div class="usd"><span>в</span><input type="time" id="medT1" aria-label="Время приёма"><span>и в</span><input type="time" id="medT2" aria-label="Второе время приёма, если нужно"></div><p class="small" style="margin:8px 0 0">Второе время — если приём два раза в день. Напоминания ставятся в Календарь iPhone кнопкой в разделе «Лекарства».</p></div>
@@ -489,7 +490,7 @@ textarea.code{width:100%;font:calc(13px*var(--ts,1))/1.4 ui-monospace,monospace}
   <div class="nav"><button class="l xbtn" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>ЛГ-тест по фото</b><span></span></div>
   <div class="pb">
     <div class="card"><p id="lhStep" style="margin:0 0 10px;font-weight:600"></p><canvas id="lhCv" style="width:100%;display:block;border-radius:14px;touch-action:manipulation" aria-label="Фото теста: нажмите на тестовую, затем на контрольную линию"></canvas>
-      <div id="lhRes" style="margin-top:12px"></div></div>
+      <button class="btn" id="lhZoom" style="width:100%;margin-top:10px">Приблизить ещё</button><div id="lhRes" style="margin-top:12px"></div></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn" id="lhAgain">Заново</button><button class="btn pri" id="lhSaveP" disabled>Сохранить</button></div>
     <p class="small" style="margin:10px 4px 0">Фото разбирается прямо на телефоне, никуда не отправляется и не сохраняется. Снимайте при дневном свете, без вспышки, полоску — крупно и ровно. Это ориентир: свет и камера влияют на результат. Положительный ли тест — смотрите по инструкции к нему.</p>
   </div>
@@ -1339,32 +1340,41 @@ function renderLHT(){const e=E[sel]||{},a=e.lht||[];
  if(!$('lhtV').children.length)$('lhtV').innerHTML=LHV.map(([v,l])=>`<button class="chip" data-v="${v}">${l}</button>`).join('');
 }
 /* ---------- ЛГ-тест по фото: яркость тестовой линии относительно контрольной, считается на телефоне ---------- */
-const LHP={img:null,pts:[],res:null};
+const LHP={src:null,img:null,view:null,stage:'zoom',pts:[],res:null};
 $('lhPhotoBtn').onclick=()=>{$('lhPhoto').value='';$('lhPhoto').click()};
 $('lhPhoto').onchange=async()=>{const f=$('lhPhoto').files[0];if(!f)return;const url=URL.createObjectURL(f);const im=new Image();
- im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),cv=$('lhCv');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);const c=cv.getContext('2d',{willReadFrequently:true});c.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
-  LHP.img=c.getImageData(0,0,cv.width,cv.height);LHP.pts=[];LHP.res=null;lhpDraw();openSheet('lhSheet')};
+ im.onload=()=>{const k=Math.min(1,3000/Math.max(im.width,im.height)),W=Math.round(im.width*k),H=Math.round(im.height*k);const oc=document.createElement('canvas');oc.width=W;oc.height=H;const c=oc.getContext('2d',{willReadFrequently:true});c.drawImage(im,0,0,W,H);URL.revokeObjectURL(url);
+  LHP.src=oc;LHP.img=c.getImageData(0,0,W,H);lhpReset();openSheet('lhSheet')};
  im.onerror=()=>{URL.revokeObjectURL(url);toast('Не получилось открыть фото')};im.src=url};
-function lhpDraw(){const cv=$('lhCv'),c=cv.getContext('2d');c.putImageData(LHP.img,0,0);const s=Math.max(cv.width,cv.height)/400;
- LHP.pts.forEach((p,i)=>{c.strokeStyle=i?'#7f5ce0':'#ff3b6b';c.lineWidth=3*s;c.beginPath();c.arc(p.x,p.y,p.w*1.6,0,7);c.stroke();c.fillStyle=c.strokeStyle;c.font=`600 ${16*s}px sans-serif`;c.fillText(i?'C':'T',p.x+p.w*2,p.y-p.w*1.2)});
- $('lhStep').textContent=LHP.pts.length===0?'1. Нажмите на тестовую линию (T)':LHP.pts.length===1?'2. Теперь на контрольную линию (C)':'Готово. Если точки не на линиях — нажмите «Заново».';
+function lhpReset(){const{width:W,height:H}=LHP.img;LHP.view={x:0,y:0,w:W,h:H};LHP.stage='zoom';LHP.pts=[];LHP.res=null;lhpDraw()}
+function lhpZoom(cx,cy,f){const{width:W,height:H}=LHP.img,v=LHP.view;let w=v.w/f,h=w/2; // приближённый вид — вытянутый, как полоска
+ if(h>H)h=H;w=Math.min(W,w);let x=Math.min(W-w,Math.max(0,cx-w/2)),y=Math.min(H-h,Math.max(0,cy-h/2));LHP.view={x,y,w,h};lhpDraw()}
+function lhpDraw(){const cv=$('lhCv'),v=LHP.view,cw=Math.min(1400,Math.round(v.w)*2,1400);cv.width=cw;cv.height=Math.round(cw*v.h/v.w);const c=cv.getContext('2d');c.imageSmoothingQuality='high';
+ c.drawImage(LHP.src,v.x,v.y,v.w,v.h,0,0,cv.width,cv.height);const k=cv.width/v.w,s=cv.width/400;
+ LHP.pts.forEach((p,i)=>{const x=(p.x-v.x)*k,y=(p.y-v.y)*k,r=Math.max(6*s,p.w*k*1.6);c.strokeStyle=i?'#7f5ce0':'#ff3b6b';c.lineWidth=2.5*s;c.beginPath();c.arc(x,y,r,0,7);c.stroke();c.fillStyle=c.strokeStyle;c.font=`700 ${15*s}px sans-serif`;c.fillText(i?'C':'T',x+r+3*s,y-r)});
+ const zoomed=v.w<LHP.img.width*.9;
+ $('lhStep').textContent=LHP.stage==='zoom'?'1. Нажмите на полоску теста — приблизим':LHP.pts.length===0?'2. Нажмите на тестовую линию (T)':LHP.pts.length===1?'3. Теперь на контрольную линию (C)':'Готово. Если кружки не на линиях — «Заново».';
+ $('lhZoom').textContent=LHP.stage==='zoom'?'Линии видно — не приближать':'Приблизить ещё';
  const r=LHP.res;$('lhSaveP').disabled=!(r&&r.ok);
  $('lhRes').innerHTML=!r?'':!r.ok?`<div class="hint">${r.msg}</div>`:`<div class="plist"><div class="r"><span class="mute">Тестовая линия</span><b style="font-weight:600">≈ ${Math.round(r.p*100)}% от контрольной</b></div><div class="r"><span class="mute">Результат</span><b style="font-weight:600;color:${r.v>=3?'#ff6f91':'var(--ink)'}">${LHV[r.v][1]}</b></div></div>`}
 // тёмность линии: ищем самый тёмный участок рядом с касанием (по зелёному каналу — розовые линии его поглощают) и сравниваем с фоном полоски
-function lhpMeasure(x0,y0){const{width:W,height:H,data:D}=LHP.img,w=Math.max(3,Math.round(Math.min(W,H)*.012)),R=w*3;
+function lhpMeasure(x0,y0,w){const{width:W,height:H,data:D}=LHP.img,R=w*3,st=Math.max(1,Math.round(w/4));
  const G=(x,y)=>D[(y*W+x)*4+1];let best=1e9,bx=x0,by=y0;
- for(let y=Math.max(w,y0-R);y<=Math.min(H-w-1,y0+R);y+=2)for(let x=Math.max(w,x0-R);x<=Math.min(W-w-1,x0+R);x+=2){let t=0,n=0;for(let j=-w;j<=w;j+=2)for(let i=-w;i<=w;i+=2){t+=G(x+i,y+j);n++}const m=t/n;if(m<best){best=m;bx=x;by=y}}
- const vals=[];const B=w*7;for(let y=Math.max(0,by-B);y<=Math.min(H-1,by+B);y+=3)for(let x=Math.max(0,bx-B);x<=Math.min(W-1,bx+B);x+=3)vals.push(G(x,y));vals.sort((a,b)=>a-b);
+ for(let y=Math.max(w,y0-R);y<=Math.min(H-w-1,y0+R);y+=st)for(let x=Math.max(w,x0-R);x<=Math.min(W-w-1,x0+R);x+=st){let t=0,n=0;for(let j=-w;j<=w;j+=st)for(let i=-w;i<=w;i+=st){t+=G(x+i,y+j);n++}const m=t/n;if(m<best){best=m;bx=x;by=y}}
+ const vals=[];const B=w*7,sb=Math.max(1,Math.round(w/2));for(let y=Math.max(0,by-B);y<=Math.min(H-1,by+B);y+=sb)for(let x=Math.max(0,bx-B);x<=Math.min(W-1,bx+B);x+=sb)vals.push(G(x,y));vals.sort((a,b)=>a-b);
  const bg=vals[Math.floor(vals.length*.8)]||255;return{x:bx,y:by,w,s:Math.max(0,(bg-best)/Math.max(1,bg))}}
-$('lhCv').onclick=e=>{if(!LHP.img||LHP.pts.length>=2)return;const cv=$('lhCv'),r=cv.getBoundingClientRect();const x=Math.round((e.clientX-r.left)/r.width*cv.width),y=Math.round((e.clientY-r.top)/r.height*cv.height);
- LHP.pts.push(lhpMeasure(x,y));
+$('lhCv').onclick=e=>{if(!LHP.img)return;const cv=$('lhCv'),r=cv.getBoundingClientRect(),v=LHP.view;const fx=v.x+(e.clientX-r.left)/r.width*v.w,fy=v.y+(e.clientY-r.top)/r.height*v.h;
+ if(LHP.stage==='zoom'){LHP.stage='lines';lhpZoom(fx,fy,4);return}
+ if(LHP.pts.length>=2)return;
+ const w=Math.max(2,Math.round(v.w*.006));LHP.pts.push(lhpMeasure(Math.round(fx),Math.round(fy),w));
  if(LHP.pts.length===2){const[T,C]=LHP.pts;
-  if(C.s<.06)LHP.res={ok:false,msg:'Контрольная линия почти не видна. Нажмите точнее на линию C или сфотографируйте при хорошем свете. Если контрольной линии нет — тест недействителен.'};
-  else{const p=Math.min(2,T.s/C.s),v=p<.1?0:p<.45?1:p<.9?2:p<=1.1?3:4;LHP.res={ok:true,p,v}}}
+  if(C.s<.06)LHP.res={ok:false,msg:'Контрольная линия почти не видна. Нажмите точнее на линию C (можно «Приблизить ещё») или сфотографируйте при хорошем свете. Если контрольной линии нет — тест недействителен.'};
+  else{const p=Math.min(2,T.s/C.s),v2=p<.1?0:p<.45?1:p<.9?2:p<=1.1?3:4;LHP.res={ok:true,p,v:v2}}}
  lhpDraw()};
-$('lhAgain').onclick=()=>{LHP.pts=[];LHP.res=null;lhpDraw()};
+$('lhZoom').onclick=()=>{if(LHP.stage==='zoom'){LHP.stage='lines';lhpDraw();return}const v=LHP.view;LHP.pts=[];LHP.res=null;lhpZoom(v.x+v.w/2,v.y+v.h/2,2)};
+$('lhAgain').onclick=()=>lhpReset();
 $('lhSaveP').onclick=()=>{const r=LHP.res;if(!r||!r.ok)return;const now=new Date();const t=$('lhtT').value||`${pad(now.getHours())}:${pad(now.getMinutes())}`;
- const a=[...((E[sel]||{}).lht||[]),{t,v:r.v,p:Math.round(r.p*100)/100,id:Date.now().toString(36)}];LHP.img=null;const c=$('lhCv');c.width=c.height=1;closeSheet('lhSheet');lhtSave(a);toast(`ЛГ-тест ${t}: ${LHV[r.v][1].toLowerCase()}, T ≈ ${Math.round(r.p*100)}% от C`)};
+ const a=[...((E[sel]||{}).lht||[]),{t,v:r.v,p:Math.round(r.p*100)/100,id:Date.now().toString(36)}];LHP.img=null;LHP.src=null;const c=$('lhCv');c.width=c.height=1;closeSheet('lhSheet');lhtSave(a);toast(`ЛГ-тест ${t}: ${LHV[r.v][1].toLowerCase()}, T ≈ ${Math.round(r.p*100)}% от C`)};
 function lhtSave(a){const e=E[sel]||(E[sel]={});e.lht=a.length?a:null;if(a.length)e.lh=a.some(x=>x.v>=3)?'pos':'neg';saveDay(sel);render()}
 $('lhtV').onclick=ev=>{const b=ev.target.closest('[data-v]');if(!b)return;const now=new Date();const t=$('lhtT').value||`${pad(now.getHours())}:${pad(now.getMinutes())}`;
  const a=[...((E[sel]||{}).lht||[]),{t,v:+b.dataset.v,id:Date.now().toString(36)}];lhtSave(a);toast(`ЛГ-тест ${t}: ${LHV[+b.dataset.v][1].toLowerCase()}`)};
@@ -1580,15 +1590,16 @@ function renderAcc(){const A=accuracy().slice(-6).reverse(),T=M.tune||{},el=$('p
  ${T.lutP?` Ваша лютеиновая фаза по ЛГ-тестам и температуре — ${T.lutP} дн. (по ${T.luts.length} циклам), поэтому овуляция по календарю считается за ${T.lutP} дн. до месячных, а не за стандартные 14.`:' Когда будут ЛГ-тесты или температура хотя бы в 2 циклах, приложение узнает длину вашей лютеиновой фазы и уточнит дату овуляции по календарю.'}</div>`}
 /* ---------- лекарства по назначению врача: только расписание и отметки, без расчёта доз ---------- */
 const MEDS=()=>S.meds||[];
-function medOn(m,d){if(m.mode==='daily')return d>=(m.from||'0000');if(m.mode==='dates')return d>=m.from&&d<=m.to;
+const MWD=['SU','MO','TU','WE','TH','FR','SA'],MWDN={MO:'пн',TU:'вт',WE:'ср',TH:'чт',FR:'пт',SA:'сб',SU:'вс'};const wdOf=d=>MWD[P(d).getDay()];
+function medOn(m,d){if(m.mode==='daily')return d>=(m.from||'0000');if(m.mode==='weekly')return d>=(m.from||'0000')&&(m.days||[]).includes(wdOf(d));if(m.mode==='dates')return d>=m.from&&d<=m.to;
  const c=cycleOf(d)||(M.cur&&d>=M.cur.start?M.cur:null);if(!c)return false;const n=diff(c.start,d)+1;return n>=+m.from&&n<=+m.to}
 const medsFor=d=>MEDS().filter(m=>medOn(m,d));
-const medSched=m=>m.mode==='daily'?`каждый день${m.from?' с '+fmt(m.from):''}`:m.mode==='dates'?`${fmtR(m.from,m.to)}`:`с ${m.from}-го по ${m.to}-й день цикла`;
+const medSched=m=>m.mode==='weekly'?`раз в неделю: ${(m.days||[]).map(k=>MWDN[k]).join(', ')}`:m.mode==='daily'?`каждый день${m.from?' с '+fmt(m.from):''}`:m.mode==='dates'?`${fmtR(m.from,m.to)}`:`с ${m.from}-го по ${m.to}-й день цикла`;
 const medTaken=(m,d)=>(E[d]?.med||[]).includes(m.id);
 // сколько дней по плану и сколько отмечено — в текущем или последнем цикле с приёмом
 function medStat(m){const t=today();let c=M.cur;const span=cc=>{const a=cc.start,b=cc.next?add(cc.next,-1):t;const ds=[];for(let d=a;d<=b&&d<=t;d=add(d,1))if(medOn(m,d))ds.push(d);return ds};
  let ds=c?span(c):[];if(!ds.length&&M.cyc.length>1){c=M.cyc[M.cyc.length-2];ds=span(c)}
- if(m.mode!=='cd'){ds=[];const a=m.mode==='daily'?add(t,-29)>(m.from||'')?add(t,-29):(m.from||add(t,-29)):m.from,b=m.mode==='dates'&&m.to<t?m.to:t;for(let d=a;d<=b;d=add(d,1))if(medOn(m,d))ds.push(d)}
+ if(m.mode!=='cd'){ds=[];const a=m.mode==='daily'||m.mode==='weekly'?add(t,-29)>(m.from||'')?add(t,-29):(m.from||add(t,-29)):m.from,b=m.mode==='dates'&&m.to<t?m.to:t;for(let d=a;d<=b;d=add(d,1))if(medOn(m,d))ds.push(d)}
  return{plan:ds.length,took:ds.filter(d=>medTaken(m,d)).length}}
 function toggleMed(id,d){const e=E[d]||(E[d]={});const a=e.med||[];e.med=a.includes(id)?a.filter(x=>x!==id):[...a,id];if(!e.med.length)e.med=null;saveDay(d);render()}
 function renderMeds(){const L=MEDS();
@@ -1601,16 +1612,18 @@ function renderMedDay(){const L=medsFor(sel);$('s-med').hidden=!L.length;const b
  box.innerHTML=L.map(m=>`<button class="chip" data-k="${m.id}" aria-pressed="${medTaken(m,sel)}">${esc(m.name)}</button>`).join('');
  box.onclick=ev=>{const b=ev.target.closest('.chip');if(b)toggleMed(b.dataset.k,sel)}}
 let medMode='cd';
-const setMedMode=k=>{medMode=k;$('medMode').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===k)));$('medCd').hidden=k!=='cd';$('medDt').hidden=k==='cd';$('medTo').parentNode.querySelectorAll('span')[1].hidden=$('medTo').hidden=k==='daily'};
+const setMedMode=k=>{medMode=k;$('medMode').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===k)));$('medCd').hidden=k!=='cd';$('medDt').hidden=k==='cd';$('medWk').hidden=k!=='weekly';$('medTo').parentNode.querySelectorAll('span')[1].hidden=$('medTo').hidden=k==='daily'||k==='weekly'};
+let medDays=[];const setDays=a=>{medDays=a;$('medDays').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(a.includes(c.dataset.k))))};
+$('medDays').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.k;setDays(medDays.includes(k)?medDays.filter(x=>x!==k):[...medDays,k])};
 let medEdit=null;
-$('medAddBtn').onclick=()=>{medEdit=null;$('medName').value='';$('medDose').value='';$('medCdFrom').value='';$('medCdTo').value='';$('medFrom').value=today();$('medTo').value='';$('medT1').value='09:00';$('medT2').value='';setMedMode('cd');openSheet('medSheet')};
-function openMedEdit(id){const m=MEDS().find(x=>x.id===id);if(!m)return;medEdit=id;$('medName').value=m.name;$('medDose').value=m.dose||'';setMedMode(m.mode);$('medCdFrom').value=m.mode==='cd'?m.from:'';$('medCdTo').value=m.mode==='cd'?m.to:'';$('medFrom').value=m.mode!=='cd'?m.from||today():today();$('medTo').value=m.mode==='dates'?m.to:'';const T=medTimes(m);$('medT1').value=T[0]||'';$('medT2').value=T[1]||'';openSheet('medSheet')}
+$('medAddBtn').onclick=()=>{medEdit=null;$('medName').value='';$('medDose').value='';$('medCdFrom').value='';$('medCdTo').value='';$('medFrom').value=today();$('medTo').value='';$('medT1').value='09:00';$('medT2').value='';setDays([wdOf(today())]);setMedMode('cd');openSheet('medSheet')};
+function openMedEdit(id){const m=MEDS().find(x=>x.id===id);if(!m)return;medEdit=id;$('medName').value=m.name;$('medDose').value=m.dose||'';setMedMode(m.mode);$('medCdFrom').value=m.mode==='cd'?m.from:'';$('medCdTo').value=m.mode==='cd'?m.to:'';$('medFrom').value=m.mode!=='cd'?m.from||today():today();$('medTo').value=m.mode==='dates'?m.to:'';setDays(m.days||[wdOf(today())]);const T=medTimes(m);$('medT1').value=T[0]||'';$('medT2').value=T[1]||'';openSheet('medSheet')}
 const medTimes=m=>m.times&&m.times.length?m.times:['09:00'];
 $('medMode').onclick=e=>{const c=e.target.closest('.chip');if(c)setMedMode(c.dataset.k)};
 $('medSave').onclick=()=>{const name=$('medName').value.trim();if(!name)return toast('Напишите название');const m={id:'m'+Date.now().toString(36),name,dose:$('medDose').value.trim(),mode:medMode};
  if(medMode==='cd'){const a=parseInt($('medCdFrom').value),b=parseInt($('medCdTo').value);if(!(a>=1&&b>=a&&b<=60))return toast('Укажите дни цикла: с какого по какой');m.from=a;m.to=b}
  else if(medMode==='dates'){const a=$('medFrom').value,b=$('medTo').value;if(!a||!b||b<a)return toast('Укажите даты начала и конца');m.from=a;m.to=b}
- else m.from=$('medFrom').value||today();
+ else{m.from=$('medFrom').value||today();if(medMode==='weekly'){if(!medDays.length)return toast('Выберите день недели');m.days=MWD.filter(k=>medDays.includes(k))}}
  m.times=[$('medT1').value,$('medT2').value].filter(Boolean);if(medEdit){m.id=medEdit;S.meds=MEDS().map(x=>x.id===medEdit?m:x)}else S.meds=[...MEDS(),m];saveSet();closeSheet('medSheet');toast(medEdit?'Сохранено':'Лекарство добавлено');medEdit=null};
 document.addEventListener('click',e=>{const ed=e.target.closest('[data-medit]');if(ed){openMedEdit(ed.dataset.medit);return}const b=e.target.closest('[data-medel]');if(b){if(!b.dataset.s){b.dataset.s=1;b.textContent='удалить?';return}S.meds=MEDS().filter(m=>m.id!==b.dataset.medel);saveSet();render();return}
  const t=e.target.closest('[data-medtoday]');if(t)toggleMed(t.dataset.medtoday,today())});
@@ -1622,6 +1635,7 @@ function medIcs(){const st=d=>d.replace(/-/g,''),now=new Date().toISOString().re
  let cyc=0;
  MEDS().forEach(m=>medTimes(m).forEach(tm=>{
   if(m.mode==='daily'){const s0=m.from&&m.from>t?m.from:t;push(m,tm,s0,`RRULE:FREQ=DAILY;UNTIL=${st(add(s0,365))}T235959`,'d')}
+  else if(m.mode==='weekly'){let s0=m.from&&m.from>t?m.from:t;for(let i=0;i<7&&!(m.days||[]).includes(wdOf(s0));i++)s0=add(s0,1);push(m,tm,s0,`RRULE:FREQ=WEEKLY;BYDAY=${(m.days||[]).join(',')};UNTIL=${st(add(s0,365))}T235959`,'w')}
   else if(m.mode==='dates'){if(m.to<t)return;const s0=m.from>t?m.from:t;push(m,tm,s0,`RRULE:FREQ=DAILY;UNTIL=${st(m.to)}T235959`,'r')}
   else{cyc=1;const L=Math.round(M.avgLen)||28,starts=[];if(M.cur)starts.push(M.cur.start);if(M.nextStart)for(let k=0;k<3;k++)starts.push(add(M.nextStart,k*L));
    [...new Set(starts)].forEach(cs=>{const a=add(cs,+m.from-1),b=add(cs,+m.to-1);if(b<t)return;const s0=a>t?a:t;push(m,tm,s0,`RRULE:FREQ=DAILY;COUNT=${diff(s0,b)+1}`,st(cs))})}}));
