@@ -1539,7 +1539,10 @@ function docSummary(){const L=['Сводка для врача — '+dmy(today()
  const h=$('title');const deco=()=>{if(h&&!h.querySelector('.ny')){const n=document.createElement('span');n.className='ny';n.textContent='❄︎';n.setAttribute('aria-hidden','true');h.appendChild(n)}};deco();
  if(h)new MutationObserver(deco).observe(h,{childList:true});
  const k='ny2-'+yr;let seen=false;try{seen=localStorage.getItem(k)}catch(e){}
- if(!seen){setTimeout(()=>{toast(`С Новым ${yr} годом! ✨ Пусть он будет тёплым и спокойным`);clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),4500)},1200);try{localStorage.setItem(k,'1')}catch(e){}}
+ // шутливое поздравление — только если основное фертильное окно выпадает на праздники (по 10 января)
+ const inWin=()=>{try{const end=yr+'-01-10';for(let d=t;d<=end;d=add(d,1)){const i=dayInfo(d);if(i&&(i.ov||(i.win&&!i.ext)))return true}}catch(e){}return false};
+ const greet=()=>{const fun=inWin();toast(fun?`🎅 Яйцеклетка надела шапку и готовится к празднику! С Новым ${yr} годом ✨`:`С Новым ${yr} годом! ✨ Пусть он будет тёплым и спокойным`);clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),4500);try{localStorage.setItem(k,'1')}catch(e){}};
+ if(!seen)setTimeout(greet,1800);
 })();
 /* ---------- код-пароль: запрашивается при открытии и после 5 минут в фоне ---------- */
 const PIN_LEN=4;
